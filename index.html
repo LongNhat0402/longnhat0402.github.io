@@ -1,29 +1,56 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-perf="high">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#eef3f4" id="meta-theme-color" />
     <script>
       (function () {
-        var saved = null;
+        var root = document.documentElement;
+        var savedTheme = null;
         try {
-          saved = localStorage.getItem('ln-portfolio-theme');
+          savedTheme = localStorage.getItem('ln-portfolio-theme');
         } catch (e) {}
-        var theme = saved === 'light' || saved === 'dark' ? saved : 'light';
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.style.colorScheme = theme;
+        var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'light';
+        root.setAttribute('data-theme', theme);
+        root.style.colorScheme = theme;
         var meta = document.getElementById('meta-theme-color');
         if (meta) meta.setAttribute('content', theme === 'dark' ? '#080d1f' : '#eef3f4');
+
+        var tier = 'high';
+        try {
+          var reduced =
+            window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+          var saveData = Boolean(conn && conn.saveData);
+          var slowNet = Boolean(conn && /^(slow-2g|2g)$/.test(conn.effectiveType || ''));
+          var cores = Number(navigator.hardwareConcurrency) || 0;
+          var mem = Number(navigator.deviceMemory) || 0;
+          var coarse =
+            window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+          if (reduced || saveData || slowNet || cores === 1 || (cores === 2 && mem > 0 && mem <= 2)) {
+            tier = 'low';
+          } else if (
+            (cores > 0 && cores <= 4) ||
+            (mem > 0 && mem <= 4) ||
+            (coarse && window.innerWidth < 768)
+          ) {
+            tier = 'balanced';
+          }
+        } catch (e) {}
+        root.setAttribute('data-perf', tier);
+        window.__LN_INITIAL_PERF__ = tier;
+
+        if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual';
+        }
+        if (!window.location.hash.startsWith('#/project/')) {
+          window.scrollTo(0, 0);
+        }
       })();
-      if ('scrollRestoration' in history) {
-        history.scrollRestoration = 'manual';
-      }
-      if (!window.location.hash.startsWith('#/project/')) {
-        window.scrollTo(0, 0);
-      }
     </script>
-    <title> About Longnhat </title>
+    <title>About Longnhat</title>
     <meta
       name="description"
       content="Personal portfolio of Long Nhat — Full-Stack Web, ESP32 IoT Hardware, Python Bots &amp; CachyOS Linux in Dong Nai City, Vietnam."
@@ -46,6 +73,7 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=JetBrains+Mono:wght@500;600;700&family=Onest:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" as="image" href="assets/images/hero-portrait.jpg" fetchpriority="high" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -56,6 +84,6 @@
     <div id="app"></div>
     <div id="toast-host" class="toast-host" aria-live="polite" aria-atomic="true"></div>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
   </body>
 </html>

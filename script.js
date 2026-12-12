@@ -28,9 +28,9 @@
       { label: 'Daily OS', value: 'CachyOS Linux · Hyprland & Niri' },
       { label: 'School', value: 'THPT Thong Nhat B · Grade 12' },
     ],
-    contactHeadlineTop: "Contact",
+    contactHeadlineTop: 'Contact',
     contactHeadlineBottom: 'Me.',
-    contactSubline: "Open to tech collaborations, KHKT projects, and cool software/IoT ideas.",
+    contactSubline: 'Open to tech collaborations, KHKT projects, and cool software/IoT ideas.',
     footerCredit: 'Built with HTML, CSS & JS in Dong Nai City',
     contacts: [
       {
@@ -450,8 +450,26 @@
     { id: 'business', label: 'Lab' },
   ];
 
+  const PROJECT_FILTER_TABS = [
+    { id: 'all', label: 'All works' },
+    { id: 'web', label: 'Web & Media' },
+    { id: 'data', label: 'Bots & Linux' },
+    { id: 'hardware', label: 'IoT & Hardware' },
+  ];
+
+  const FILTER_COUNTS = (() => {
+    const counts = { all: PROJECTS.length, web: 0, data: 0, hardware: 0 };
+    for (let i = 0; i < PROJECTS.length; i++) {
+      const group = PROJECTS[i].filterGroup;
+      if (counts[group] !== undefined) counts[group]++;
+    }
+    return counts;
+  })();
+
+  const TOTAL_SKILL_COUNT = SKILL_GROUPS.reduce((sum, g) => sum + g.items.length, 0);
+
   // =========================================================================
-  // 6. TIỆN ÍCH & HÀM XỬ LÝ LOGIC
+  // 6. ICON MAPS & PURE UTILITIES
   // =========================================================================
   const SKILL_ICON_MAP = {
     python: {
@@ -553,7 +571,8 @@
   };
 
   const ICONS = {
-    swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;flex-shrink:0" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
+    sparkles:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;flex-shrink:0" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8Z"/></svg>',
     arrowUpRight:
       '<svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;flex-shrink:0" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>',
     arrowUp:
@@ -567,7 +586,8 @@
     chevronRight:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>',
-    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+    close:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
     mapPin:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>',
     gradCap:
@@ -578,24 +598,23 @@
     check:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
     checkCircle:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;color:var(--accent-teal);flex-shrink:0;margin-top:2px" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
-    copy:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;flex-shrink:0" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
-    zoom:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;flex-shrink:0" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>',
-    sun:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
-    moon:
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;color:var(--accent-teal);flex-shrink:0;margin-top:3px" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;flex-shrink:0" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+    zoom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;flex-shrink:0" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+  };
+
+  const ESC_MAP = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
   };
 
   function esc(value) {
-    return String(value ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+    return String(value ?? '').replace(/[&<>"']/g, (ch) => ESC_MAP[ch]);
   }
 
   function safeUrl(raw) {
@@ -615,48 +634,138 @@
     return 'https://' + trimmed;
   }
 
-  let toastTimer = null;
-  function showToast(message) {
-    const host = document.getElementById('toast-host');
-    if (!host) return;
-    clearTimeout(toastTimer);
-    host.innerHTML = `
-      <div class="toast-pill" id="active-toast">
-        <span class="toast-pill-icon" aria-hidden="true">${ICONS.check}</span>
-        <span>${esc(message)}</span>
-      </div>
-    `;
-    const pill = document.getElementById('active-toast');
-    if (pill) {
-      void pill.offsetWidth;
-      pill.classList.add('is-shown');
-    }
-    toastTimer = setTimeout(() => {
-      const current = document.getElementById('active-toast');
-      if (current) {
-        current.classList.remove('is-shown');
-        setTimeout(() => {
-          if (host.contains(current)) host.innerHTML = '';
-        }, 340);
-      }
-    }, 2600);
+  const BRACKET_CORNERS_HTML =
+    '<span class="bracket-corner bracket-tl" aria-hidden="true"></span>' +
+    '<span class="bracket-corner bracket-tr" aria-hidden="true"></span>' +
+    '<span class="bracket-corner bracket-bl" aria-hidden="true"></span>' +
+    '<span class="bracket-corner bracket-br" aria-hidden="true"></span>';
+
+  const CARD_BEAM_HTML = '<span class="card-beam" aria-hidden="true"></span>';
+
+  function bracketCorners(withBeam = false) {
+    return withBeam ? CARD_BEAM_HTML + BRACKET_CORNERS_HTML : BRACKET_CORNERS_HTML;
   }
 
-  function generateTopoContours(cx, cy, rings = 7, baseRadius = 56, step = 48, seedOffset = 0) {
+  // =========================================================================
+  // 7. ADAPTIVE PERFORMANCE ENGINE & CAPABILITY SIGNALS
+  // =========================================================================
+  const reducedMotionMql =
+    typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : null;
+  const finePointerMql =
+    typeof window.matchMedia === 'function'
+      ? window.matchMedia('(hover: hover) and (pointer: fine)')
+      : null;
+
+  function isReducedMotion() {
+    return Boolean(reducedMotionMql && reducedMotionMql.matches);
+  }
+
+  function hasFinePointer() {
+    return Boolean(finePointerMql && finePointerMql.matches);
+  }
+
+  function detectInitialPerfTier() {
+    const pre = document.documentElement.getAttribute('data-perf') || window.__LN_INITIAL_PERF__;
+    if (isReducedMotion()) return 'low';
+    if (pre === 'low' || pre === 'balanced' || pre === 'high') return pre;
+    try {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn && (conn.saveData || /^(slow-2g|2g)$/.test(conn.effectiveType || ''))) {
+        return 'low';
+      }
+      const cores = Number(navigator.hardwareConcurrency) || 0;
+      const mem = Number(navigator.deviceMemory) || 0;
+      if (cores === 1 || (cores === 2 && mem > 0 && mem <= 2)) return 'low';
+      if ((cores > 0 && cores <= 4) || (mem > 0 && mem <= 4)) return 'balanced';
+    } catch {}
+    return 'high';
+  }
+
+  const perfEngine = {
+    tier: detectInitialPerfTier(),
+    probeRan: false,
+  };
+
+  function setPerfTier(nextTier) {
+    if (nextTier !== 'high' && nextTier !== 'balanced' && nextTier !== 'low') return;
+    if (perfEngine.tier === nextTier && document.documentElement.getAttribute('data-perf') === nextTier) {
+      return;
+    }
+    perfEngine.tier = nextTier;
+    document.documentElement.setAttribute('data-perf', nextTier);
+    if (nextTier === 'low') {
+      stopAchAutoplay();
+      stopHeroParallaxLoop();
+    } else {
+      syncAchAutoplayLoop();
+    }
+  }
+
+  // True consecutive rAF frame probe (runs once briefly after load, never misinterprets slow user scrolling)
+  function runStartupFrameProbe() {
+    if (perfEngine.probeRan || perfEngine.tier !== 'high' || document.hidden || isReducedMotion()) {
+      return;
+    }
+    perfEngine.probeRan = true;
+    const samples = [];
+    let prevTs = 0;
+    const step = (ts) => {
+      if (document.hidden || perfEngine.tier !== 'high') return;
+      if (prevTs > 0) {
+        const dt = ts - prevTs;
+        if (dt > 0 && dt < 200) samples.push(dt);
+      }
+      prevTs = ts;
+      if (samples.length < 24) {
+        requestAnimationFrame(step);
+      } else {
+        samples.sort((a, b) => a - b);
+        const median = samples[Math.floor(samples.length / 2)];
+        if (median > 38) {
+          setPerfTier('balanced');
+        }
+      }
+    };
+    requestAnimationFrame(step);
+  }
+
+  if (reducedMotionMql) {
+    const onMotionPrefChange = () => {
+      if (reducedMotionMql.matches) {
+        setPerfTier('low');
+      } else {
+        setPerfTier(window.__LN_INITIAL_PERF__ === 'low' ? 'balanced' : window.__LN_INITIAL_PERF__ || 'high');
+      }
+    };
+    if (typeof reducedMotionMql.addEventListener === 'function') {
+      reducedMotionMql.addEventListener('change', onMotionPrefChange);
+    } else if (typeof reducedMotionMql.addListener === 'function') {
+      reducedMotionMql.addListener(onMotionPrefChange);
+    }
+  }
+
+  // =========================================================================
+  // 8. MEMOIZED SVG GENERATORS & POSTER RENDERER
+  // =========================================================================
+  const topoSvgCache = new Map();
+
+  function generateTopoContours(cx, cy, rings = 6, baseRadius = 58, step = 52, seedOffset = 0) {
     const paths = [];
-    const pointsCount = 48;
+    const pointsCount = 32;
     for (let rIdx = 0; rIdx < rings; rIdx++) {
       const r0 = baseRadius + rIdx * step;
-      const pts = [];
+      const pts = new Array(pointsCount);
       for (let i = 0; i < pointsCount; i++) {
         const theta = (i / pointsCount) * Math.PI * 2;
         const h1 = Math.sin(theta * 2 + rIdx * 0.45 + seedOffset) * (14 + rIdx * 4.5);
         const h2 = Math.cos(theta * 3 - rIdx * 0.3 + seedOffset * 0.7) * (9 + rIdx * 2.5);
-        const h3 = Math.sin(theta * 5 + rIdx * 0.2) * 4;
+        const h3 = Math.sin(theta * 5 + rIdx * 0.2) * 3.5;
         const radius = r0 + h1 + h2 + h3;
-        const x = Number((cx + Math.cos(theta) * radius * 1.18).toFixed(1));
-        const y = Number((cy + Math.sin(theta) * radius * 0.88).toFixed(1));
-        pts.push(`${i === 0 ? 'M' : 'L'}${x} ${y}`);
+        const x = (cx + Math.cos(theta) * radius * 1.18).toFixed(1);
+        const y = (cy + Math.sin(theta) * radius * 0.88).toFixed(1);
+        pts[i] = `${i === 0 ? 'M' : 'L'}${x} ${y}`;
       }
       paths.push(pts.join(' ') + ' Z');
     }
@@ -664,13 +773,19 @@
   }
 
   function renderTopoSvg(dark = false, seed = 0) {
-    const stroke = dark ? 'rgba(238, 243, 244, 0.07)' : 'var(--topo-stroke)';
+    if (perfEngine.tier === 'low') return '';
+    const cacheKey = `${dark ? 'd' : 'l'}:${seed}`;
+    const cached = topoSvgCache.get(cacheKey);
+    if (cached) return cached;
+
+    const stroke = dark ? 'rgba(238, 243, 244, 0.068)' : 'var(--topo-stroke)';
+    const ringCount = perfEngine.tier === 'balanced' ? 5 : 6;
     const allPaths = [
-      ...generateTopoContours(240, 260, 7, 54, 48, seed),
-      ...generateTopoContours(1180, 190, 7, 44, 46, seed + 1.8),
-      ...generateTopoContours(760, 620, 5, 65, 52, seed + 3.1),
+      ...generateTopoContours(240, 260, ringCount, 56, 52, seed),
+      ...generateTopoContours(1180, 190, ringCount, 46, 50, seed + 1.8),
+      ...generateTopoContours(760, 620, 4, 66, 54, seed + 3.1),
     ];
-    return `
+    const html = `
       <div class="topo-layer" aria-hidden="true">
         <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" class="topo-svg" fill="none">
           ${allPaths
@@ -682,17 +797,14 @@
         </svg>
       </div>
     `;
+    topoSvgCache.set(cacheKey, html);
+    return html;
   }
 
-  function buildSparklineData(values, width = 180, height = 32) {
-    if (values.length < 2) {
-      return {
-        line: `M0 ${height / 2} L${width} ${height / 2}`,
-        area: `M0 ${height} L0 ${height / 2} L${width} ${height / 2} L${width} ${height} Z`,
-        endX: width,
-        endY: height / 2,
-      };
-    }
+  const HERO_SPARKLINE = (() => {
+    const values = [18, 22, 34, 41, 37, 45, 39, 48];
+    const width = 180;
+    const height = 32;
     const min = Math.min(...values);
     const max = Math.max(...values);
     const span = max - min || 1;
@@ -713,62 +825,54 @@
     const last = coords[coords.length - 1];
     const area = `${d} L${last[0]} ${height} L${coords[0][0]} ${height} Z`;
     return { line: d, area, endX: last[0], endY: last[1] };
-  }
-
-  function bracketCorners() {
-    return `
-      <span class="bracket-corner bracket-tl" aria-hidden="true"></span>
-      <span class="bracket-corner bracket-tr" aria-hidden="true"></span>
-      <span class="bracket-corner bracket-bl" aria-hidden="true"></span>
-      <span class="bracket-corner bracket-br" aria-hidden="true"></span>
-    `;
-  }
+  })();
 
   function renderPosterHtml(kind, image, alt, title) {
     if (kind === 'image' && image) {
-      return `<img src="${esc(image)}" alt="${esc(alt)}" loading="lazy" decoding="async" class="poster-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-        <div style="display:none;width:100%;height:100%;background:linear-gradient(135deg,#0b1026,#0a7a8c);color:#fff;align-items:center;justify-content:center;padding:24px;text-align:center;" class="font-display">
-          <span style="font-size:26px;font-weight:800;text-transform:uppercase">${esc(title)}</span>
+      return `
+        <img src="${esc(image)}" alt="${esc(alt)}" loading="lazy" decoding="async" class="poster-cover" data-poster-img />
+        <div class="poster-fallback-box font-display">
+          <span class="poster-fallback-title">${esc(title)}</span>
         </div>`;
     }
 
     switch (kind) {
       case 'lyra':
         return `
-          <div class="poster-card" style="background:linear-gradient(135deg,#070b1a,#131b3a 52%,#0a7a8c);color:#fff;">
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;opacity:0.9;">
-              <span style="color:#ffd43b;">LYRA · HYBRID PWA</span>
-              <span style="border:1px solid rgba(255,255,255,0.22);padding:2px 8px;">SYNCED LYRICS</span>
+          <div class="poster-card poster-lyra">
+            <div class="poster-head">
+              <span class="poster-accent-gold">LYRA · HYBRID PWA</span>
+              <span class="poster-badge">SYNCED LYRICS</span>
             </div>
-            <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:14px;align-items:center;">
+            <div class="poster-split">
               <div>
-                <div class="font-display" style="font-size:26px;line-height:0.92;font-weight:800;text-transform:uppercase;">LYRA<br/>Music Player</div>
-                <p style="margin-top:8px;font-size:11px;color:#b8d4e3;">SoundCloud streams, direct MP3 remixes &amp; live LRCLIB lyrics.</p>
+                <div class="font-display poster-title">LYRA<br/>Music Player</div>
+                <p class="poster-copy">SoundCloud streams, direct MP3 remixes &amp; live LRCLIB lyrics.</p>
               </div>
-              <div style="border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:rgba(8,13,31,0.82);padding:10px;font-family:var(--mono);font-size:9.5px;">
-                <div style="color:#ffd43b;font-weight:700;">NOW PLAYING</div>
+              <div class="poster-mini-player">
+                <div class="poster-accent-gold" style="font-weight:700;">NOW PLAYING</div>
                 <div style="margin-top:4px;color:#fff;font-size:10px;">nu-hong-mong-manh.mp3</div>
-                <div style="margin-top:8px;height:4px;border-radius:99px;background:rgba(255,255,255,0.15);"><div style="height:100%;width:68%;border-radius:99px;background:#26cbe3;"></div></div>
-                <div style="margin-top:8px;color:#7ee8fa;">♪ Synced lyrics ready</div>
+                <div class="poster-progress"><div class="poster-progress-bar"></div></div>
+                <div class="poster-accent-cyan" style="margin-top:8px;">♪ Synced lyrics ready</div>
               </div>
             </div>
-            <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.12);padding-top:8px;font-size:10px;color:#b8d4e3;">
+            <div class="poster-foot">
               <span>React · TypeScript · Vite</span><span>lyra-music-0402.web.app</span>
             </div>
           </div>`;
       case 'pillbox':
       case 'ach-pillbox':
         return `
-          <div class="poster-card" style="background:#071929;color:#a5f3fc;font-family:var(--mono);">
-            <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:0.08em;">
-              <span>ESP32-S3 N16R8 · KHKT</span><span style="color:#ffd43b;">4G A7680C</span>
+          <div class="poster-card poster-pillbox">
+            <div class="poster-head">
+              <span>ESP32-S3 N16R8 · KHKT</span><span class="poster-accent-gold">4G A7680C</span>
             </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
+            <div class="poster-pillbox-row">
               <div>
-                <div class="font-display" style="font-size:25px;line-height:0.94;font-weight:800;color:#fff;text-transform:uppercase;">Hộp Thuốc<br/>Thông Minh</div>
-                <p style="margin-top:8px;font-size:11px;color:#67e8f9;">DS3231 RTC · ST7735 TFT · MAX30102 · Dual Servo · 5V 3A UPS</p>
+                <div class="font-display poster-title">Hộp Thuốc<br/>Thông Minh</div>
+                <p class="poster-copy poster-accent-cyan">DS3231 RTC · ST7735 TFT · MAX30102 · Dual Servo · 5V 3A UPS</p>
               </div>
-              <svg viewBox="0 0 100 100" style="width:88px;height:88px;flex-shrink:0;" fill="none">
+              <svg viewBox="0 0 100 100" class="poster-pillbox-svg" fill="none" aria-hidden="true">
                 <rect x="16" y="18" width="68" height="64" rx="8" stroke="#22d3ee" stroke-width="2.2" />
                 <line x1="50" y1="18" x2="50" y2="82" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4 3" />
                 <circle cx="33" cy="50" r="9" stroke="#ffd43b" stroke-width="2" />
@@ -776,131 +880,218 @@
                 <path d="M28 12h44" stroke="#ffd43b" stroke-width="2.5" stroke-linecap="round" />
               </svg>
             </div>
-            <div style="display:flex;justify-content:space-between;font-size:10px;color:#22d3ee;opacity:0.9;">
+            <div class="poster-foot poster-accent-cyan">
               <span>VOICE REMINDER + DTMF</span><span>FIREBASE + AI SCAN</span>
             </div>
           </div>`;
       case 'ach-4g':
         return `
-          <div class="poster-card" style="background:linear-gradient(135deg,#0b1026,#0f2b46,#0a7a8c);color:#fff;">
-            <div style="font-size:10px;font-weight:700;letter-spacing:0.08em;color:#ffd43b;text-transform:uppercase;">A7680C 4G Cellular Module</div>
-            <div>
-              <div class="font-display" style="font-size:28px;line-height:0.94;font-weight:800;text-transform:uppercase;">Automated Voice<br/>&amp; DTMF Confirm</div>
-              <p style="margin-top:10px;font-size:12px;color:#d0e7ee;">Places real cellular reminder calls when it is time for medication and logs patient keypress confirmation.</p>
+          <div class="poster-card poster-4g">
+            <div class="poster-head">
+              <span class="poster-accent-gold">A7680C 4G Cellular Module</span>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid rgba(255,255,255,0.16);padding-top:12px;font-size:11px;">
-              <div><div style="color:#ffd43b;font-weight:700;">DS3231</div><div style="opacity:0.75;">Precision RTC</div></div>
-              <div><div style="color:#ffd43b;font-weight:700;">Dual Servo</div><div style="opacity:0.75;">Auto Dispense</div></div>
-              <div><div style="color:#ffd43b;font-weight:700;">5V 3A UPS</div><div style="opacity:0.75;">Power Backup</div></div>
+            <div>
+              <div class="font-display poster-title">Automated Voice<br/>&amp; DTMF Confirm</div>
+              <p class="poster-copy">Places real cellular reminder calls when it is time for medication and logs patient keypress confirmation.</p>
+            </div>
+            <div class="poster-metrics-3">
+              <div><div class="poster-accent-gold" style="font-weight:700;">DS3231</div><div style="opacity:0.8;">Precision RTC</div></div>
+              <div><div class="poster-accent-gold" style="font-weight:700;">Dual Servo</div><div style="opacity:0.8;">Auto Dispense</div></div>
+              <div><div class="poster-accent-gold" style="font-weight:700;">5V 3A UPS</div><div style="opacity:0.8;">Power Backup</div></div>
             </div>
           </div>`;
       case 'ach-dashboard':
         return `
-          <div class="poster-card" style="background:#0b1026;color:#fff;">
-            <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">
-              <span style="color:#38bdf8;">HopThuocTuDong Cloud</span><span style="color:#ffd43b;">Firebase Hosting</span>
+          <div class="poster-card poster-dashboard">
+            <div class="poster-head">
+              <span class="poster-accent-cyan">HopThuocTuDong Cloud</span><span class="poster-accent-gold">Firebase Hosting</span>
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;">
-              <div style="border:1px solid rgba(255,255,255,0.14);border-radius:8px;padding:10px;background:rgba(255,255,255,0.05);">
-                <div style="font-size:9px;color:#94a3b8;">MAX30102 VITALS</div>
-                <div class="font-display" style="font-size:20px;font-weight:800;color:#34d399;margin-top:4px;">98% SpO2</div>
+            <div class="poster-stat-grid">
+              <div class="poster-stat-box">
+                <div class="poster-stat-label">MAX30102 VITALS</div>
+                <div class="font-display poster-stat-val poster-accent-emerald">98% SpO2</div>
               </div>
-              <div style="border:1px solid rgba(255,255,255,0.14);border-radius:8px;padding:10px;background:rgba(255,255,255,0.05);">
-                <div style="font-size:9px;color:#94a3b8;">AI PRESCRIPTION</div>
-                <div class="font-display" style="font-size:20px;font-weight:800;color:#ffd43b;margin-top:4px;">Auto Parse</div>
+              <div class="poster-stat-box">
+                <div class="poster-stat-label">AI PRESCRIPTION</div>
+                <div class="font-display poster-stat-val poster-accent-gold">Auto Parse</div>
               </div>
             </div>
-            <div style="font-size:11px;color:#a9b3d1;">Real-time dose schedule sync between caregivers and ESP32-S3 hardware.</div>
+            <div class="poster-copy">Real-time dose schedule sync between caregivers and ESP32-S3 hardware.</div>
           </div>`;
       case 'phoneintel':
         return `
-          <div class="poster-card" style="background:#080d1a;color:#34d399;font-family:var(--mono);">
-            <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(52,211,153,0.2);padding-bottom:8px;font-size:10px;color:#a7f3d0;">
-              <span>@PhoneIntelxBot — aiogram</span><span style="color:#ffd43b;">PYTHON</span>
+          <div class="poster-card poster-phoneintel">
+            <div class="poster-head poster-head-lined">
+              <span>@PhoneIntelxBot — aiogram</span><span class="poster-accent-gold">PYTHON</span>
             </div>
-            <div style="font-size:11px;line-height:1.6;">
+            <div class="poster-terminal">
               <div style="color:#fff;">/lookup +84 9xx xxx xxx</div>
               <div>[OK] Format valid · E.164 normalized</div>
               <div>[OK] Region: Vietnam · Carrier parsed</div>
-              <div style="color:#ffd43b;">&gt; OSINT report dispatched in 0.24s</div>
+              <div class="poster-accent-gold">&gt; OSINT report dispatched in 0.24s</div>
             </div>
-            <div style="font-size:10px;color:#6ee7b7;opacity:0.85;">ASYNC TELEGRAM BOT · PHONE INTELLIGENCE</div>
+            <div class="poster-foot poster-accent-emerald">
+              <span>ASYNC TELEGRAM BOT</span><span>PHONE INTELLIGENCE</span>
+            </div>
           </div>`;
       case 'cachyos':
         return `
-          <div class="poster-card" style="background:linear-gradient(135deg,#07131e,#0e2438 55%,#0f766e);color:#fff;font-family:var(--mono);">
-            <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:0.08em;">
-              <span style="color:#5eead4;">CACHYOS · ARCH LINUX</span><span style="color:#ffd43b;">WAYLAND</span>
+          <div class="poster-card poster-cachyos">
+            <div class="poster-head">
+              <span class="poster-accent-mint">CACHYOS · ARCH LINUX</span><span class="poster-accent-gold">WAYLAND</span>
             </div>
             <div>
-              <div class="font-display" style="font-size:25px;line-height:0.94;font-weight:800;text-transform:uppercase;">Hyprland &amp; Niri<br/>Desktop Rice</div>
-              <div style="margin-top:10px;font-size:10.5px;color:#cbd5e1;line-height:1.5;">
-                <div>$ wall-kuroha &nbsp;&nbsp;# mpvpaper systemd</div>
+              <div class="font-display poster-title">Hyprland &amp; Niri<br/>Desktop Rice</div>
+              <div class="poster-terminal" style="margin-top:8px;color:#cbd5e1;">
+                <div>$ wall-kuroha &nbsp;# mpvpaper systemd</div>
                 <div>$ shell: fish · term: foot · fm: dolphin</div>
               </div>
             </div>
-            <div style="font-size:10px;color:#99f6e4;">INTEL I5-6200U · FCITX5 · RUSTDESK</div>
+            <div class="poster-foot poster-accent-mint">
+              <span>INTEL I5-6200U</span><span>FCITX5 · RUSTDESK</span>
+            </div>
           </div>`;
       case 'cinema':
         return `
-          <div class="poster-card" style="background:linear-gradient(145deg,#1c1208,#451a03 55%,#b45309);color:#fff;">
-            <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">
-              <span style="color:#fde68a;">TRIBUTE DOCUMENTARY</span><span>NOV 2026</span>
+          <div class="poster-card poster-cinema">
+            <div class="poster-head">
+              <span class="poster-accent-amber">TRIBUTE DOCUMENTARY</span><span>NOV 2026</span>
             </div>
             <div>
-              <div class="font-display" style="font-size:28px;line-height:0.92;font-weight:800;text-transform:uppercase;">NGƯỜI GIEO NẮNG</div>
-              <p style="margin-top:8px;font-size:11.5px;color:#fef3c7;">Honoring teachers at Trường THPT Thống Nhất B through cinematic AI storytelling.</p>
+              <div class="font-display poster-title">NGƯỜI GIEO NẮNG</div>
+              <p class="poster-copy">Honoring teachers at Trường THPT Thống Nhất B through cinematic AI storytelling.</p>
             </div>
-            <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.2);padding-top:8px;font-size:10px;color:#fde68a;">
+            <div class="poster-foot poster-accent-amber">
               <span>AI VIDEO DIRECTION</span><span>THPT THỐNG NHẤT B</span>
             </div>
           </div>`;
       case 'lab-1':
         return `
-          <div class="poster-card" style="background:linear-gradient(155deg,#07131e,#0f2d3f);color:#fff;">
-            <div><div style="font-size:9px;font-weight:700;letter-spacing:0.1em;color:#5eead4;text-transform:uppercase;">WAYLAND COMPOSITORS</div><div class="font-display" style="margin-top:4px;font-size:19px;font-weight:800;">HYPRLAND / NIRI</div></div>
-            <div style="font-family:var(--mono);font-size:10px;color:#cbd5e1;border:1px solid rgba(94,234,212,0.28);padding:10px;border-radius:6px;background:rgba(0,0,0,0.25);">OS: CachyOS<br/>WM: Hyprland<br/>Alt: Niri</div>
-            <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.14);padding-top:8px;font-size:10px;font-weight:700;"><span>Fish + foot</span><span style="color:#ffd43b;">ARCH</span></div>
+          <div class="poster-card poster-lab-1">
+            <div>
+              <div class="poster-lab-kicker poster-accent-mint">WAYLAND COMPOSITORS</div>
+              <div class="font-display poster-lab-title">HYPRLAND / NIRI</div>
+            </div>
+            <div class="poster-code-box">OS: CachyOS<br/>WM: Hyprland<br/>Alt: Niri</div>
+            <div class="poster-foot"><span>Fish + foot</span><span class="poster-accent-gold">ARCH</span></div>
           </div>`;
       case 'lab-2':
         return `
-          <div class="poster-card" style="background:linear-gradient(155deg,#0b1026,#1e1b4b);color:#fff;">
-            <div><div style="font-size:9px;font-weight:700;letter-spacing:0.1em;color:#ffd43b;text-transform:uppercase;">LIVE WALLPAPERS</div><div class="font-display" style="margin-top:4px;font-size:19px;font-weight:800;">MPVPAPER</div></div>
-            <div style="font-family:var(--mono);font-size:9.5px;color:#a5b4fc;line-height:1.5;">• kuroha_1080.mp4<br/>• japanese_aesthetic.mp4<br/>• systemd --user</div>
-            <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.14);padding-top:8px;font-size:10px;font-weight:700;"><span>Shell Aliases</span><span style="color:#38bdf8;">FAST SWAP</span></div>
+          <div class="poster-card poster-lab-2">
+            <div>
+              <div class="poster-lab-kicker poster-accent-gold">LIVE WALLPAPERS</div>
+              <div class="font-display poster-lab-title">MPVPAPER</div>
+            </div>
+            <div class="poster-terminal" style="color:#c7d2fe;">• kuroha_1080.mp4<br/>• japanese_aesthetic.mp4<br/>• systemd --user</div>
+            <div class="poster-foot"><span>Shell Aliases</span><span class="poster-accent-cyan">FAST SWAP</span></div>
           </div>`;
       case 'lab-3':
         return `
-          <div class="poster-card" style="background:linear-gradient(155deg,#291506,#78350f);color:#fff;">
-            <div><div style="font-size:9px;font-weight:700;letter-spacing:0.1em;color:#fde68a;text-transform:uppercase;">AI CINEMA</div><div class="font-display" style="margin-top:4px;font-size:19px;font-weight:800;">NGƯỜI GIEO NẮNG</div></div>
-            <div style="font-size:11px;color:#fef3c7;">Documentary tribute honoring teachers at Trường THPT Thống Nhất B.</div>
-            <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.18);padding-top:8px;font-size:10px;font-weight:700;"><span>Nov 2026</span><span style="color:#ffd43b;">FILM</span></div>
+          <div class="poster-card poster-lab-3">
+            <div>
+              <div class="poster-lab-kicker poster-accent-amber">AI CINEMA</div>
+              <div class="font-display poster-lab-title">NGƯỜI GIEO NẮNG</div>
+            </div>
+            <div class="poster-copy">Documentary tribute honoring teachers at Trường THPT Thống Nhất B.</div>
+            <div class="poster-foot"><span>Nov 2026</span><span class="poster-accent-gold">FILM</span></div>
           </div>`;
       case 'lab-4':
         return `
-          <div class="poster-card" style="background:linear-gradient(155deg,#081c24,#0a4d5c);color:#fff;">
-            <div><div style="font-size:9px;font-weight:700;letter-spacing:0.1em;color:#7ee8fa;text-transform:uppercase;">TOOLING</div><div class="font-display" style="margin-top:4px;font-size:19px;font-weight:800;">DEV WORKFLOW</div></div>
-            <div style="font-family:var(--mono);font-size:9.5px;color:#d0f0f7;line-height:1.55;">Cursor · Claude CLI<br/>VS Code · PlatformIO<br/>Firebase · RustDesk</div>
-            <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.16);padding-top:8px;font-size:10px;font-weight:700;"><span>i5-6200U</span><span style="color:#ffd43b;">LEAN</span></div>
+          <div class="poster-card poster-lab-4">
+            <div>
+              <div class="poster-lab-kicker poster-accent-cyan">TOOLING</div>
+              <div class="font-display poster-lab-title">DEV WORKFLOW</div>
+            </div>
+            <div class="poster-terminal" style="color:#d0f0f7;">Cursor · Claude CLI<br/>VS Code · PlatformIO<br/>Firebase · RustDesk</div>
+            <div class="poster-foot"><span>i5-6200U</span><span class="poster-accent-gold">LEAN</span></div>
           </div>`;
       default:
-        return `<div class="poster-card" style="background:var(--ink);color:#fff;align-items:center;justify-content:center;"><span class="font-display" style="font-size:22px;font-weight:800;">${esc(title)}</span></div>`;
+        return `<div class="poster-card poster-default"><span class="font-display poster-lab-title">${esc(title)}</span></div>`;
     }
   }
 
   // =========================================================================
-  // 7. TRẠNG THÁI ỨNG DỤNG & RENDER GIAO DIỆN
+  // 9. TOAST, THEME & APPLICATION STATE
   // =========================================================================
   const THEME_STORAGE_KEY = 'ln-portfolio-theme';
+  let toastShowTimer = null;
+  let toastHideTimer = null;
 
-  function getActiveTheme() {
-    const attr = document.documentElement.getAttribute('data-theme');
-    return attr === 'light' ? 'light' : 'dark';
+  function showToast(message) {
+    const host = document.getElementById('toast-host');
+    if (!host) return;
+    clearTimeout(toastShowTimer);
+    clearTimeout(toastHideTimer);
+    host.innerHTML = `
+      <div class="toast-pill" id="active-toast">
+        <span class="toast-pill-icon" aria-hidden="true">${ICONS.check}</span>
+        <span>${esc(message)}</span>
+      </div>
+    `;
+    const pill = document.getElementById('active-toast');
+    if (pill) {
+      requestAnimationFrame(() => {
+        pill.classList.add('is-shown');
+      });
+    }
+    toastShowTimer = setTimeout(() => {
+      const current = document.getElementById('active-toast');
+      if (current) {
+        current.classList.remove('is-shown');
+        toastHideTimer = setTimeout(() => {
+          if (host.contains(current)) host.innerHTML = '';
+        }, 280);
+      }
+    }, 2400);
   }
 
+  function getActiveTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function parseSlugFromLocation() {
+    const hashMatch = window.location.hash.match(/^#\/project\/([^/]+)$/);
+    if (hashMatch) {
+      const candidate = decodeURIComponent(hashMatch[1]);
+      return PROJECTS.some((p) => p.slug === candidate) ? candidate : null;
+    }
+    const pathMatch = window.location.pathname.match(/\/project\/([^/]+)\/?$/);
+    if (pathMatch) {
+      const candidate = decodeURIComponent(pathMatch[1]);
+      return PROJECTS.some((p) => p.slug === candidate) ? candidate : null;
+    }
+    return null;
+  }
+
+  const state = {
+    theme: getActiveTheme(),
+    portraitAuraPinned: false,
+    profile: DEFAULT_PROFILE,
+    activeSlug: parseSlugFromLocation(),
+    activeSection: '',
+    hoveredNavId: null,
+    savedHomeScrollY: 0,
+    projectFilter: 'all',
+    achievementSlideIdx: 0,
+    achHovered: false,
+    lightboxItems: [],
+    lightboxIndex: null,
+    lastFocusedEl: null,
+    mobileMenuOpen: false,
+  };
+
+  let themeTransitionTimer = null;
+
   function applyTheme(nextTheme, announce = false) {
-    const theme = nextTheme === 'light' ? 'light' : 'dark';
+    const theme = nextTheme === 'dark' ? 'dark' : 'light';
     state.theme = theme;
+    if (announce && !isReducedMotion() && perfEngine.tier !== 'low') {
+      clearTimeout(themeTransitionTimer);
+      document.documentElement.classList.add('is-theme-transitioning');
+      themeTransitionTimer = setTimeout(() => {
+        document.documentElement.classList.remove('is-theme-transitioning');
+      }, 340);
+    }
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.style.colorScheme = theme;
     const meta = document.getElementById('meta-theme-color');
@@ -941,80 +1132,21 @@
     `;
   }
 
-  const state = {
-    theme: getActiveTheme(),
-    portraitMode: 'studio',
-    profile: DEFAULT_PROFILE,
-    activeSlug: parseSlugFromLocation(),
-    activeSection: '',
-    hoveredNavId: null,
-    savedHomeScrollY: 0,
-    projectFilter: 'all',
-    achievementSlideIdx: 0,
-    achHovered: false,
-    lightboxItems: [],
-    lightboxIndex: null,
-    lastFocusedEl: null,
-    mobileMenuOpen: false,
-  };
-
-  function parseSlugFromLocation() {
-    const hashMatch = window.location.hash.match(/^#\/project\/([^/]+)$/);
-    if (hashMatch) return decodeURIComponent(hashMatch[1]);
-    const pathMatch = window.location.pathname.match(/\/project\/([^/]+)\/?$/);
-    return pathMatch ? decodeURIComponent(pathMatch[1]) : null;
-  }
-
-  function setRouteSlug(slug, restoreHomeScroll = false) {
-    const root = document.getElementById('app');
-    if (slug && !state.activeSlug) {
-      state.savedHomeScrollY = window.scrollY;
-    } else if (!slug && !restoreHomeScroll) {
-      state.savedHomeScrollY = 0;
-    }
-
-    const commit = () => {
-      state.activeSlug = slug;
-      const targetHash = slug ? `#/project/${encodeURIComponent(slug)}` : '';
-      if (targetHash) {
-        if (window.location.hash !== targetHash) {
-          window.history.pushState({ slug }, '', targetHash);
-        }
-      } else if (window.location.hash.startsWith('#/project/')) {
-        window.history.pushState(
-          { slug: null },
-          '',
-          window.location.pathname + window.location.search,
-        );
-      }
-
-      renderApp();
-      const destinationY = !slug && restoreHomeScroll ? state.savedHomeScrollY : 0;
-      setImmediateScroll(destinationY);
-      requestAnimationFrame(() => {
-        if (root) root.classList.remove('is-route-leaving');
-      });
-    };
-
-    if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      commit();
-      return;
-    }
-    root.classList.add('is-route-leaving');
-    setTimeout(commit, 180);
-  }
-
+  // =========================================================================
+  // 10. HTML TEMPLATES (SEMANTIC, ACCESSIBLE, ZERO INLINE BLOAT)
+  // =========================================================================
   function renderHeader(p) {
     return `
       <header class="site-header" id="site-header">
         <div class="header-outer">
           <div class="header-bar">
             <a href="#top" class="header-brand" data-nav-home>
+              <span class="brand-monogram" aria-hidden="true">${esc(p.monogram || 'LN')}</span>
               <span>${esc(p.fullName)}</span>
             </a>
-            <nav class="header-nav" aria-label="Sections">
+            <nav class="header-nav" id="header-nav" aria-label="Sections">
+              <span class="nav-active-pill" id="nav-active-pill" aria-hidden="true"></span>
               <ul class="header-nav-list" id="header-nav-list">
-                <span class="nav-active-pill" id="nav-active-pill" aria-hidden="true"></span>
                 ${NAV_SECTIONS.map(
                   (sec) =>
                     `<li><a href="#${sec.id}" class="header-nav-link" data-nav-sec="${sec.id}">${esc(sec.label)}</a></li>`,
@@ -1026,7 +1158,7 @@
               <div class="header-cta-wrap">
                 <a href="#contact" class="header-cta"><span>Contact</span>${ICONS.arrowUpRight}</a>
               </div>
-              <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+              <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-dropdown">
                 ${ICONS.menu}
               </button>
             </div>
@@ -1038,7 +1170,7 @@
               (sec) =>
                 `<li><a href="#${sec.id}" class="mobile-dropdown-link" data-mobile-sec="${sec.id}"><span>${esc(sec.label)}</span>${ICONS.arrowUpRight}</a></li>`,
             ).join('')}
-            <li><a href="#contact" class="mobile-dropdown-cta"><span>Contact</span>${ICONS.arrowUpRight}</a></li>
+            <li><a href="#contact" class="mobile-dropdown-cta" data-mobile-cta><span>Contact</span>${ICONS.arrowUpRight}</a></li>
           </ul>
         </div>
       </header>
@@ -1050,6 +1182,7 @@
       .map(
         (proj, idx) => `
       <li class="project-card reveal" style="--i:${idx};">
+        ${CARD_BEAM_HTML}
         <button type="button" class="chamfer project-poster-btn" data-open-project="${esc(proj.slug)}" aria-label="Open ${esc(proj.title)} case study">
           <div class="project-poster-inner">
             ${renderPosterHtml(proj.posterKind, proj.image, proj.alt, proj.title)}
@@ -1058,47 +1191,39 @@
             <span>Case study</span>${ICONS.arrowUpRight}
           </span>
         </button>
-        <div class="project-meta-row">
-          <p class="kicker">${esc(proj.category)}</p>
-          <div class="project-stack-mini" aria-label="Key technologies">
-            ${(proj.stack || [])
-              .slice(0, 3)
-              .map((tech) => `<span>${esc(tech)}</span>`)
-              .join('')}
+        <div class="project-body">
+          <div class="project-meta-row">
+            <p class="kicker">${esc(proj.category)}</p>
+            <div class="project-stack-mini" aria-label="Key technologies">
+              ${(proj.stack || [])
+                .slice(0, 3)
+                .map((tech) => `<span>${esc(tech)}</span>`)
+                .join('')}
+            </div>
           </div>
-        </div>
-        <h3 class="font-display project-title">${esc(proj.title)}</h3>
-        <p class="project-summary">${esc(proj.summary)}</p>
-        <div class="project-actions">
-          <button type="button" class="chamfer btn-teal" data-open-project="${esc(proj.slug)}"><span>Details</span>${ICONS.arrowUpRight}</button>
-          ${
-            proj.liveUrl
-              ? `<a href="${esc(safeUrl(proj.liveUrl))}" target="_blank" rel="noopener noreferrer" class="underline-link"><span>Live site</span>${ICONS.arrowUpRight}</a>`
-              : ''
-          }
+          <h3 class="font-display project-title">${esc(proj.title)}</h3>
+          <p class="project-summary">${esc(proj.summary)}</p>
+          <div class="project-actions">
+            <button type="button" class="chamfer btn-teal" data-open-project="${esc(proj.slug)}"><span>Details</span>${ICONS.arrowUpRight}</button>
+            ${
+              proj.liveUrl
+                ? `<a href="${esc(safeUrl(proj.liveUrl))}" target="_blank" rel="noopener noreferrer" class="underline-link"><span>Live site</span>${ICONS.arrowUpRight}</a>`
+                : ''
+            }
+          </div>
         </div>
       </li>`,
       )
       .join('');
   }
 
-  function getFilterCounts() {
-    const counts = { all: PROJECTS.length, web: 0, data: 0, hardware: 0 };
-    PROJECTS.forEach((proj) => {
-      if (counts[proj.filterGroup] !== undefined) counts[proj.filterGroup]++;
-    });
-    return counts;
-  }
-
   function renderHome() {
     const p = state.profile;
     const latest = PROJECTS.find((item) => item.slug === p.latestProjectSlug) || PROJECTS[0];
-    const spark = buildSparklineData([18, 22, 34, 41, 37, 45, 39, 48], 180, 32);
     const filtered =
       state.projectFilter === 'all'
         ? PROJECTS
         : PROJECTS.filter((item) => item.filterGroup === state.projectFilter);
-    const filterCounts = getFilterCounts();
 
     const ach = ACHIEVEMENTS[0];
     const activeSlide = ach.slides[state.achievementSlideIdx] || ach.slides[0];
@@ -1108,7 +1233,7 @@
       ${renderHeader(p)}
       <main>
         <!-- HERO -->
-        <section id="top" class="hero-section">
+        <section id="top" class="hero-section is-inview">
           <div class="ambient-aurora aurora-hero-1" aria-hidden="true"></div>
           <div class="ambient-aurora aurora-hero-2" aria-hidden="true"></div>
           ${renderTopoSvg(false, 0.4)}
@@ -1133,13 +1258,15 @@
               <div class="hero-center">
                 <div class="portrait-stage" id="hero-parallax">
                   <div class="portrait-glow" aria-hidden="true"></div>
-                  <div class="portrait-mask" id="hero-portrait-lens" aria-label="Di chuột qua ảnh chân dung để chuyển đổi sang phiên bản liquid chrome">
-                    <div class="portrait-border-halo" aria-hidden="true"></div>
+                  <div class="portrait-mask ${state.portraitAuraPinned ? 'is-aura-toggled' : ''}" id="hero-portrait-lens">
+                    <div class="portrait-border-aura" aria-hidden="true"></div>
                     <div class="portrait-border-beam" aria-hidden="true"></div>
                     <div class="portrait-clip">
                       <img
                         src="${esc(p.studioPortrait)}"
                         alt="Studio portrait of ${esc(p.fullName)}"
+                        width="946"
+                        height="1280"
                         decoding="async"
                         fetchpriority="high"
                         class="portrait-img portrait-studio"
@@ -1148,14 +1275,17 @@
                       <img
                         src="${esc(p.auraPortrait)}"
                         alt="Liquid chrome aura portrait of ${esc(p.fullName)}"
+                        width="946"
+                        height="1280"
+                        loading="lazy"
                         decoding="async"
                         class="portrait-img portrait-aura"
                         id="hero-portrait-aura-img"
                       />
                       <div class="portrait-cursor-ring" id="portrait-cursor-ring" aria-hidden="true"></div>
                       <div class="portrait-fallback font-display" id="hero-portrait-fallback">
-                        <span style="font-size:48px;font-weight:800;letter-spacing:-0.03em;">${esc(p.monogram || 'LN')}</span>
-                        <span style="font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:var(--yellow);text-transform:uppercase;">${esc(p.currentlyRole)}</span>
+                        <span class="portrait-fallback-monogram">${esc(p.monogram || 'LN')}</span>
+                        <span class="portrait-fallback-role">${esc(p.currentlyRole)}</span>
                       </div>
                     </div>
                   </div>
@@ -1164,8 +1294,8 @@
 
               <aside class="hero-right" aria-label="At a glance">
                 <div class="bracket-frame bracket-hover spotlight-card telemetry-card">
-                  ${bracketCorners()}
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  ${bracketCorners(true)}
+                  <div class="telemetry-head">
                     <p class="kicker">Currently</p>
                     <span class="live-dot" aria-hidden="true"></span>
                   </div>
@@ -1173,35 +1303,35 @@
                   <p class="telemetry-sub">${esc(p.currentlyOrg)}</p>
                 </div>
 
-                <div class="bracket-frame bracket-hover spotlight-card telemetry-card" style="padding:0;">
-                  ${bracketCorners()}
+                <div class="bracket-frame bracket-hover spotlight-card telemetry-card telemetry-card-flush">
+                  ${bracketCorners(true)}
                   <button type="button" class="telemetry-btn" data-open-project="${esc(latest.slug)}">
-                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div class="telemetry-head">
                       <p class="kicker">Latest project</p>
-                      <span style="color:var(--accent-teal);">${ICONS.arrowUpRight}</span>
+                      <span class="telemetry-arrow">${ICONS.arrowUpRight}</span>
                     </div>
                     <p class="telemetry-title">${esc(latest.title)}</p>
                     <p class="telemetry-sub">${esc(latest.category)}</p>
-                    <svg viewBox="0 0 180 32" class="sparkline-svg" fill="none" aria-hidden="true" style="color:var(--accent-teal);">
+                    <svg viewBox="0 0 180 32" class="sparkline-svg" fill="none" aria-hidden="true">
                       <defs>
                         <linearGradient id="sparkAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stop-color="currentColor" stop-opacity="0.28" />
+                          <stop offset="0%" stop-color="currentColor" stop-opacity="0.26" />
                           <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
                         </linearGradient>
                       </defs>
-                      <path d="${spark.area}" fill="url(#sparkAreaGrad)" />
-                      <path d="${spark.line}" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="animate-spark" />
-                      <circle cx="${spark.endX}" cy="${spark.endY}" r="3.2" fill="currentColor" class="spark-dot" />
+                      <path d="${HERO_SPARKLINE.area}" fill="url(#sparkAreaGrad)" />
+                      <path d="${HERO_SPARKLINE.line}" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="animate-spark" />
+                      <circle cx="${HERO_SPARKLINE.endX}" cy="${HERO_SPARKLINE.endY}" r="3.2" fill="currentColor" class="spark-dot" />
                     </svg>
                   </button>
                 </div>
 
                 <div class="bracket-frame bracket-hover spotlight-card telemetry-card">
-                  ${bracketCorners()}
+                  ${bracketCorners(true)}
                   <p class="kicker">At a glance</p>
                   <dl class="glance-grid">
                     <div><dt>Projects</dt><dd class="font-display tabular-nums" data-countup="${PROJECTS.length}">${PROJECTS.length}</dd></div>
-                    <div><dt>Skills</dt><dd class="font-display tabular-nums" data-countup="${SKILL_GROUPS.reduce((sum, g) => sum + g.items.length, 0)}">${SKILL_GROUPS.reduce((sum, g) => sum + g.items.length, 0)}</dd></div>
+                    <div><dt>Skills</dt><dd class="font-display tabular-nums" data-countup="${TOTAL_SKILL_COUNT}">${TOTAL_SKILL_COUNT}</dd></div>
                     <div><dt>Tracks</dt><dd class="font-display tabular-nums" data-countup="${SAAS_VENTURES.length + 1}">${SAAS_VENTURES.length + 1}</dd></div>
                   </dl>
                 </div>
@@ -1214,6 +1344,7 @@
                 <span>Scroll to explore</span>
               </div>
               <a href="#projects" class="view-projects-btn">
+                ${CARD_BEAM_HTML}
                 <span class="btn-tick-tr" aria-hidden="true"></span>
                 <span class="btn-tick-bl" aria-hidden="true"></span>
                 <span>View projects</span>
@@ -1230,10 +1361,10 @@
           ${renderTopoSvg(true, 1.2)}
           <div class="container">
             <div class="section-head reveal reveal-wipe">
-              <h2 class="font-display section-h2" style="color:#fff;">About</h2>
+              <h2 class="font-display section-h2 section-h2-invert">About</h2>
               <div class="section-sub-right">
                 <p class="kicker kicker-yellow">Who I am</p>
-                <p style="color:var(--ink-dark-muted);">${esc(p.location)}</p>
+                <p class="section-sub-caption section-sub-caption-dark">${esc(p.location)}</p>
               </div>
             </div>
             <div class="about-grid-wrap">
@@ -1246,7 +1377,7 @@
                   .map(
                     (item, idx) => `
                   <div class="bracket-frame bracket-dark bracket-hover spotlight-card about-card reveal" style="--i:${idx};">
-                    ${bracketCorners()}
+                    ${bracketCorners(true)}
                     <dt class="kicker kicker-yellow">${esc(item.label)}</dt>
                     <dd>${esc(item.value)}</dd>
                   </div>`,
@@ -1265,7 +1396,7 @@
               <h2 class="font-display section-h2">KHKT &amp; Research</h2>
               <div class="section-sub-right">
                 <p class="kicker">Student Engineering</p>
-                <p style="color:var(--fg-soft);">Hardware &amp; Software</p>
+                <p class="section-sub-caption">Hardware &amp; Software</p>
               </div>
             </div>
 
@@ -1275,7 +1406,7 @@
                 <div class="ach-media-col">
                   <div class="chamfer ach-carousel-box" id="ach-carousel-box">
                     <span class="ach-zoom-hint" aria-hidden="true">${ICONS.zoom}<span>Inspect</span></span>
-                    <button type="button" class="ach-inspect-btn" id="ach-inspect-btn" aria-label="Inspect ${esc(activeSlide.caption)}">
+                    <button type="button" class="ach-inspect-btn" id="ach-inspect-btn" data-ach-inspect aria-label="Inspect ${esc(activeSlide.caption)}">
                       <div class="ach-slide-stage" id="ach-slide-stage">
                         ${ach.slides
                           .map(
@@ -1289,7 +1420,7 @@
                     </button>
                     <div class="ach-caption-bar" id="ach-caption-bar">${esc(activeSlide.caption)}</div>
                     <div class="ach-controls">
-                      <button type="button" class="ach-arrow-btn" id="ach-prev-btn" aria-label="Previous slide">${ICONS.chevronLeft}</button>
+                      <button type="button" class="ach-arrow-btn" data-ach-step="-1" aria-label="Previous slide">${ICONS.chevronLeft}</button>
                       <div class="ach-dots">
                         ${ach.slides
                           .map(
@@ -1298,7 +1429,7 @@
                           )
                           .join('')}
                       </div>
-                      <button type="button" class="ach-arrow-btn" id="ach-next-btn" aria-label="Next slide">${ICONS.chevronRight}</button>
+                      <button type="button" class="ach-arrow-btn" data-ach-step="1" aria-label="Next slide">${ICONS.chevronRight}</button>
                     </div>
                     <div class="ach-progress-track" aria-hidden="true">
                       <div class="ach-progress-fill" id="ach-progress-fill"></div>
@@ -1320,12 +1451,7 @@
                     <div><dt>Role</dt><dd>${esc(ach.role)}</dd></div>
                   </dl>
                   <div class="tag-row">
-                    ${ach.tags
-                      .map(
-                        (t, idx) =>
-                          `${idx > 0 ? '<span aria-hidden="true">·</span>' : ''}<span class="tag-box">${esc(t)}</span>`,
-                      )
-                      .join('')}
+                    ${ach.tags.map((t) => `<span class="tag-box">${esc(t)}</span>`).join('')}
                   </div>
                   <div class="text-links-row">
                     <button type="button" class="underline-link" data-open-project="${esc(ach.storySlug)}"><span>System details</span>${ICONS.arrowUpRight}</button>
@@ -1338,14 +1464,14 @@
         </section>
 
         <!-- SKILLS -->
-        <section id="skills" class="section-light">
+        <section id="skills" class="section-light section-alt">
           ${renderTopoSvg(false, 3.7)}
           <div class="container">
             <div class="section-head reveal reveal-wipe">
               <h2 class="font-display section-h2">Skills</h2>
               <div class="section-sub-right">
                 <p class="kicker">What I work with</p>
-                <p style="color:var(--fg-soft);">${SKILL_GROUPS.length} core domains</p>
+                <p class="section-sub-caption">${SKILL_GROUPS.length} core domains</p>
               </div>
             </div>
 
@@ -1353,7 +1479,7 @@
               ${SKILL_GROUPS.map(
                 (g, gIdx) => `
                 <article class="bracket-frame bracket-hover spotlight-card skill-card reveal" style="--i:${gIdx};">
-                  ${bracketCorners()}
+                  ${bracketCorners(true)}
                   <div class="skill-card-head">
                     <p class="kicker">${esc(g.kicker)}</p>
                     <span class="skill-index tabular-nums">0${gIdx + 1}</span>
@@ -1383,19 +1509,14 @@
           <div class="container">
             <div class="section-head reveal reveal-wipe">
               <h2 class="font-display section-h2">Projects</h2>
-              <div class="filter-bar" id="project-filter-bar" role="group" aria-label="Filter projects by category">
-                <span class="filter-active-pill" id="filter-active-pill" aria-hidden="true"></span>
-                ${[
-                  { id: 'all', label: 'All works' },
-                  { id: 'web', label: 'Web & Media' },
-                  { id: 'data', label: 'Bots & Linux' },
-                  { id: 'hardware', label: 'IoT & Hardware' },
-                ]
-                  .map(
+              <div class="filter-bar-scroll">
+                <div class="filter-bar" id="project-filter-bar" role="group" aria-label="Filter projects by category">
+                  <span class="filter-active-pill" id="filter-active-pill" aria-hidden="true"></span>
+                  ${PROJECT_FILTER_TABS.map(
                     (tab) =>
-                      `<button type="button" class="filter-btn ${state.projectFilter === tab.id ? 'is-active' : ''}" data-filter="${tab.id}" aria-pressed="${state.projectFilter === tab.id}"><span>${tab.label}</span><span class="filter-count tabular-nums">${filterCounts[tab.id]}</span></button>`,
-                  )
-                  .join('')}
+                      `<button type="button" class="filter-btn ${state.projectFilter === tab.id ? 'is-active' : ''}" data-filter="${tab.id}" aria-pressed="${state.projectFilter === tab.id}"><span>${tab.label}</span><span class="filter-count tabular-nums">${FILTER_COUNTS[tab.id]}</span></button>`,
+                  ).join('')}
+                </div>
               </div>
             </div>
 
@@ -1406,14 +1527,14 @@
         </section>
 
         <!-- FEATURED BUILDS & LAB -->
-        <section id="business" class="section-light">
+        <section id="business" class="section-light section-alt">
           ${renderTopoSvg(false, 6.1)}
           <div class="container">
             <div class="section-head reveal reveal-wipe">
               <h2 class="font-display section-h2">Featured Lab</h2>
               <div class="section-sub-right">
                 <p class="kicker">Active builds</p>
-                <p style="color:var(--fg-soft);">Web, IoT &amp; Linux</p>
+                <p class="section-sub-caption">Web, IoT &amp; Linux</p>
               </div>
             </div>
 
@@ -1421,14 +1542,14 @@
               <p class="kicker">Flagship</p>
               <div class="sub-divider-row">
                 <h3 class="font-display">Core platforms</h3>
-                <p style="font-size:14px;color:var(--fg-soft);">Built &amp; deployed by me</p>
+                <p class="sub-divider-note">Built &amp; deployed by me</p>
               </div>
             </div>
 
             <ul class="saas-list">
               ${SAAS_VENTURES.map((v, idx) => {
                 const rev = idx % 2 === 1;
-                const accentColor = v.accentColor === 'blue' ? 'var(--accent-blue)' : 'var(--accent-teal)';
+                const isBlue = v.accentColor === 'blue';
                 return `
                   <li class="reveal" style="--i:${idx};">
                     <article class="bracket-frame spotlight-card saas-card">
@@ -1445,13 +1566,13 @@
                       <div class="saas-body-col ${rev ? 'is-reversed' : ''}">
                         <p class="kicker">${esc(v.kicker)}</p>
                         <h3 class="font-display saas-title">${esc(v.title)}</h3>
-                        <p class="saas-tagline" style="color:${accentColor};">${esc(v.tagline)}</p>
+                        <p class="saas-tagline ${isBlue ? 'saas-tagline-blue' : ''}">${esc(v.tagline)}</p>
                         <p class="ach-desc">${esc(v.description)}</p>
                         <ul class="saas-bullets">
                           ${v.bullets
                             .map(
                               (b) =>
-                                `<li><span style="color:${accentColor};">${ICONS.check}</span><span>${esc(b)}</span></li>`,
+                                `<li><span class="saas-bullet-icon ${isBlue ? 'saas-bullet-icon-blue' : ''}">${ICONS.check}</span><span>${esc(b)}</span></li>`,
                             )
                             .join('')}
                         </ul>
@@ -1460,7 +1581,7 @@
                         </div>
                         <div class="saas-footer">
                           <button type="button" class="underline-link" data-open-project="${esc(v.detailSlug)}"><span>${esc(v.detailLabel)}</span>${ICONS.arrowUpRight}</button>
-                          <a href="${esc(safeUrl(v.visitUrl))}" target="_blank" rel="noopener noreferrer" class="chamfer btn-teal ${v.accentColor === 'blue' ? 'btn-blue' : ''}"><span>Open link</span>${ICONS.arrowUpRight}</a>
+                          <a href="${esc(safeUrl(v.visitUrl))}" target="_blank" rel="noopener noreferrer" class="chamfer btn-teal ${isBlue ? 'btn-blue' : ''}"><span>Open link</span>${ICONS.arrowUpRight}</a>
                         </div>
                       </div>
                     </article>
@@ -1468,11 +1589,11 @@
               }).join('')}
             </ul>
 
-            <div class="sub-divider" style="margin-top:80px;">
+            <div class="sub-divider sub-divider-spaced">
               <p class="kicker">Personal Space</p>
               <div class="sub-divider-row">
                 <h3 class="font-display">Linux &amp; creative craft</h3>
-                <p style="font-size:14px;color:var(--fg-soft);">Daily environment &amp; AI video</p>
+                <p class="sub-divider-note">Daily environment &amp; AI video</p>
               </div>
             </div>
 
@@ -1481,13 +1602,13 @@
               <div class="retail-head">
                 <div class="retail-brand">
                   <div class="retail-emblem">
-                    <span class="font-display" style="font-size:18px;font-weight:800;color:var(--accent-teal);line-height:1;">LN</span>
-                    <span style="font-size:8px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;">Lab</span>
+                    <span class="font-display retail-emblem-main">LN</span>
+                    <span class="retail-emblem-sub">Lab</span>
                   </div>
                   <div>
                     <p class="kicker">${esc(RETAIL_VENTURE.kicker)}</p>
-                    <h3 class="font-display" style="margin-top:4px;font-size:32px;font-weight:800;text-transform:uppercase;">${esc(RETAIL_VENTURE.title)}</h3>
-                    <p style="margin-top:8px;max-width:560px;font-size:15px;color:var(--fg-soft);">${esc(RETAIL_VENTURE.description)}</p>
+                    <h3 class="font-display retail-title">${esc(RETAIL_VENTURE.title)}</h3>
+                    <p class="retail-desc">${esc(RETAIL_VENTURE.description)}</p>
                     <div class="tag-row">
                       ${RETAIL_VENTURE.tags.map((t) => `<span class="tag-box">${esc(t)}</span>`).join('')}
                     </div>
@@ -1534,7 +1655,7 @@
               <p class="footer-sub">${esc(p.contactSubline)}</p>
               <div class="footer-time-badge">
                 <span class="live-dot" aria-hidden="true"></span>
-                <span>Dong Nai City · <strong id="local-time-clock" class="tabular-nums" style="color:#fff;">--:-- ICT</strong></span>
+                <span>Dong Nai City · <strong id="local-time-clock" class="tabular-nums footer-clock-strong">--:-- ICT</strong></span>
               </div>
             </div>
             <ul class="contact-list">
@@ -1544,11 +1665,11 @@
                   return `
                   <li class="reveal" style="--i:${cIdx};">
                     <div class="bracket-frame bracket-dark bracket-hover spotlight-card contact-link-box">
-                      ${bracketCorners()}
+                      ${bracketCorners(true)}
                       <a href="${esc(safeUrl(c.href))}" ${ext ? 'target="_blank" rel="noopener noreferrer"' : ''} class="contact-link">
                         <span class="contact-label">${esc(c.label)}</span>
                         <span class="contact-val">${esc(c.value)}</span>
-                        <span style="color:rgba(255,255,255,0.75);">${ICONS.arrowUpRight}</span>
+                        <span class="contact-arrow">${ICONS.arrowUpRight}</span>
                       </a>
                       ${
                         c.copyValue
@@ -1562,9 +1683,9 @@
             </ul>
           </div>
           <div class="footer-bottom">
-            <span class="font-display" style="font-size:14px;font-weight:800;color:#fff;text-transform:uppercase;">${esc(p.fullName)}</span>
+            <span class="font-display footer-brand">${esc(p.fullName)}</span>
             <div class="footer-bottom-right">
-              <span style="text-transform:uppercase;letter-spacing:0.06em;">${esc(p.footerCredit)}</span>
+              <span class="footer-credit">${esc(p.footerCredit)}</span>
               <a href="#top" class="back-top-btn"><span>Back to top</span>${ICONS.arrowUp}</a>
             </div>
           </div>
@@ -1577,16 +1698,15 @@
     const idx = PROJECTS.findIndex((p) => p.slug === project.slug);
     const prev = idx > 0 ? PROJECTS[idx - 1] : PROJECTS[PROJECTS.length - 1];
     const next = idx < PROJECTS.length - 1 ? PROJECTS[idx + 1] : PROJECTS[0];
-    const marqueeLoop = [...project.marqueeItems, ...project.marqueeItems];
 
     return `
       <div class="detail-view">
         <header class="detail-header">
           <div class="detail-header-inner">
-            <button type="button" id="back-home-btn" class="detail-back-pill">
+            <button type="button" data-back-restore class="detail-back-pill">
               ${ICONS.arrowLeft}<span>Portfolio</span>
             </button>
-            <button type="button" data-back-home class="font-display" style="font-size:14px;font-weight:800;text-transform:uppercase;">
+            <button type="button" data-back-home class="font-display detail-brand-btn">
               ${esc(state.profile.fullName)}
             </button>
             <div class="detail-header-right">
@@ -1596,88 +1716,88 @@
           </div>
         </header>
 
-        <main style="position:relative;overflow:hidden;padding-bottom:96px;">
+        <main class="detail-main is-inview">
           ${renderTopoSvg(false, 9.2)}
-          <div class="container" style="padding-top:28px;">
+          <div class="container detail-container-top">
             <div class="chamfer-lg detail-banner">
               ${renderPosterHtml(project.posterKind, project.image, project.alt, project.title)}
             </div>
           </div>
 
-          <div class="marquee-ribbon">
+          <div class="marquee-ribbon" aria-label="Project highlights banner">
             <div class="marquee-track">
-              ${marqueeLoop
+              ${project.marqueeItems
                 .map(
-                  (text) =>
-                    `<span class="font-display marquee-item"><span>${esc(text)}</span><span aria-hidden="true" style="color:var(--teal);">✦</span></span>`,
+                  (text, mIdx) =>
+                    `<span class="font-display marquee-item">${mIdx > 0 ? '<span class="marquee-star" aria-hidden="true">✦</span>' : ''}<span>${esc(text)}</span></span>`,
                 )
                 .join('')}
             </div>
           </div>
 
-          <div class="container" style="padding-top:24px;">
+          <div class="container detail-container-body">
             <div class="detail-body-grid">
               <div class="detail-left">
-                <h1 class="font-display" style="font-size:clamp(3rem,6vw,4.8rem);line-height:0.88;font-weight:800;text-transform:uppercase;">${esc(project.title)}</h1>
-                <dl style="margin-top:32px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;">
+                <h1 class="font-display detail-title">${esc(project.title)}</h1>
+                <dl class="detail-role-grid">
                   <div class="bracket-frame spotlight-card detail-card">
-                    ${bracketCorners()}
-                    <dt class="kicker" style="font-size:10px;">Role</dt>
-                    <dd style="margin-top:4px;font-size:14px;font-weight:600;">${esc(project.role)}</dd>
+                    ${bracketCorners(true)}
+                    <dt class="kicker">Role</dt>
+                    <dd class="detail-role-val">${esc(project.role)}</dd>
                   </div>
                   <div class="bracket-frame spotlight-card detail-card">
-                    ${bracketCorners()}
-                    <dt class="kicker" style="font-size:10px;">Team</dt>
-                    <dd style="margin-top:4px;font-size:14px;font-weight:600;">${esc(project.team)}</dd>
+                    ${bracketCorners(true)}
+                    <dt class="kicker">Team</dt>
+                    <dd class="detail-role-val">${esc(project.team)}</dd>
                   </div>
                 </dl>
                 ${
                   project.liveUrl
-                    ? `<div style="margin-top:24px;"><a href="${esc(safeUrl(project.liveUrl))}" target="_blank" rel="noopener noreferrer" class="chamfer btn-teal" style="padding:13px 22px;"><span>Visit live project</span>${ICONS.arrowUpRight}</a></div>`
+                    ? `<div class="detail-cta-row"><a href="${esc(safeUrl(project.liveUrl))}" target="_blank" rel="noopener noreferrer" class="chamfer btn-teal detail-cta-btn"><span>Visit live project</span>${ICONS.arrowUpRight}</a></div>`
                     : ''
                 }
               </div>
 
-              <div class="detail-right" style="display:flex;flex-direction:column;gap:32px;">
+              <div class="detail-right detail-right-stack">
                 <div>
                   <p class="kicker">— ${esc(project.category)}</p>
-                  <p style="margin-top:12px;font-size:18px;line-height:1.68;">${esc(project.overview)}</p>
+                  <p class="detail-overview">${esc(project.overview)}</p>
                 </div>
 
                 <dl class="detail-metrics">
                   ${project.metrics
                     .map(
                       (m) =>
-                        `<div><dt class="font-mono" style="font-size:10px;font-weight:700;letter-spacing:0.08em;color:var(--fg-soft);text-transform:uppercase;">${esc(m.label)}</dt><dd class="font-display tabular-nums" style="margin-top:4px;font-size:24px;font-weight:800;">${esc(m.value)}</dd></div>`,
+                        `<div><dt class="font-mono detail-metric-label">${esc(m.label)}</dt><dd class="font-display tabular-nums detail-metric-val">${esc(m.value)}</dd></div>`,
                     )
                     .join('')}
                 </dl>
 
                 <div class="detail-two-col">
                   <div class="bracket-frame spotlight-card detail-card detail-card-lg">
-                    ${bracketCorners()}
+                    ${bracketCorners(true)}
                     <h2 class="kicker">The Challenge</h2>
-                    <p style="margin-top:8px;font-size:14px;line-height:1.68;color:var(--fg-soft);">${esc(project.problem)}</p>
+                    <p class="detail-card-copy">${esc(project.problem)}</p>
                   </div>
                   <div class="bracket-frame spotlight-card detail-card detail-card-lg">
-                    ${bracketCorners()}
+                    ${bracketCorners(true)}
                     <h2 class="kicker">The Solution</h2>
-                    <p style="margin-top:8px;font-size:14px;line-height:1.68;color:var(--fg-soft);">${esc(project.solution)}</p>
+                    <p class="detail-card-copy">${esc(project.solution)}</p>
                   </div>
                 </div>
 
                 <div>
                   <h2 class="kicker">Key Highlights</h2>
-                  <ul style="margin-top:12px;display:flex;flex-direction:column;gap:10px;">
+                  <ul class="detail-highlights-list">
                     ${project.highlights
-                      .map((h) => `<li style="display:flex;align-items:flex-start;gap:10px;font-size:14.5px;">${ICONS.checkCircle}<span>${esc(h)}</span></li>`)
+                      .map((h) => `<li>${ICONS.checkCircle}<span>${esc(h)}</span></li>`)
                       .join('')}
                   </ul>
                 </div>
 
                 <div>
                   <h2 class="kicker">Tech Stack</h2>
-                  <div class="tag-row" style="margin-top:12px;">
+                  <div class="tag-row detail-stack-row">
                     ${project.stack.map((t) => `<span class="tag-box detail-tag">${esc(t)}</span>`).join('')}
                   </div>
                 </div>
@@ -1686,23 +1806,23 @@
 
             <nav class="detail-nav" aria-label="Adjacent projects">
               <button type="button" class="bracket-frame bracket-hover detail-adj-btn" data-open-project="${esc(prev.slug)}">
-                ${bracketCorners()}
-                <span style="display:flex;align-items:center;gap:14px;">
-                  <span style="color:var(--accent-teal);">${ICONS.arrowLeft}</span>
+                ${bracketCorners(true)}
+                <span class="detail-adj-inner">
+                  <span class="detail-adj-arrow">${ICONS.arrowLeft}</span>
                   <span>
-                    <span class="font-mono" style="display:block;font-size:10px;font-weight:700;letter-spacing:0.08em;color:var(--fg-soft);text-transform:uppercase;">Previous project</span>
-                    <span class="font-display" style="font-size:20px;font-weight:800;text-transform:uppercase;">${esc(prev.title)}</span>
+                    <span class="font-mono detail-adj-kicker">Previous project</span>
+                    <span class="font-display detail-adj-title">${esc(prev.title)}</span>
                   </span>
                 </span>
               </button>
               <button type="button" class="bracket-frame bracket-hover detail-adj-btn is-next" data-open-project="${esc(next.slug)}">
-                ${bracketCorners()}
-                <span style="display:flex;align-items:center;gap:14px;">
+                ${bracketCorners(true)}
+                <span class="detail-adj-inner">
                   <span>
-                    <span class="font-mono" style="display:block;font-size:10px;font-weight:700;letter-spacing:0.08em;color:var(--fg-soft);text-transform:uppercase;">Next project</span>
-                    <span class="font-display" style="font-size:20px;font-weight:800;text-transform:uppercase;">${esc(next.title)}</span>
+                    <span class="font-mono detail-adj-kicker">Next project</span>
+                    <span class="font-display detail-adj-title">${esc(next.title)}</span>
                   </span>
-                  <span style="color:var(--accent-teal);">${ICONS.arrowRight}</span>
+                  <span class="detail-adj-arrow">${ICONS.arrowRight}</span>
                 </span>
               </button>
             </nav>
@@ -1719,12 +1839,12 @@
     return `
       <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="${esc(item.title)}">
         <div class="lightbox-box" id="lightbox-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:16px;">
+          <div class="lightbox-head">
             <div>
-              <p class="kicker kicker-yellow">${esc(item.subtitle || `Item ${state.lightboxIndex + 1} of ${total}`)}</p>
-              <h3 class="font-display" style="margin-top:2px;font-size:20px;font-weight:800;text-transform:uppercase;">${esc(item.title)}</h3>
+              <p class="kicker kicker-yellow" id="lightbox-kicker">${esc(item.subtitle || `Item ${state.lightboxIndex + 1} of ${total}`)}</p>
+              <h3 class="font-display lightbox-title" id="lightbox-title">${esc(item.title)}</h3>
             </div>
-            <button type="button" id="lightbox-close-btn" aria-label="Close lightbox" style="width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:9999px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);color:#fff;">
+            <button type="button" id="lightbox-close-btn" class="lightbox-close-btn" data-lb-close aria-label="Close lightbox">
               ${ICONS.close}
             </button>
           </div>
@@ -1733,10 +1853,10 @@
           </div>
           ${
             total > 1
-              ? `<div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;">
-                  <button type="button" id="lightbox-prev-btn" class="lightbox-nav-btn">${ICONS.chevronLeft}<span>Prev</span></button>
-                  <span class="font-mono tabular-nums" style="font-size:12px;color:var(--ink-dark-muted);">${state.lightboxIndex + 1} / ${total}</span>
-                  <button type="button" id="lightbox-next-btn" class="lightbox-nav-btn"><span>Next</span>${ICONS.chevronRight}</button>
+              ? `<div class="lightbox-foot">
+                  <button type="button" data-lb-step="-1" class="lightbox-nav-btn">${ICONS.chevronLeft}<span>Prev</span></button>
+                  <span class="font-mono tabular-nums lightbox-counter" id="lightbox-counter">${state.lightboxIndex + 1} / ${total}</span>
+                  <button type="button" data-lb-step="1" class="lightbox-nav-btn"><span>Next</span>${ICONS.chevronRight}</button>
                 </div>`
               : ''
           }
@@ -1746,91 +1866,276 @@
   }
 
   // =========================================================================
-  // 8. TOUCHPAD-AWARE SMOOTH SCROLL, SCROLL-SPY PILLS & MICRO-INTERACTIONS
+  // 11. DOM CACHE, ZERO-REFLOW SCROLL PIPELINE & RESOURCE LIFECYCLE
   // =========================================================================
+  const domCache = {
+    appEl: null,
+    progressBarEl: null,
+    headerEl: null,
+    navEl: null,
+    navListEl: null,
+    navLinks: [],
+    mobileLinks: [],
+    mobileToggleEl: null,
+    mobileDropEl: null,
+    filterBarEl: null,
+    projectsGridEl: null,
+    heroSectionEl: null,
+    heroParallaxEl: null,
+    achBoxEl: null,
+    achFillEl: null,
+    clockEl: null,
+  };
+
+  const layoutCache = {
+    maxScroll: 1,
+    viewportH: window.innerHeight || 800,
+    sections: [],
+    navMetrics: new Map(),
+    headerScrolled: false,
+    headerHidden: false,
+  };
+
+  const activeObservers = [];
+  let routeTransitionTimer = null;
+  let filterSwitchTimer = null;
+  let mobileCloseTimer = null;
+  let resizeRafId = null;
+
+  function registerObserver(obs) {
+    if (obs) activeObservers.push(obs);
+    return obs;
+  }
+
+  function cleanupViewResources() {
+    while (activeObservers.length) {
+      const obs = activeObservers.pop();
+      try {
+        obs.disconnect();
+      } catch {}
+    }
+    stopAchAutoplay();
+    stopHeroParallaxLoop();
+    stopPortraitLensLoop();
+    stopLocalClock();
+    clearTimeout(filterSwitchTimer);
+    clearTimeout(mobileCloseTimer);
+
+    if (spotRaf) {
+      cancelAnimationFrame(spotRaf);
+      spotRaf = null;
+    }
+    spotTargetCard = null;
+    spotCachedRect = null;
+
+    domCache.headerEl = null;
+    domCache.navEl = null;
+    domCache.navListEl = null;
+    domCache.navLinks = [];
+    domCache.mobileLinks = [];
+    domCache.mobileToggleEl = null;
+    domCache.mobileDropEl = null;
+    domCache.filterBarEl = null;
+    domCache.projectsGridEl = null;
+    domCache.heroSectionEl = null;
+    domCache.heroParallaxEl = null;
+    domCache.achBoxEl = null;
+    domCache.achFillEl = null;
+    domCache.clockEl = null;
+  }
+
+  function refreshDomAndLayoutCache() {
+    domCache.appEl = document.getElementById('app');
+    domCache.progressBarEl = document.getElementById('scroll-progress-bar');
+    domCache.headerEl = document.getElementById('site-header');
+    domCache.navEl = document.getElementById('header-nav');
+    domCache.navListEl = document.getElementById('header-nav-list');
+    domCache.navLinks = domCache.navListEl
+      ? Array.from(domCache.navListEl.querySelectorAll('[data-nav-sec]'))
+      : [];
+    domCache.mobileDropEl = document.getElementById('mobile-dropdown');
+    domCache.mobileToggleEl = document.getElementById('mobile-menu-toggle');
+    domCache.mobileLinks = domCache.mobileDropEl
+      ? Array.from(domCache.mobileDropEl.querySelectorAll('[data-mobile-sec]'))
+      : [];
+    domCache.filterBarEl = document.getElementById('project-filter-bar');
+    domCache.projectsGridEl = document.getElementById('projects-grid');
+    domCache.heroSectionEl = document.getElementById('top');
+    domCache.heroParallaxEl = document.getElementById('hero-parallax');
+    domCache.achBoxEl = document.getElementById('ach-carousel-box');
+    domCache.achFillEl = document.getElementById('ach-progress-fill');
+    domCache.clockEl = document.getElementById('local-time-clock');
+
+    layoutCache.headerScrolled = Boolean(
+      domCache.headerEl && domCache.headerEl.classList.contains('is-scrolled'),
+    );
+    layoutCache.headerHidden = Boolean(
+      domCache.headerEl && domCache.headerEl.classList.contains('is-hidden'),
+    );
+
+    recomputeLayoutMetrics();
+  }
+
+  function recomputeLayoutMetrics() {
+    layoutCache.viewportH = window.innerHeight || 800;
+    layoutCache.maxScroll = Math.max(
+      1,
+      document.documentElement.scrollHeight - layoutCache.viewportH,
+    );
+    spotCachedRect = null;
+    invalidateHeroRects();
+
+    if (state.activeSlug) {
+      layoutCache.sections = [];
+      layoutCache.navMetrics.clear();
+      return;
+    }
+
+    const secs = [];
+    for (let i = 0; i < NAV_SECTIONS.length; i++) {
+      const id = NAV_SECTIONS[i].id;
+      const el = document.getElementById(id);
+      if (el) {
+        secs.push({ id, top: el.offsetTop });
+      }
+    }
+    layoutCache.sections = secs;
+
+    layoutCache.navMetrics.clear();
+    if (domCache.navListEl && domCache.navLinks.length) {
+      const base = domCache.navListEl.offsetLeft;
+      for (let i = 0; i < domCache.navLinks.length; i++) {
+        const link = domCache.navLinks[i];
+        const secId = link.getAttribute('data-nav-sec');
+        if (secId) {
+          layoutCache.navMetrics.set(secId, {
+            x: base + link.offsetLeft,
+            w: link.offsetWidth,
+          });
+        }
+      }
+    }
+  }
+
+  // Smooth anchor scrolling (interruptible, no wheel hijacking)
   let smoothCurrentY = window.scrollY;
   let smoothTargetY = window.scrollY;
   let smoothRafId = null;
-  let smoothInitialized = false;
-  let lastHeaderScrollY = window.scrollY;
   let smoothLastTs = 0;
-  let lastWheelEventTs = 0;
+  let lastHeaderScrollY = window.scrollY;
   let scrollFramePending = false;
 
-  function updateScrollProgress() {
-    const bar = document.getElementById('scroll-progress-bar');
+  function cancelAnchorScroll() {
+    if (smoothRafId) {
+      cancelAnimationFrame(smoothRafId);
+      smoothRafId = null;
+    }
+  }
+
+  function updateScrollProgress(y) {
+    const bar = domCache.progressBarEl;
     if (!bar) return;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    const ratio = Math.max(0, Math.min(1, y / layoutCache.maxScroll));
     bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
   }
 
+  function updateHeaderScroll(y) {
+    const hdr = domCache.headerEl;
+    if (!hdr) return;
+    const shouldScroll = y > 44;
+    if (shouldScroll !== layoutCache.headerScrolled) {
+      layoutCache.headerScrolled = shouldScroll;
+      hdr.classList.toggle('is-scrolled', shouldScroll);
+    }
+
+    let shouldHide = layoutCache.headerHidden;
+    if (state.mobileMenuOpen || y < 480) {
+      shouldHide = false;
+    } else if (y > lastHeaderScrollY + 12) {
+      shouldHide = true;
+    } else if (y < lastHeaderScrollY - 8) {
+      shouldHide = false;
+    }
+
+    if (shouldHide !== layoutCache.headerHidden) {
+      layoutCache.headerHidden = shouldHide;
+      hdr.classList.toggle('is-hidden', shouldHide);
+    }
+    lastHeaderScrollY = y;
+  }
+
   function updateNavActivePill(targetId) {
-    const list = document.getElementById('header-nav-list');
-    const pill = document.getElementById('nav-active-pill');
-    if (!list || !pill) return;
+    const nav = domCache.navEl;
+    if (!nav) return;
 
     const effectiveId = state.hoveredNavId || targetId || state.activeSection;
     if (!effectiveId) {
-      list.style.setProperty('--pill-opacity', '0');
+      nav.style.setProperty('--pill-opacity', '0');
       return;
     }
 
-    const activeLink = list.querySelector(`[data-nav-sec="${effectiveId}"]`);
-    if (!activeLink) {
-      list.style.setProperty('--pill-opacity', '0');
+    const cached = layoutCache.navMetrics.get(effectiveId);
+    if (cached && cached.w > 0) {
+      nav.style.setProperty('--pill-x', `${cached.x}px`);
+      nav.style.setProperty('--pill-w', `${cached.w}px`);
+      nav.style.setProperty('--pill-opacity', '1');
       return;
     }
 
-    const x = activeLink.offsetLeft;
-    const w = activeLink.offsetWidth;
-    list.style.setProperty('--pill-x', `${x}px`);
-    list.style.setProperty('--pill-w', `${w}px`);
-    list.style.setProperty('--pill-opacity', '1');
-  }
-
-  function updateScrollSpy() {
-    if (state.activeSlug) return;
-    const y = window.scrollY;
-    const probe = y + window.innerHeight * 0.34;
-    let current = '';
-
-    for (let i = 0; i < NAV_SECTIONS.length; i++) {
-      const sec = document.getElementById(NAV_SECTIONS[i].id);
-      if (!sec) continue;
-      const top = sec.offsetTop;
-      if (probe >= top - 40) {
-        current = NAV_SECTIONS[i].id;
+    const list = domCache.navListEl;
+    if (!list) return;
+    let activeLink = null;
+    for (let i = 0; i < domCache.navLinks.length; i++) {
+      if (domCache.navLinks[i].getAttribute('data-nav-sec') === effectiveId) {
+        activeLink = domCache.navLinks[i];
+        break;
       }
     }
+    if (!activeLink) {
+      nav.style.setProperty('--pill-opacity', '0');
+      return;
+    }
 
-    if (y < 200) current = '';
+    const x = list.offsetLeft + activeLink.offsetLeft;
+    const w = activeLink.offsetWidth;
+    layoutCache.navMetrics.set(effectiveId, { x, w });
+    nav.style.setProperty('--pill-x', `${x}px`);
+    nav.style.setProperty('--pill-w', `${w}px`);
+    nav.style.setProperty('--pill-opacity', '1');
+  }
+
+  function updateScrollSpy(y) {
+    if (state.activeSlug) return;
+    const probe = y + layoutCache.viewportH * 0.34;
+    let current = '';
+
+    const secs = layoutCache.sections;
+    for (let i = 0; i < secs.length; i++) {
+      if (probe >= secs[i].top - 40) {
+        current = secs[i].id;
+      }
+    }
+    if (y < 180) current = '';
 
     if (current !== state.activeSection) {
       state.activeSection = current;
-      document.querySelectorAll('[data-nav-sec]').forEach((link) => {
+      for (let i = 0; i < domCache.navLinks.length; i++) {
+        const link = domCache.navLinks[i];
         link.classList.toggle('is-active', link.getAttribute('data-nav-sec') === current);
-      });
-      document.querySelectorAll('[data-mobile-sec]').forEach((link) => {
+      }
+      for (let i = 0; i < domCache.mobileLinks.length; i++) {
+        const link = domCache.mobileLinks[i];
         link.classList.toggle('is-active', link.getAttribute('data-mobile-sec') === current);
-      });
+      }
       updateNavActivePill(current);
     }
   }
 
   function updateFilterActivePill() {
-    const bar = document.getElementById('project-filter-bar');
+    const bar = domCache.filterBarEl;
     if (!bar) return;
     const activeBtn = bar.querySelector(`.filter-btn[data-filter="${state.projectFilter}"]`);
     if (!activeBtn) {
-      bar.classList.remove('has-pill');
-      bar.style.setProperty('--fpill-opacity', '0');
-      return;
-    }
-    const buttons = Array.from(bar.querySelectorAll('.filter-btn'));
-    const firstTop = buttons[0] ? buttons[0].offsetTop : 0;
-    const wrapped = buttons.some((b) => Math.abs(b.offsetTop - firstTop) > 8);
-    if (wrapped) {
       bar.classList.remove('has-pill');
       bar.style.setProperty('--fpill-opacity', '0');
       return;
@@ -1843,10 +2148,24 @@
 
   function onScrollVisualUpdate() {
     scrollFramePending = false;
-    updateHeaderScroll();
-    updateScrollProgress();
-    updateScrollSpy();
-    scheduleHeroParallax();
+
+    const y = window.scrollY;
+    spotCachedRect = null;
+    if (heroLensRect) heroLensRect = null;
+
+    updateHeaderScroll(y);
+    updateScrollProgress(y);
+    updateScrollSpy(y);
+
+    if (y >= layoutCache.maxScroll - 48) {
+      document.querySelectorAll('.reveal:not(.is-visible)').forEach((n) => {
+        n.classList.add('is-visible');
+      });
+    }
+
+    if (heroInViewport && perfEngine.tier === 'high') {
+      scheduleHeroParallax();
+    }
   }
 
   function requestScrollVisualUpdate() {
@@ -1857,37 +2176,18 @@
   }
 
   function setImmediateScroll(y) {
-    if (smoothRafId) {
-      cancelAnimationFrame(smoothRafId);
-      smoothRafId = null;
-    }
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const clamped = Math.max(0, Math.min(maxScroll, y));
+    cancelAnchorScroll();
+    recomputeLayoutMetrics();
+    const clamped = Math.max(0, Math.min(layoutCache.maxScroll, y));
     smoothCurrentY = clamped;
     smoothTargetY = clamped;
     lastHeaderScrollY = clamped;
-    window.scrollTo({ top: clamped, behavior: 'auto' });
-    onScrollVisualUpdate();
+    window.scrollTo(0, clamped);
+    onScrollVisualUpdate(performance.now());
   }
 
-  function animateScrollTo(targetY) {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const clamped = Math.max(0, Math.min(maxScroll, targetY));
-    if (reducedMotion) {
-      setImmediateScroll(clamped);
-      return;
-    }
-    smoothCurrentY = window.scrollY;
-    smoothTargetY = clamped;
-    if (!smoothRafId) {
-      smoothLastTs = performance.now();
-      smoothRafId = requestAnimationFrame(stepSmoothScroll);
-    }
-  }
-
-  function stepSmoothScroll(ts) {
-    if (state.lightboxIndex !== null) {
+  function stepSmoothAnchorScroll(ts) {
+    if (state.lightboxIndex !== null || document.hidden) {
       smoothRafId = null;
       return;
     }
@@ -1895,198 +2195,117 @@
     const dt = Math.min(0.05, Math.max(0.001, (now - smoothLastTs) / 1000));
     smoothLastTs = now;
     const diff = smoothTargetY - smoothCurrentY;
-    if (Math.abs(diff) < 0.35) {
+    if (Math.abs(diff) < 0.6) {
       window.scrollTo(0, Math.round(smoothTargetY));
       smoothCurrentY = smoothTargetY;
       smoothRafId = null;
-      onScrollVisualUpdate();
+      onScrollVisualUpdate(now);
       return;
     }
-    const alpha = 1 - Math.exp(-13.2 * dt);
+    const alpha = 1 - Math.exp(-11.8 * dt);
     smoothCurrentY += diff * alpha;
     window.scrollTo(0, smoothCurrentY);
     onScrollVisualUpdate();
-    smoothRafId = requestAnimationFrame(stepSmoothScroll);
+    smoothRafId = requestAnimationFrame(stepSmoothAnchorScroll);
   }
+
+  let lastWheelTs = 0;
 
   function isLikelyPrecisionTouchpad(e, dtMs) {
     if (e.deltaMode !== 0) return false;
     if (Math.abs(e.deltaX) > 0) return true;
     if (!Number.isInteger(e.deltaY)) return true;
-    const absY = Math.abs(e.deltaY);
-    if (absY < 42 && dtMs < 32) return true;
+    if (Math.abs(e.deltaY) < 46 && dtMs < 38) return true;
     return false;
   }
 
-  function initSmoothScroll() {
-    if (smoothInitialized) return;
-    smoothInitialized = true;
+  function handleSmoothMouseWheel(e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (state.lightboxIndex !== null || isReducedMotion() || perfEngine.tier === 'low') return;
+    if (e.target && e.target.closest && e.target.closest('.modal-backdrop, .filter-bar-scroll')) {
+      return;
+    }
 
-    window.addEventListener(
-      'wheel',
-      (e) => {
-        if (e.ctrlKey || e.metaKey) return;
-        if (state.lightboxIndex !== null) return;
-        if (e.target && e.target.closest && e.target.closest('.modal-backdrop')) return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const now = performance.now();
+    const dtMs = now - lastWheelTs;
+    lastWheelTs = now;
 
-        const now = performance.now();
-        const wheelDt = now - lastWheelEventTs;
-        lastWheelEventTs = now;
+    if (isLikelyPrecisionTouchpad(e, dtMs)) {
+      cancelAnchorScroll();
+      smoothCurrentY = window.scrollY;
+      smoothTargetY = window.scrollY;
+      return;
+    }
 
-        if (isLikelyPrecisionTouchpad(e, wheelDt)) {
-          if (smoothRafId) {
-            cancelAnimationFrame(smoothRafId);
-            smoothRafId = null;
-          }
-          smoothCurrentY = window.scrollY;
-          smoothTargetY = window.scrollY;
-          return;
-        }
+    e.preventDefault();
+    if (!smoothRafId) {
+      smoothCurrentY = window.scrollY;
+      smoothTargetY = window.scrollY;
+    }
+    let dy = e.deltaY;
+    if (e.deltaMode === 1) dy *= 38;
+    else if (e.deltaMode === 2) dy *= layoutCache.viewportH * 0.85;
 
-        e.preventDefault();
-        if (!smoothRafId) {
-          smoothCurrentY = window.scrollY;
-          smoothTargetY = window.scrollY;
-        }
-        let dy = e.deltaY;
-        if (e.deltaMode === 1) dy *= 38;
-        else if (e.deltaMode === 2) dy *= window.innerHeight * 0.88;
-        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        smoothTargetY = Math.max(0, Math.min(maxScroll, smoothTargetY + dy));
-        if (!smoothRafId) {
-          smoothLastTs = now;
-          smoothRafId = requestAnimationFrame(stepSmoothScroll);
-        }
-      },
-      { passive: false },
-    );
-
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (!smoothRafId) {
-          smoothCurrentY = window.scrollY;
-          smoothTargetY = window.scrollY;
-          requestScrollVisualUpdate();
-        }
-      },
-      { passive: true },
-    );
-
-    window.addEventListener(
-      'touchstart',
-      () => {
-        if (smoothRafId) {
-          cancelAnimationFrame(smoothRafId);
-          smoothRafId = null;
-          smoothCurrentY = window.scrollY;
-          smoothTargetY = window.scrollY;
-        }
-      },
-      { passive: true },
-    );
-
-    window.addEventListener('resize', () => {
-      updateNavActivePill();
-      updateFilterActivePill();
-      updateScrollProgress();
-    });
+    smoothTargetY = Math.max(0, Math.min(layoutCache.maxScroll, smoothTargetY + dy));
+    if (!smoothRafId) {
+      smoothLastTs = now;
+      smoothRafId = requestAnimationFrame(stepSmoothAnchorScroll);
+    }
   }
 
-  let spotlightInitialized = false;
+  function animateScrollTo(targetY) {
+    recomputeLayoutMetrics();
+    const clamped = Math.max(0, Math.min(layoutCache.maxScroll, targetY));
+    if (isReducedMotion() || perfEngine.tier === 'low') {
+      setImmediateScroll(clamped);
+      return;
+    }
+    smoothCurrentY = window.scrollY;
+    smoothTargetY = clamped;
+    if (!smoothRafId) {
+      smoothLastTs = performance.now();
+      smoothRafId = requestAnimationFrame(stepSmoothAnchorScroll);
+    }
+  }
+
+  // =========================================================================
+  // 12. CACHED-RECT SPOTLIGHT, HERO PARALLAX & PORTRAIT LENS
+  // =========================================================================
   let spotRaf = null;
   let spotTargetCard = null;
+  let spotCachedRect = null;
   let spotClientX = 0;
   let spotClientY = 0;
 
-  function initSpotlightTracker() {
-    if (spotlightInitialized) return;
-    spotlightInitialized = true;
-
-    document.addEventListener(
-      'pointermove',
-      (e) => {
-        if (e.pointerType === 'touch') return;
-        const card = e.target && e.target.closest ? e.target.closest('.spotlight-card') : null;
-        if (!card) return;
-        spotTargetCard = card;
-        spotClientX = e.clientX;
-        spotClientY = e.clientY;
-        if (!spotRaf) {
-          spotRaf = requestAnimationFrame(() => {
-            spotRaf = null;
-            if (!spotTargetCard) return;
-            const rect = spotTargetCard.getBoundingClientRect();
-            const x = spotClientX - rect.left;
-            const y = spotClientY - rect.top;
-            spotTargetCard.style.setProperty('--mx', `${x.toFixed(1)}px`);
-            spotTargetCard.style.setProperty('--my', `${y.toFixed(1)}px`);
-          });
-        }
-      },
-      { passive: true },
-    );
-  }
-
-  function initScrollReveal(scope = document) {
-    const nodes = scope.querySelectorAll('.reveal:not(.is-visible)');
-    if (!nodes.length) return;
-    if (!('IntersectionObserver' in window)) {
-      nodes.forEach((n) => n.classList.add('is-visible'));
+  function handleGlobalPointerMove(e) {
+    if (perfEngine.tier === 'low' || e.pointerType !== 'mouse' || document.hidden) return;
+    const card = e.target && e.target.closest ? e.target.closest('.spotlight-card') : null;
+    if (!card) {
+      spotTargetCard = null;
+      spotCachedRect = null;
       return;
     }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' },
-    );
-    nodes.forEach((n) => observer.observe(n));
-  }
-
-  function initCountUpMetrics(scope = document) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const counters = scope.querySelectorAll('[data-countup]:not(.is-counted)');
-    if (!counters.length) return;
-
-    const runCount = (el) => {
-      el.classList.add('is-counted');
-      const target = Number(el.getAttribute('data-countup')) || 0;
-      const duration = 900;
-      const startTs = performance.now();
-      const tick = (now) => {
-        const t = Math.min(1, (now - startTs) / duration);
-        const eased = 1 - Math.pow(1 - t, 3);
-        el.textContent = String(Math.round(target * eased));
-        if (t < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    };
-
-    if (!('IntersectionObserver' in window)) {
-      counters.forEach(runCount);
-      return;
+    if (card !== spotTargetCard || !spotCachedRect) {
+      spotTargetCard = card;
+      spotCachedRect = card.getBoundingClientRect();
     }
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            runCount(entry.target);
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.4 },
-    );
-    counters.forEach((c) => obs.observe(c));
+    spotClientX = e.clientX;
+    spotClientY = e.clientY;
+    if (!spotRaf) {
+      spotRaf = requestAnimationFrame(() => {
+        spotRaf = null;
+        if (!spotTargetCard || !spotCachedRect) return;
+        const x = spotClientX - spotCachedRect.left;
+        const y = spotClientY - spotCachedRect.top;
+        spotTargetCard.style.setProperty('--mx', `${x.toFixed(1)}px`);
+        spotTargetCard.style.setProperty('--my', `${y.toFixed(1)}px`);
+      });
+    }
   }
 
+  let heroInViewport = true;
+  let heroRect = null;
+  let heroLensRect = null;
   let targetPX = 0;
   let targetPY = 0;
   let currentPX = 0;
@@ -2094,10 +2313,40 @@
   let currentScrollP = 0;
   let parallaxRafId = null;
   let parallaxLastTs = 0;
+  let activeLensCleanup = null;
+
+  function invalidateHeroRects() {
+    heroRect = null;
+    heroLensRect = null;
+  }
+
+  function stopHeroParallaxLoop() {
+    if (parallaxRafId) {
+      cancelAnimationFrame(parallaxRafId);
+      parallaxRafId = null;
+    }
+    targetPX = 0;
+    targetPY = 0;
+    currentPX = 0;
+    currentPY = 0;
+    currentScrollP = 0;
+    if (domCache.heroParallaxEl) {
+      domCache.heroParallaxEl.style.transform = '';
+    }
+  }
+
+  function stopPortraitLensLoop() {
+    if (typeof activeLensCleanup === 'function') {
+      activeLensCleanup();
+      activeLensCleanup = null;
+    }
+  }
 
   function scheduleHeroParallax() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!document.getElementById('hero-parallax')) return;
+    if (perfEngine.tier !== 'high' || isReducedMotion() || document.hidden || !heroInViewport) {
+      return;
+    }
+    if (!domCache.heroParallaxEl) return;
     if (!parallaxRafId) {
       parallaxLastTs = performance.now();
       parallaxRafId = requestAnimationFrame(tickHeroParallax);
@@ -2105,8 +2354,8 @@
   }
 
   function tickHeroParallax(ts) {
-    const el = document.getElementById('hero-parallax');
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const el = domCache.heroParallaxEl;
+    if (!el || perfEngine.tier !== 'high' || isReducedMotion() || document.hidden || !heroInViewport) {
       parallaxRafId = null;
       return;
     }
@@ -2114,7 +2363,7 @@
     const dt = Math.min(0.05, Math.max(0.001, (now - parallaxLastTs) / 1000));
     parallaxLastTs = now;
 
-    const targetScrollP = Math.min(36, Math.max(0, window.scrollY * 0.045));
+    const targetScrollP = Math.min(28, Math.max(0, window.scrollY * 0.04));
     const alpha = 1 - Math.exp(-9 * dt);
     currentPX += (targetPX - currentPX) * alpha;
     currentPY += (targetPY - currentPY) * alpha;
@@ -2124,9 +2373,9 @@
     el.style.transform = `translate3d(${currentPX.toFixed(2)}px, ${totalY.toFixed(2)}px, 0)`;
 
     const settled =
-      Math.abs(targetPX - currentPX) < 0.03 &&
-      Math.abs(targetPY - currentPY) < 0.03 &&
-      Math.abs(targetScrollP - currentScrollP) < 0.03;
+      Math.abs(targetPX - currentPX) < 0.04 &&
+      Math.abs(targetPY - currentPY) < 0.04 &&
+      Math.abs(targetScrollP - currentScrollP) < 0.04;
 
     if (settled) {
       currentPX = targetPX;
@@ -2139,9 +2388,25 @@
     }
   }
 
-  function initHeroParallax() {
-    const hero = document.getElementById('top');
-    const stage = document.getElementById('hero-parallax');
+  function togglePortraitAuraPinned() {
+    state.portraitAuraPinned = !state.portraitAuraPinned;
+    const lens = document.getElementById('hero-portrait-lens');
+    const labelEl = document.getElementById('portrait-mode-label');
+    const btn = lens ? lens.querySelector('[data-toggle-portrait]') : null;
+    if (lens) {
+      lens.classList.toggle('is-aura-toggled', state.portraitAuraPinned);
+    }
+    if (labelEl) {
+      labelEl.textContent = state.portraitAuraPinned ? 'Chrome' : 'Studio';
+    }
+    if (btn) {
+      btn.setAttribute('aria-pressed', String(state.portraitAuraPinned));
+    }
+  }
+
+  function initHeroExperience() {
+    const hero = domCache.heroSectionEl;
+    const stage = domCache.heroParallaxEl;
     const portraitImg = document.getElementById('hero-portrait-img');
     const portraitAuraImg = document.getElementById('hero-portrait-aura-img');
     const portraitFallback = document.getElementById('hero-portrait-fallback');
@@ -2150,7 +2415,10 @@
 
     const bindLoadState = (img, isPrimary) => {
       if (!img) return;
-      const markLoaded = () => img.classList.add('is-loaded');
+      const markLoaded = () => {
+        img.classList.add('is-loaded');
+        recomputeLayoutMetrics();
+      };
       const markError = () => {
         img.style.display = 'none';
         if (isPrimary && portraitFallback) portraitFallback.style.display = 'flex';
@@ -2166,42 +2434,55 @@
     bindLoadState(portraitImg, true);
     bindLoadState(portraitAuraImg, false);
 
-    if (portraitLens && portraitAuraImg) {
+    if (!hero) return;
+
+    // Fine-pointer desktop lens reveal (never blocks touch scroll on mobile)
+    if (portraitLens && portraitAuraImg && hasFinePointer() && !isReducedMotion()) {
+      portraitLens.classList.add('has-lens');
       let lensActive = false;
-      let targetX = 192;
-      let targetY = 220;
-      let curX = 192;
-      let curY = 220;
+      let targetX = 170;
+      let targetY = 210;
+      let curX = 170;
+      let curY = 210;
       let targetR = 0;
       let curR = 0;
       let lensRafId = null;
-      const LENS_RADIUS = 132;
+      let lensLastTs = 0;
+      const LENS_RADIUS = 126;
 
-      const tickLens = () => {
-        curX += (targetX - curX) * 0.22;
-        curY += (targetY - curY) * 0.22;
-        curR += (targetR - curR) * 0.18;
+      const tickLens = (ts) => {
+        if (document.hidden || perfEngine.tier === 'low') {
+          lensRafId = null;
+          return;
+        }
+        const now = ts || performance.now();
+        const dt = Math.min(0.05, Math.max(0.001, (now - lensLastTs) / 1000));
+        lensLastTs = now;
 
-        const r = curR < 0.6 ? 0 : curR;
-        const maskVal =
-          r > 0
-            ? `radial-gradient(circle ${r.toFixed(1)}px at ${curX.toFixed(1)}px ${curY.toFixed(1)}px, #000 0%, #000 58%, rgba(0,0,0,0.45) 82%, transparent 100%)`
-            : `radial-gradient(circle 0px at ${curX.toFixed(1)}px ${curY.toFixed(1)}px, #000 0%, transparent 100%)`;
+        const posAlpha = 1 - Math.exp(-17 * dt);
+        const radAlpha = 1 - Math.exp(-13 * dt);
+        curX += (targetX - curX) * posAlpha;
+        curY += (targetY - curY) * posAlpha;
+        curR += (targetR - curR) * radAlpha;
 
-        portraitAuraImg.style.webkitMaskImage = maskVal;
-        portraitAuraImg.style.maskImage = maskVal;
-
-        if (cursorRing) {
-          const scale = Math.max(0.2, r / LENS_RADIUS);
-          cursorRing.style.opacity = lensActive && r > 4 ? '1' : '0';
-          cursorRing.style.transform = `translate3d(${(curX - 130).toFixed(1)}px, ${(curY - 130).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        const r = curR < 0.5 ? 0 : curR;
+        if (!state.portraitAuraPinned) {
+          const maskVal =
+            r > 0
+              ? `radial-gradient(circle ${r.toFixed(1)}px at ${curX.toFixed(1)}px ${curY.toFixed(1)}px, #000 0%, #000 58%, rgba(0,0,0,0.45) 82%, transparent 100%)`
+              : 'radial-gradient(circle 0px at 50% 50%, #000 0%, transparent 100%)';
+          portraitAuraImg.style.webkitMaskImage = maskVal;
+          portraitAuraImg.style.maskImage = maskVal;
         }
 
-        const done =
-          !lensActive &&
-          r === 0 &&
-          Math.abs(targetR - curR) < 0.2;
+        if (cursorRing) {
+          const showRing = lensActive && r > 4 && !state.portraitAuraPinned;
+          const scale = Math.max(0.2, r / LENS_RADIUS);
+          cursorRing.style.opacity = showRing ? '1' : '0';
+          cursorRing.style.transform = `translate3d(${(curX - 120).toFixed(1)}px, ${(curY - 120).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        }
 
+        const done = !lensActive && r === 0 && Math.abs(targetR - curR) < 0.2;
         if (done) {
           lensRafId = null;
         } else {
@@ -2210,88 +2491,224 @@
       };
 
       const startLens = () => {
-        if (!lensRafId) lensRafId = requestAnimationFrame(tickLens);
+        if (!lensRafId && perfEngine.tier !== 'low' && !document.hidden) {
+          lensLastTs = performance.now();
+          lensRafId = requestAnimationFrame(tickLens);
+        }
       };
 
-      const updatePointer = (clientX, clientY) => {
-        const rect = portraitLens.getBoundingClientRect();
-        targetX = Math.max(0, Math.min(rect.width, clientX - rect.left));
-        targetY = Math.max(0, Math.min(rect.height, clientY - rect.top));
-        if (!lensActive) {
-          curX = targetX;
-          curY = targetY;
-          lensActive = true;
-          if (stage) stage.classList.add('is-hovering');
-        }
+      const onLensEnter = (e) => {
+        if (e.pointerType !== 'mouse' || perfEngine.tier === 'low') return;
+        heroLensRect = portraitLens.getBoundingClientRect();
+        targetX = Math.max(0, Math.min(heroLensRect.width, e.clientX - heroLensRect.left));
+        targetY = Math.max(0, Math.min(heroLensRect.height, e.clientY - heroLensRect.top));
+        curX = targetX;
+        curY = targetY;
+        lensActive = true;
         targetR = LENS_RADIUS;
+        if (stage) stage.classList.add('is-hovering');
         startLens();
       };
 
-      const hideLens = () => {
+      const onLensMove = (e) => {
+        if (e.pointerType !== 'mouse' || !lensActive || perfEngine.tier === 'low') return;
+        if (!heroLensRect) heroLensRect = portraitLens.getBoundingClientRect();
+        targetX = Math.max(0, Math.min(heroLensRect.width, e.clientX - heroLensRect.left));
+        targetY = Math.max(0, Math.min(heroLensRect.height, e.clientY - heroLensRect.top));
+        startLens();
+      };
+
+      const onLensLeave = () => {
         lensActive = false;
         targetR = 0;
         if (stage) stage.classList.remove('is-hovering');
         startLens();
       };
 
-      portraitLens.addEventListener('pointerenter', (e) => updatePointer(e.clientX, e.clientY));
-      portraitLens.addEventListener('pointermove', (e) => updatePointer(e.clientX, e.clientY));
-      portraitLens.addEventListener('pointerleave', hideLens);
-      portraitLens.addEventListener(
-        'touchstart',
-        (e) => {
-          if (e.touches.length) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      portraitLens.addEventListener('pointerenter', onLensEnter, { passive: true });
+      portraitLens.addEventListener('pointermove', onLensMove, { passive: true });
+      portraitLens.addEventListener('pointerleave', onLensLeave, { passive: true });
+
+      activeLensCleanup = () => {
+        if (lensRafId) {
+          cancelAnimationFrame(lensRafId);
+          lensRafId = null;
+        }
+      };
+    } else if (portraitLens) {
+      // On touch / coarse-pointer devices, tapping the portrait card toggles Studio <-> Chrome cleanly
+      portraitLens.addEventListener('click', (e) => {
+        if (e.target && e.target.closest && e.target.closest('[data-toggle-portrait]')) return;
+        togglePortraitAuraPinned();
+      });
+    }
+
+    if (stage && hasFinePointer() && perfEngine.tier === 'high' && !isReducedMotion()) {
+      hero.addEventListener(
+        'pointerenter',
+        () => {
+          heroRect = hero.getBoundingClientRect();
         },
         { passive: true },
       );
-      portraitLens.addEventListener(
-        'touchmove',
+      hero.addEventListener(
+        'pointermove',
         (e) => {
-          if (e.touches.length) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+          if (e.pointerType !== 'mouse' || perfEngine.tier !== 'high') return;
+          if (!heroRect) heroRect = hero.getBoundingClientRect();
+          targetPX = ((e.clientX - heroRect.left) / Math.max(1, heroRect.width) - 0.5) * -14;
+          targetPY = ((e.clientY - heroRect.top) / Math.max(1, heroRect.height) - 0.5) * -10;
+          scheduleHeroParallax();
         },
         { passive: true },
       );
-      portraitLens.addEventListener('touchend', hideLens, { passive: true });
-      portraitLens.addEventListener('touchcancel', hideLens, { passive: true });
+      hero.addEventListener(
+        'pointerleave',
+        () => {
+          targetPX = 0;
+          targetPY = 0;
+          scheduleHeroParallax();
+        },
+        { passive: true },
+      );
     }
-
-    if (!hero || !stage) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    hero.addEventListener('mousemove', (e) => {
-      const r = hero.getBoundingClientRect();
-      targetPX = ((e.clientX - r.left) / r.width - 0.5) * -18;
-      targetPY = ((e.clientY - r.top) / r.height - 0.5) * -12;
-      scheduleHeroParallax();
-    });
-    hero.addEventListener('mouseleave', () => {
-      targetPX = 0;
-      targetPY = 0;
-      scheduleHeroParallax();
-    });
-    scheduleHeroParallax();
   }
 
-  function updateHeaderScroll() {
-    const hdr = document.getElementById('site-header');
-    if (!hdr) return;
-    const y = window.scrollY;
-    hdr.classList.toggle('is-scrolled', y > 48);
-    if (state.mobileMenuOpen || y < 520) {
-      hdr.classList.remove('is-hidden');
-    } else if (y > lastHeaderScrollY + 10) {
-      hdr.classList.add('is-hidden');
-    } else if (y < lastHeaderScrollY - 6) {
-      hdr.classList.remove('is-hidden');
+  // =========================================================================
+  // 13. VIEWPORT-GATED OBSERVERS: REVEAL, COUNT-UP, CAROUSEL & CLOCK
+  // =========================================================================
+  function initSectionViewportObserver(scope = document) {
+    const regions = scope.querySelectorAll('section[id], footer[id]');
+    if (!regions.length) return;
+    if (!('IntersectionObserver' in window)) {
+      regions.forEach((r) => r.classList.add('is-inview'));
+      return;
     }
-    lastHeaderScrollY = y;
+    const obs = registerObserver(
+      new IntersectionObserver(
+        (entries) => {
+          for (let i = 0; i < entries.length; i++) {
+            const entry = entries[i];
+            entry.target.classList.toggle('is-inview', entry.isIntersecting);
+            if (entry.target.id === 'top') {
+              heroInViewport = entry.isIntersecting;
+              if (!heroInViewport && parallaxRafId) {
+                cancelAnimationFrame(parallaxRafId);
+                parallaxRafId = null;
+              }
+            }
+          }
+        },
+        { rootMargin: '80px 0px' },
+      ),
+    );
+    regions.forEach((r) => obs.observe(r));
   }
 
-  const ACH_AUTOPLAY_MS = 5500;
+  function initScrollReveal(scope = document) {
+    const nodes = scope.querySelectorAll('.reveal:not(.is-visible)');
+    if (!nodes.length) return;
+    if (!('IntersectionObserver' in window) || isReducedMotion()) {
+      nodes.forEach((n) => n.classList.add('is-visible'));
+      return;
+    }
+    const observer = registerObserver(
+      new IntersectionObserver(
+        (entries) => {
+          for (let i = 0; i < entries.length; i++) {
+            const entry = entries[i];
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -84px 0px' },
+      ),
+    );
+    nodes.forEach((n) => observer.observe(n));
+  }
+
+  function initCountUpMetrics(scope = document) {
+    if (isReducedMotion() || perfEngine.tier === 'low') return;
+    const counters = scope.querySelectorAll('[data-countup]:not(.is-counted)');
+    if (!counters.length) return;
+
+    const runCount = (el) => {
+      el.classList.add('is-counted');
+      const target = Number(el.getAttribute('data-countup')) || 0;
+      const duration = 760;
+      const startTs = performance.now();
+      const tick = (now) => {
+        if (document.hidden) {
+          el.textContent = String(target);
+          return;
+        }
+        const t = Math.min(1, (now - startTs) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = String(Math.round(target * eased));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    if (!('IntersectionObserver' in window)) {
+      counters.forEach(runCount);
+      return;
+    }
+    const obs = registerObserver(
+      new IntersectionObserver(
+        (entries) => {
+          for (let i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              runCount(entries[i].target);
+              obs.unobserve(entries[i].target);
+            }
+          }
+        },
+        { threshold: 0.35 },
+      ),
+    );
+    counters.forEach((c) => obs.observe(c));
+  }
+
+  // Achievement Carousel — strictly stops rAF when offscreen, hovered, modal open, hidden, or low-perf
+  const ACH_AUTOPLAY_MS = 5600;
   let achProgressElapsed = 0;
   let achRafId = null;
   let achLastTs = 0;
   let achInViewport = false;
+
+  function shouldRunAchAutoplay() {
+    return Boolean(
+      domCache.achBoxEl &&
+        domCache.achFillEl &&
+        achInViewport &&
+        !state.achHovered &&
+        state.lightboxIndex === null &&
+        !document.hidden &&
+        !isReducedMotion() &&
+        perfEngine.tier !== 'low',
+    );
+  }
+
+  function stopAchAutoplay() {
+    if (achRafId) {
+      cancelAnimationFrame(achRafId);
+      achRafId = null;
+    }
+  }
+
+  function syncAchAutoplayLoop() {
+    if (shouldRunAchAutoplay()) {
+      if (!achRafId) {
+        achLastTs = performance.now();
+        achRafId = requestAnimationFrame(tickAchAutoplay);
+      }
+    } else {
+      stopAchAutoplay();
+    }
+  }
 
   function setAchievementSlide(nextIdx) {
     const ach = ACHIEVEMENTS[0];
@@ -2299,11 +2716,14 @@
     state.achievementSlideIdx = ((nextIdx % total) + total) % total;
     achProgressElapsed = 0;
 
-    document.querySelectorAll('[data-ach-slide]').forEach((el) => {
+    const box = domCache.achBoxEl;
+    if (!box) return;
+
+    box.querySelectorAll('[data-ach-slide]').forEach((el) => {
       const idx = Number(el.getAttribute('data-ach-slide'));
       el.classList.toggle('is-current', idx === state.achievementSlideIdx);
     });
-    document.querySelectorAll('[data-ach-dot]').forEach((dot) => {
+    box.querySelectorAll('[data-ach-dot]').forEach((dot) => {
       const idx = Number(dot.getAttribute('data-ach-dot'));
       dot.classList.toggle('is-active', idx === state.achievementSlideIdx);
     });
@@ -2316,53 +2736,56 @@
     if (captionBar && activeSlide) {
       captionBar.textContent = activeSlide.caption;
     }
-    const fill = document.getElementById('ach-progress-fill');
-    if (fill) fill.style.transform = 'scaleX(0)';
+    if (domCache.achFillEl) {
+      domCache.achFillEl.style.transform = 'scaleX(0)';
+    }
+    syncAchAutoplayLoop();
   }
 
   function tickAchAutoplay(ts) {
-    const box = document.getElementById('ach-carousel-box');
-    const fill = document.getElementById('ach-progress-fill');
-    if (!box || !fill || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!shouldRunAchAutoplay()) {
       achRafId = null;
       return;
     }
     const now = ts || performance.now();
     const dt = Math.min(100, Math.max(0, now - achLastTs));
     achLastTs = now;
+    achProgressElapsed += dt;
 
-    if (achInViewport && !state.achHovered && state.lightboxIndex === null && !document.hidden) {
-      achProgressElapsed += dt;
-      if (achProgressElapsed >= ACH_AUTOPLAY_MS) {
-        setAchievementSlide(state.achievementSlideIdx + 1);
-      } else {
-        fill.style.transform = `scaleX(${(achProgressElapsed / ACH_AUTOPLAY_MS).toFixed(4)})`;
+    if (achProgressElapsed >= ACH_AUTOPLAY_MS) {
+      setAchievementSlide(state.achievementSlideIdx + 1);
+      if (!shouldRunAchAutoplay()) {
+        achRafId = null;
+        return;
       }
+    } else if (domCache.achFillEl) {
+      domCache.achFillEl.style.transform = `scaleX(${(achProgressElapsed / ACH_AUTOPLAY_MS).toFixed(4)})`;
     }
     achRafId = requestAnimationFrame(tickAchAutoplay);
   }
 
   function initAchievementCarousel() {
-    if (achRafId) {
-      cancelAnimationFrame(achRafId);
-      achRafId = null;
-    }
+    stopAchAutoplay();
     achProgressElapsed = 0;
-    const box = document.getElementById('ach-carousel-box');
+    achInViewport = false;
+    state.achHovered = false;
+
+    const box = domCache.achBoxEl;
     if (!box) return;
 
-    box.addEventListener('mouseenter', () => {
+    const pause = () => {
       state.achHovered = true;
-    });
-    box.addEventListener('mouseleave', () => {
+      stopAchAutoplay();
+    };
+    const resume = () => {
       state.achHovered = false;
-    });
-    box.addEventListener('focusin', () => {
-      state.achHovered = true;
-    });
-    box.addEventListener('focusout', () => {
-      state.achHovered = false;
-    });
+      syncAchAutoplayLoop();
+    };
+
+    box.addEventListener('mouseenter', pause, { passive: true });
+    box.addEventListener('mouseleave', resume, { passive: true });
+    box.addEventListener('focusin', pause);
+    box.addEventListener('focusout', resume);
 
     let touchStartX = 0;
     let touchStartY = 0;
@@ -2389,280 +2812,272 @@
     );
 
     if ('IntersectionObserver' in window) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            achInViewport = entry.isIntersecting;
-          });
-        },
-        { threshold: 0.25 },
+      const obs = registerObserver(
+        new IntersectionObserver(
+          (entries) => {
+            for (let i = 0; i < entries.length; i++) {
+              achInViewport = entries[i].isIntersecting;
+            }
+            syncAchAutoplayLoop();
+          },
+          { threshold: 0.25 },
+        ),
       );
       obs.observe(box);
     } else {
       achInViewport = true;
-    }
-
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      achLastTs = performance.now();
-      achRafId = requestAnimationFrame(tickAchAutoplay);
+      syncAchAutoplayLoop();
     }
   }
 
-  let clockIntervalId = null;
-  function updateLocalClock() {
-    const el = document.getElementById('local-time-clock');
-    if (!el) return;
+  // Cached Intl formatter + viewport-gated footer clock
+  const ICT_TIME_FORMATTER = (() => {
     try {
-      const formatted = new Intl.DateTimeFormat('en-GB', {
+      return new Intl.DateTimeFormat('en-GB', {
         timeZone: 'Asia/Ho_Chi_Minh',
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
         hour12: false,
-      }).format(new Date());
-      el.textContent = `${formatted} ICT`;
+      });
     } catch {
-      const now = new Date();
+      return null;
+    }
+  })();
+
+  let clockIntervalId = null;
+  let footerInViewport = false;
+
+  function updateLocalClock() {
+    const el = domCache.clockEl;
+    if (!el) return;
+    const now = new Date();
+    if (ICT_TIME_FORMATTER) {
+      el.textContent = `${ICT_TIME_FORMATTER.format(now)} ICT`;
+    } else {
       el.textContent = `${now.toTimeString().slice(0, 8)} ICT`;
     }
   }
 
+  function stopLocalClock() {
+    if (clockIntervalId) {
+      clearInterval(clockIntervalId);
+      clockIntervalId = null;
+    }
+  }
+
+  function syncLocalClockLoop() {
+    if (domCache.clockEl && footerInViewport && !document.hidden) {
+      updateLocalClock();
+      if (!clockIntervalId) {
+        clockIntervalId = setInterval(updateLocalClock, 1000);
+      }
+    } else {
+      stopLocalClock();
+    }
+  }
+
   function initLocalClock() {
-    if (clockIntervalId) clearInterval(clockIntervalId);
-    if (!document.getElementById('local-time-clock')) return;
+    stopLocalClock();
+    footerInViewport = false;
+    if (!domCache.clockEl) return;
     updateLocalClock();
-    clockIntervalId = setInterval(updateLocalClock, 1000);
+
+    const footer = document.getElementById('contact');
+    if (footer && 'IntersectionObserver' in window) {
+      const obs = registerObserver(
+        new IntersectionObserver(
+          (entries) => {
+            for (let i = 0; i < entries.length; i++) {
+              footerInViewport = entries[i].isIntersecting;
+            }
+            syncLocalClockLoop();
+          },
+          { rootMargin: '120px 0px' },
+        ),
+      );
+      obs.observe(footer);
+    } else {
+      footerInViewport = true;
+      syncLocalClockLoop();
+    }
   }
 
-  function bindProjectOpeners(scope = document) {
-    scope.querySelectorAll('[data-open-project]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        setRouteSlug(btn.getAttribute('data-open-project'));
+  // =========================================================================
+  // 14. ROUTING, PROJECT FILTER, MOBILE MENU & ACCESSIBLE LIGHTBOX
+  // =========================================================================
+  function setMobileMenuOpen(open) {
+    const toggle = domCache.mobileToggleEl;
+    const drop = domCache.mobileDropEl;
+    if (!toggle || !drop) {
+      state.mobileMenuOpen = false;
+      return;
+    }
+    clearTimeout(mobileCloseTimer);
+    state.mobileMenuOpen = open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.innerHTML = open ? ICONS.close : ICONS.menu;
+
+    if (open) {
+      drop.hidden = false;
+      requestAnimationFrame(() => {
+        drop.classList.add('is-open');
       });
-    });
+      if (domCache.headerEl) {
+        layoutCache.headerHidden = false;
+        domCache.headerEl.classList.remove('is-hidden');
+      }
+    } else {
+      drop.classList.remove('is-open');
+      mobileCloseTimer = setTimeout(() => {
+        if (!state.mobileMenuOpen && drop) drop.hidden = true;
+      }, 250);
+    }
   }
 
-  let filterSwitchTimer = null;
+  function setRouteSlug(slug, restoreHomeScroll = false) {
+    const validSlug = slug && PROJECTS.some((p) => p.slug === slug) ? slug : null;
+    if (validSlug === state.activeSlug && !restoreHomeScroll) return;
+
+    clearTimeout(routeTransitionTimer);
+    if (state.mobileMenuOpen) setMobileMenuOpen(false);
+    if (state.lightboxIndex !== null) {
+      state.lightboxIndex = null;
+      document.body.classList.remove('is-modal-open');
+    }
+
+    if (validSlug && !state.activeSlug) {
+      state.savedHomeScrollY = window.scrollY;
+    } else if (!validSlug && !restoreHomeScroll) {
+      state.savedHomeScrollY = 0;
+    }
+
+    const root = domCache.appEl || document.getElementById('app');
+
+    const commit = () => {
+      routeTransitionTimer = null;
+      state.activeSlug = validSlug;
+      const targetHash = validSlug ? `#/project/${encodeURIComponent(validSlug)}` : '';
+      if (targetHash) {
+        if (window.location.hash !== targetHash) {
+          window.history.pushState({ slug: validSlug }, '', targetHash);
+        }
+      } else if (window.location.hash.startsWith('#/project/')) {
+        window.history.pushState(
+          { slug: null },
+          '',
+          window.location.pathname + window.location.search,
+        );
+      }
+
+      renderApp();
+      const destinationY = !validSlug && restoreHomeScroll ? state.savedHomeScrollY : 0;
+      setImmediateScroll(destinationY);
+      requestAnimationFrame(() => {
+        if (root) root.classList.remove('is-route-leaving');
+      });
+    };
+
+    if (!root || isReducedMotion() || perfEngine.tier === 'low') {
+      commit();
+      return;
+    }
+    root.classList.add('is-route-leaving');
+    routeTransitionTimer = setTimeout(commit, 150);
+  }
 
   function applyProjectFilter(filterId) {
-    if (state.projectFilter === filterId) return;
+    if (!filterId || state.projectFilter === filterId) return;
     state.projectFilter = filterId;
     clearTimeout(filterSwitchTimer);
 
-    document.querySelectorAll('[data-filter]').forEach((btn) => {
-      const active = btn.getAttribute('data-filter') === filterId;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', String(active));
-    });
+    const bar = domCache.filterBarEl;
+    if (bar) {
+      bar.querySelectorAll('[data-filter]').forEach((btn) => {
+        const active = btn.getAttribute('data-filter') === filterId;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
     updateFilterActivePill();
 
-    const grid = document.getElementById('projects-grid');
+    const grid = domCache.projectsGridEl;
     if (!grid) return;
     const filtered =
       filterId === 'all'
         ? PROJECTS
         : PROJECTS.filter((item) => item.filterGroup === filterId);
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const applyNewCards = () => {
       grid.innerHTML = renderProjectCardsMarkup(filtered);
+      bindPosterFallbacks(grid);
+      recomputeLayoutMetrics();
+    };
+
+    if (isReducedMotion() || perfEngine.tier === 'low') {
+      applyNewCards();
       grid.querySelectorAll('.reveal').forEach((n) => n.classList.add('is-visible'));
-      bindProjectOpeners(grid);
       return;
     }
 
     grid.classList.add('is-switching');
     filterSwitchTimer = setTimeout(() => {
-      grid.innerHTML = renderProjectCardsMarkup(filtered);
-      bindProjectOpeners(grid);
-      void grid.offsetWidth;
-      grid.classList.remove('is-switching');
+      applyNewCards();
       requestAnimationFrame(() => {
+        grid.classList.remove('is-switching');
         grid.querySelectorAll('.reveal').forEach((n) => n.classList.add('is-visible'));
       });
-    }, 150);
+    }, 130);
   }
 
-  function bindInteractions() {
-    initSmoothScroll();
-    initSpotlightTracker();
-    onScrollVisualUpdate();
-    initScrollReveal();
-    initCountUpMetrics();
-    initHeroParallax();
-    initAchievementCarousel();
-    initLocalClock();
+  // Lightbox with focus trap & body scroll lock
+  let lightboxClosing = false;
+  let lightboxCloseTimer = null;
 
-    requestAnimationFrame(() => {
-      updateNavActivePill();
-      updateFilterActivePill();
-    });
-
-    const navList = document.getElementById('header-nav-list');
-    if (navList) {
-      navList.querySelectorAll('[data-nav-sec]').forEach((link) => {
-        link.addEventListener('mouseenter', () => {
-          state.hoveredNavId = link.getAttribute('data-nav-sec');
-          updateNavActivePill();
-        });
-      });
-      navList.addEventListener('mouseleave', () => {
-        state.hoveredNavId = null;
-        updateNavActivePill();
-      });
-    }
-
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener('click', (e) => {
-        const href = anchor.getAttribute('href');
-        if (!href || href === '#' || href.startsWith('#/')) return;
-        const target = document.querySelector(href);
-        if (target) {
-          e.preventDefault();
-          const offset = href === '#top' ? 0 : 72;
-          const top = href === '#top' ? 0 : target.getBoundingClientRect().top + window.scrollY - offset;
-          animateScrollTo(top);
-        }
-      });
-    });
-
-    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyTheme(state.theme === 'dark' ? 'light' : 'dark', true);
-      });
-    });
-
-    document.querySelectorAll('[data-copy-text]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const val = btn.getAttribute('data-copy-text') || '';
-        if (!val) return;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(val);
-          } else {
-            const ta = document.createElement('textarea');
-            ta.value = val;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            ta.remove();
-          }
-          showToast(`Copied ${val} to clipboard`);
-        } catch {
-          showToast(`Email: ${val}`);
-        }
-      });
-    });
-
-    const mobileToggle = document.getElementById('mobile-menu-toggle');
-    const mobileDrop = document.getElementById('mobile-dropdown');
-    if (mobileToggle && mobileDrop) {
-      const setMobileOpen = (open) => {
-        state.mobileMenuOpen = open;
-        mobileToggle.setAttribute('aria-expanded', String(open));
-        mobileToggle.innerHTML = open ? ICONS.close : ICONS.menu;
-        if (open) {
-          mobileDrop.hidden = false;
-          void mobileDrop.offsetWidth;
-          mobileDrop.classList.add('is-open');
-          const hdr = document.getElementById('site-header');
-          if (hdr) hdr.classList.remove('is-hidden');
-        } else {
-          mobileDrop.classList.remove('is-open');
-          setTimeout(() => {
-            if (!state.mobileMenuOpen) mobileDrop.hidden = true;
-          }, 280);
-        }
-      };
-
-      mobileToggle.addEventListener('click', () => {
-        setMobileOpen(!state.mobileMenuOpen);
-      });
-      mobileDrop.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => setMobileOpen(false));
-      });
-    }
-
-    bindProjectOpeners(document);
-
-    const backBtn = document.getElementById('back-home-btn');
-    if (backBtn) backBtn.addEventListener('click', () => setRouteSlug(null, true));
-    document.querySelectorAll('[data-back-home]').forEach((b) => {
-      b.addEventListener('click', () => setRouteSlug(null, false));
-    });
-
-    document.querySelectorAll('[data-filter]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        applyProjectFilter(btn.getAttribute('data-filter'));
-      });
-    });
-
-    const achPrev = document.getElementById('ach-prev-btn');
-    const achNext = document.getElementById('ach-next-btn');
-    if (achPrev) {
-      achPrev.addEventListener('click', () => setAchievementSlide(state.achievementSlideIdx - 1));
-    }
-    if (achNext) {
-      achNext.addEventListener('click', () => setAchievementSlide(state.achievementSlideIdx + 1));
-    }
-    document.querySelectorAll('[data-ach-dot]').forEach((dot) => {
-      dot.addEventListener('click', () => {
-        setAchievementSlide(Number(dot.getAttribute('data-ach-dot')));
-      });
-    });
-
-    const achInspect = document.getElementById('ach-inspect-btn');
-    if (achInspect) {
-      achInspect.addEventListener('click', () => {
-        state.lastFocusedEl = achInspect;
-        state.lightboxItems = ACHIEVEMENTS[0].slides.map((s) => ({
-          title: ACHIEVEMENTS[0].titleAccent,
-          subtitle: s.caption,
-          image: s.image,
-          posterKind: s.posterKind,
-          alt: s.alt,
-        }));
-        state.lightboxIndex = state.achievementSlideIdx;
-        renderModalsOnly();
-      });
-    }
-
-    document.querySelectorAll('[data-retail-poster]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.lastFocusedEl = btn;
-        state.lightboxItems = RETAIL_VENTURE.posters.map((p) => ({
-          title: p.title,
-          subtitle: p.subtitle,
-          posterKind: p.posterKind,
-          alt: p.title,
-        }));
-        state.lightboxIndex = Number(btn.getAttribute('data-retail-poster'));
-        renderModalsOnly();
-      });
-    });
+  function openLightbox(items, startIndex, triggerEl) {
+    clearTimeout(lightboxCloseTimer);
+    lightboxClosing = false;
+    state.lastFocusedEl = triggerEl || document.activeElement;
+    state.lightboxItems = items;
+    state.lightboxIndex = startIndex;
+    document.body.classList.add('is-modal-open');
+    stopAchAutoplay();
+    renderModalsOnly();
   }
 
   function closeLightboxAnimated() {
+    if (lightboxClosing || state.lightboxIndex === null) return;
+    lightboxClosing = true;
+    clearTimeout(lightboxCloseTimer);
+
     const lbModal = document.getElementById('lightbox-modal');
-    const restoreFocus = () => {
+    const finishClose = () => {
+      lightboxClosing = false;
+      state.lightboxIndex = null;
+      document.body.classList.remove('is-modal-open');
+      renderModalsOnly();
+      syncAchAutoplayLoop();
       if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
         state.lastFocusedEl.focus({ preventScroll: true });
       }
       state.lastFocusedEl = null;
     };
-    if (!lbModal) {
-      state.lightboxIndex = null;
-      renderModalsOnly();
-      restoreFocus();
+
+    if (!lbModal || isReducedMotion() || perfEngine.tier === 'low') {
+      finishClose();
       return;
     }
     lbModal.classList.remove('is-open');
-    setTimeout(() => {
-      state.lightboxIndex = null;
+    lightboxCloseTimer = setTimeout(finishClose, 220);
+  }
+
+  function stepLightbox(dir) {
+    const len = state.lightboxItems.length;
+    if (len <= 1 || state.lightboxIndex === null) return;
+    state.lightboxIndex = (state.lightboxIndex + dir + len) % len;
+    if (!updateLightboxSlideInPlace()) {
       renderModalsOnly();
-      restoreFocus();
-    }, 260);
+    }
   }
 
   function updateLightboxSlideInPlace() {
@@ -2671,17 +3086,22 @@
     if (!lbModal || !item) return false;
     const total = state.lightboxItems.length;
     lbModal.setAttribute('aria-label', item.title);
-    const kickerEl = lbModal.querySelector('.kicker-yellow');
-    const titleEl = lbModal.querySelector('.lightbox-box h3');
-    const mediaEl = lbModal.querySelector('.lightbox-media');
-    const counterEl = lbModal.querySelector('.lightbox-box .tabular-nums');
+    const kickerEl = document.getElementById('lightbox-kicker');
+    const titleEl = document.getElementById('lightbox-title');
+    const mediaEl = document.getElementById('lightbox-media');
+    const counterEl = document.getElementById('lightbox-counter');
     if (kickerEl) kickerEl.textContent = item.subtitle || `Item ${state.lightboxIndex + 1} of ${total}`;
     if (titleEl) titleEl.textContent = item.title;
     if (mediaEl) {
       mediaEl.style.opacity = '0';
-      mediaEl.innerHTML = renderPosterHtml(item.posterKind || 'image', item.image, item.alt || item.title, item.title);
+      mediaEl.innerHTML = renderPosterHtml(
+        item.posterKind || 'image',
+        item.image,
+        item.alt || item.title,
+        item.title,
+      );
+      bindPosterFallbacks(mediaEl);
       requestAnimationFrame(() => {
-        mediaEl.style.transition = 'opacity 0.28s var(--ease)';
         mediaEl.style.opacity = '1';
       });
     }
@@ -2691,46 +3111,32 @@
 
   function bindModalInteractions() {
     const lbModal = document.getElementById('lightbox-modal');
-    if (lbModal && !lbModal.hidden) {
-      void lbModal.offsetWidth;
-      lbModal.classList.add('is-open');
-      lbModal.addEventListener('click', (e) => {
-        if (e.target === lbModal) closeLightboxAnimated();
-      });
-      const closeBtn = document.getElementById('lightbox-close-btn');
-      if (closeBtn) {
-        closeBtn.addEventListener('click', closeLightboxAnimated);
-        requestAnimationFrame(() => closeBtn.focus({ preventScroll: true }));
-      }
-      const stepLightbox = (dir) => {
-        const len = state.lightboxItems.length;
-        if (len <= 1) return;
-        state.lightboxIndex = (state.lightboxIndex + dir + len) % len;
-        if (!updateLightboxSlideInPlace()) renderModalsOnly();
-      };
-      const prevBtn = document.getElementById('lightbox-prev-btn');
-      if (prevBtn) prevBtn.addEventListener('click', () => stepLightbox(-1));
-      const nextBtn = document.getElementById('lightbox-next-btn');
-      if (nextBtn) nextBtn.addEventListener('click', () => stepLightbox(1));
+    if (!lbModal || lbModal.hidden) return;
 
-      let lbTouchX = 0;
-      lbModal.addEventListener(
-        'touchstart',
-        (e) => {
-          if (e.touches.length) lbTouchX = e.touches[0].clientX;
-        },
-        { passive: true },
-      );
-      lbModal.addEventListener(
-        'touchend',
-        (e) => {
-          if (!e.changedTouches.length) return;
-          const dx = e.changedTouches[0].clientX - lbTouchX;
-          if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
-        },
-        { passive: true },
-      );
-    }
+    bindPosterFallbacks(lbModal);
+    requestAnimationFrame(() => {
+      lbModal.classList.add('is-open');
+      const closeBtn = document.getElementById('lightbox-close-btn');
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    });
+
+    let lbTouchX = 0;
+    lbModal.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length) lbTouchX = e.touches[0].clientX;
+      },
+      { passive: true },
+    );
+    lbModal.addEventListener(
+      'touchend',
+      (e) => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - lbTouchX;
+        if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+      },
+      { passive: true },
+    );
   }
 
   function renderModalsOnly() {
@@ -2740,24 +3146,297 @@
     bindModalInteractions();
   }
 
+  function bindPosterFallbacks(scope = document) {
+    scope.querySelectorAll('img[data-poster-img]').forEach((img) => {
+      img.addEventListener(
+        'error',
+        () => {
+          img.style.display = 'none';
+          if (img.nextElementSibling) img.nextElementSibling.style.display = 'flex';
+        },
+        { once: true },
+      );
+    });
+  }
+
+  async function copyTextToClipboard(val) {
+    if (!val) return;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(val);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = val;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      showToast(`Copied ${val} to clipboard`);
+    } catch {
+      showToast(`Email: ${val}`);
+    }
+  }
+
+  function bindViewScopedInteractions() {
+    refreshDomAndLayoutCache();
+    bindPosterFallbacks(domCache.appEl || document);
+    onScrollVisualUpdate();
+    initSectionViewportObserver(domCache.appEl || document);
+    initScrollReveal(domCache.appEl || document);
+    initCountUpMetrics(domCache.appEl || document);
+    initHeroExperience();
+    initAchievementCarousel();
+    initLocalClock();
+
+    const navList = domCache.navListEl;
+    if (navList) {
+      domCache.navLinks.forEach((link) => {
+        link.addEventListener(
+          'mouseenter',
+          () => {
+            state.hoveredNavId = link.getAttribute('data-nav-sec');
+            updateNavActivePill();
+          },
+          { passive: true },
+        );
+      });
+      navList.addEventListener(
+        'mouseleave',
+        () => {
+          state.hoveredNavId = null;
+          updateNavActivePill();
+        },
+        { passive: true },
+      );
+    }
+
+    requestAnimationFrame(() => {
+      updateNavActivePill();
+      updateFilterActivePill();
+    });
+  }
+
   function renderApp() {
+    cleanupViewResources();
     const root = document.getElementById('app');
+    if (!root) return;
+
     state.activeSection = '';
     state.hoveredNavId = null;
+    state.mobileMenuOpen = false;
+
     const activeProject = state.activeSlug
       ? PROJECTS.find((p) => p.slug === state.activeSlug)
       : null;
+
+    if (state.activeSlug && !activeProject) {
+      state.activeSlug = null;
+      if (window.location.hash.startsWith('#/project/')) {
+        window.history.replaceState(
+          { slug: null },
+          '',
+          window.location.pathname + window.location.search,
+        );
+      }
+    }
+
     root.innerHTML = `
       ${activeProject ? renderProjectDetail(activeProject) : renderHome()}
       <div id="modal-host">${renderLightbox()}</div>
     `;
-    bindInteractions();
+    bindViewScopedInteractions();
     bindModalInteractions();
   }
+
+  // =========================================================================
+  // 15. PERSISTENT GLOBAL DELEGATED LISTENERS (BOUND ONCE, ZERO DUPLICATION)
+  // =========================================================================
+  document.addEventListener('click', (e) => {
+    const target = e.target;
+    if (!target || typeof target.closest !== 'function') return;
+
+    // Close mobile dropdown when clicking outside header
+    if (state.mobileMenuOpen && domCache.headerEl && !domCache.headerEl.contains(target)) {
+      setMobileMenuOpen(false);
+    }
+
+    // Lightbox backdrop / buttons
+    const lbModal = document.getElementById('lightbox-modal');
+    if (lbModal && !lbModal.hidden) {
+      if (target === lbModal || target.closest('[data-lb-close]')) {
+        closeLightboxAnimated();
+        return;
+      }
+      const lbStepBtn = target.closest('[data-lb-step]');
+      if (lbStepBtn) {
+        stepLightbox(Number(lbStepBtn.getAttribute('data-lb-step')) || 1);
+        return;
+      }
+    }
+
+    // Theme toggle
+    if (target.closest('[data-theme-toggle]')) {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark', true);
+      return;
+    }
+
+    // Mobile menu toggle
+    if (target.closest('#mobile-menu-toggle')) {
+      setMobileMenuOpen(!state.mobileMenuOpen);
+      return;
+    }
+
+    // Portrait mode button
+    if (target.closest('[data-toggle-portrait]')) {
+      e.stopPropagation();
+      togglePortraitAuraPinned();
+      return;
+    }
+
+    // Copy to clipboard
+    const copyBtn = target.closest('[data-copy-text]');
+    if (copyBtn) {
+      copyTextToClipboard(copyBtn.getAttribute('data-copy-text') || '');
+      return;
+    }
+
+    // Project filter tab
+    const filterBtn = target.closest('[data-filter]');
+    if (filterBtn) {
+      applyProjectFilter(filterBtn.getAttribute('data-filter'));
+      return;
+    }
+
+    // Open project case study
+    const openProjBtn = target.closest('[data-open-project]');
+    if (openProjBtn) {
+      setRouteSlug(openProjBtn.getAttribute('data-open-project'));
+      return;
+    }
+
+    // Back from project detail
+    if (target.closest('[data-back-restore]')) {
+      setRouteSlug(null, true);
+      return;
+    }
+    if (target.closest('[data-back-home]')) {
+      setRouteSlug(null, false);
+      return;
+    }
+
+    // Achievement carousel controls
+    const achStepBtn = target.closest('[data-ach-step]');
+    if (achStepBtn) {
+      setAchievementSlide(state.achievementSlideIdx + Number(achStepBtn.getAttribute('data-ach-step')));
+      return;
+    }
+    const achDotBtn = target.closest('[data-ach-dot]');
+    if (achDotBtn) {
+      setAchievementSlide(Number(achDotBtn.getAttribute('data-ach-dot')));
+      return;
+    }
+    const achInspectBtn = target.closest('[data-ach-inspect]');
+    if (achInspectBtn) {
+      const items = ACHIEVEMENTS[0].slides.map((s) => ({
+        title: ACHIEVEMENTS[0].titleAccent,
+        subtitle: s.caption,
+        image: s.image,
+        posterKind: s.posterKind,
+        alt: s.alt,
+      }));
+      openLightbox(items, state.achievementSlideIdx, achInspectBtn);
+      return;
+    }
+
+    // Retail / Lab poster lightbox
+    const retailPosterBtn = target.closest('[data-retail-poster]');
+    if (retailPosterBtn) {
+      const items = RETAIL_VENTURE.posters.map((p) => ({
+        title: p.title,
+        subtitle: p.subtitle,
+        posterKind: p.posterKind,
+        alt: p.title,
+      }));
+      openLightbox(items, Number(retailPosterBtn.getAttribute('data-retail-poster')) || 0, retailPosterBtn);
+      return;
+    }
+
+    // In-page hash anchor smooth scroll
+    const anchor = target.closest('a[href^="#"]');
+    if (anchor) {
+      const href = anchor.getAttribute('href');
+      if (state.mobileMenuOpen) setMobileMenuOpen(false);
+      if (!href || href === '#' || href.startsWith('#/')) return;
+      const destEl = href === '#top' ? document.body : document.querySelector(href);
+      if (destEl) {
+        e.preventDefault();
+        const offset = href === '#top' ? 0 : 76;
+        const top = href === '#top' ? 0 : destEl.getBoundingClientRect().top + window.scrollY - offset;
+        animateScrollTo(top);
+      }
+    }
+  });
+
+  document.addEventListener('pointermove', handleGlobalPointerMove, { passive: true });
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!smoothRafId) {
+        smoothCurrentY = window.scrollY;
+        smoothTargetY = window.scrollY;
+        requestScrollVisualUpdate();
+      }
+    },
+    { passive: true },
+  );
+
+  // Silky momentum scroll for notched mouse wheels, native OS inertia for touchpads & touchscreens
+  window.addEventListener('wheel', handleSmoothMouseWheel, { passive: false });
+  window.addEventListener('touchstart', cancelAnchorScroll, { passive: true });
+
+  window.addEventListener(
+    'resize',
+    () => {
+      if (resizeRafId) cancelAnimationFrame(resizeRafId);
+      resizeRafId = requestAnimationFrame(() => {
+        resizeRafId = null;
+        if (state.mobileMenuOpen && window.innerWidth >= 820) {
+          setMobileMenuOpen(false);
+        }
+        recomputeLayoutMetrics();
+        updateNavActivePill();
+        updateFilterActivePill();
+        updateScrollProgress(window.scrollY);
+      });
+    },
+    { passive: true },
+  );
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      document.documentElement.setAttribute('data-tab-hidden', 'true');
+      cancelAnchorScroll();
+      stopAchAutoplay();
+      stopHeroParallaxLoop();
+      stopLocalClock();
+    } else {
+      document.documentElement.removeAttribute('data-tab-hidden');
+      syncLocalClockLoop();
+      syncAchAutoplayLoop();
+    }
+  });
 
   window.addEventListener('popstate', () => {
     const nextSlug = parseSlugFromLocation();
     const returningHome = Boolean(state.activeSlug && !nextSlug);
+    if (state.lightboxIndex !== null) {
+      state.lightboxIndex = null;
+      document.body.classList.remove('is-modal-open');
+    }
     state.activeSlug = nextSlug;
     renderApp();
     setImmediateScroll(returningHome ? state.savedHomeScrollY : 0);
@@ -2767,6 +3446,10 @@
     const nextSlug = parseSlugFromLocation();
     if (nextSlug !== state.activeSlug) {
       const returningHome = Boolean(state.activeSlug && !nextSlug);
+      if (state.lightboxIndex !== null) {
+        state.lightboxIndex = null;
+        document.body.classList.remove('is-modal-open');
+      }
       state.activeSlug = nextSlug;
       renderApp();
       setImmediateScroll(returningHome ? state.savedHomeScrollY : 0);
@@ -2775,19 +3458,44 @@
 
   window.addEventListener('keydown', (e) => {
     if (state.lightboxIndex !== null) {
-      const len = state.lightboxItems.length;
+      const lbModal = document.getElementById('lightbox-modal');
       if (e.key === 'Escape') {
+        e.preventDefault();
         closeLightboxAnimated();
-      } else if (e.key === 'ArrowRight' && len > 1) {
-        state.lightboxIndex = (state.lightboxIndex + 1) % len;
-        if (!updateLightboxSlideInPlace()) renderModalsOnly();
-      } else if (e.key === 'ArrowLeft' && len > 1) {
-        state.lightboxIndex = (state.lightboxIndex - 1 + len) % len;
-        if (!updateLightboxSlideInPlace()) renderModalsOnly();
+        return;
       }
-    } else if (state.mobileMenuOpen && e.key === 'Escape') {
-      const mobileToggle = document.getElementById('mobile-menu-toggle');
-      if (mobileToggle) mobileToggle.click();
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepLightbox(1);
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepLightbox(-1);
+        return;
+      }
+      if (e.key === 'Tab' && lbModal && !lbModal.hidden) {
+        const focusables = Array.from(
+          lbModal.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'),
+        );
+        if (focusables.length) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+      return;
+    }
+
+    if (state.mobileMenuOpen && e.key === 'Escape') {
+      setMobileMenuOpen(false);
+      if (domCache.mobileToggleEl) domCache.mobileToggleEl.focus();
     }
   });
 
@@ -2795,26 +3503,27 @@
     history.scrollRestoration = 'manual';
   }
 
-  function forceInitialScroll() {
-    if (!state.activeSlug) {
-      setImmediateScroll(0);
-      requestAnimationFrame(() => setImmediateScroll(0));
-    }
-  }
-
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
+      recomputeLayoutMetrics();
       updateNavActivePill();
       updateFilterActivePill();
     });
   }
 
   window.addEventListener('load', () => {
-    forceInitialScroll();
+    if (!state.activeSlug) {
+      setImmediateScroll(0);
+    } else {
+      recomputeLayoutMetrics();
+    }
     updateNavActivePill();
     updateFilterActivePill();
+    runStartupFrameProbe();
   });
 
   renderApp();
-  setImmediateScroll(0);
+  if (!state.activeSlug) {
+    setImmediateScroll(0);
+  }
 })();

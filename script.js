@@ -28,8 +28,8 @@
       { label: 'Daily OS', value: 'CachyOS Linux · Hyprland & Niri' },
       { label: 'School', value: 'THPT Thong Nhat B · Grade 12' },
     ],
-    contactHeadlineTop: "Let's",
-    contactHeadlineBottom: 'build.',
+    contactHeadlineTop: "Contact",
+    contactHeadlineBottom: 'Me.',
     contactSubline: "Open to tech collaborations, KHKT projects, and cool software/IoT ideas.",
     footerCredit: 'Built with HTML, CSS & JS in Dong Nai City',
     contacts: [

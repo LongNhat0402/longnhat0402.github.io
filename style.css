@@ -1510,7 +1510,8 @@ html[data-theme="dark"] .portrait-glow {
   padding: 3px;
   border-radius: 22px;
   background: transparent;
-  touch-action: manipulation;
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
   user-select: none;
   isolation: isolate;
 }

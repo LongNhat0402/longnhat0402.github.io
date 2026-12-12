@@ -177,7 +177,8 @@
       year: '2026',
       summary:
         'A hybrid web and PWA music player unifying SoundCloud streams, direct MP3 playback, custom visual themes, and synced lyrics.',
-      posterKind: 'lyra',
+      posterKind: 'image',
+      image: 'assets/images/project-lyra.webp',
       alt: 'LYRA hybrid web and PWA music player interface',
       liveUrl: 'https://lyra-studio-0402.ai.studio/#/',
       role: 'Creator & Full-Stack Dev',
@@ -252,7 +253,8 @@
       year: '2026',
       summary:
         'An asynchronous Python Telegram bot built with aiogram for phone number validation, carrier lookup, and structured OSINT reporting.',
-      posterKind: 'phoneintel',
+      posterKind: 'image',
+      image: 'assets/images/project-phoneintelxbot.webp',
       alt: 'PhoneIntelxBot Python aiogram Telegram bot poster',
       role: 'Bot Developer',
       team: 'Solo',
@@ -376,7 +378,8 @@
       detailSlug: 'lyra-music',
       detailLabel: 'Case study',
       visitUrl: 'https://lyra-music-0402.web.app',
-      posterKind: 'lyra',
+      posterKind: 'image',
+      image: 'assets/images/project-lyra.webp',
       alt: 'LYRA Music web player preview',
       accentColor: 'teal',
     },
@@ -1558,7 +1561,7 @@
                         <span class="status-pill"><span class="live-dot" aria-hidden="true"></span><span>${esc(v.status)}</span></span>
                         <div class="tilted-frame ${rev ? 'tilt-right' : ''}">
                           <div class="chamfer tilted-box">
-                            ${renderPosterHtml(v.posterKind, null, v.alt, v.title)}
+                            ${renderPosterHtml(v.posterKind, v.image, v.alt, v.title)}
                           </div>
                         </div>
                         <p class="saas-domain">${esc(v.domain)}</p>
@@ -2436,8 +2439,8 @@
 
     if (!hero) return;
 
-    // Fine-pointer desktop lens reveal (never blocks touch scroll on mobile)
-    if (portraitLens && portraitAuraImg && hasFinePointer() && !isReducedMotion()) {
+    // Lens reveal: mouse hover on desktop, press-and-drag on touch screens
+    if (portraitLens && portraitAuraImg && !isReducedMotion()) {
       portraitLens.classList.add('has-lens');
       let lensActive = false;
       let targetX = 170;
@@ -2448,7 +2451,7 @@
       let curR = 0;
       let lensRafId = null;
       let lensLastTs = 0;
-      const LENS_RADIUS = 126;
+      let LENS_RADIUS = 126;
 
       const tickLens = (ts) => {
         if (document.hidden || perfEngine.tier === 'low') {
@@ -2529,7 +2532,122 @@
       portraitLens.addEventListener('pointermove', onLensMove, { passive: true });
       portraitLens.addEventListener('pointerleave', onLensLeave, { passive: true });
 
+      // Touch: hold ~160ms or drag sideways to move the lens; vertical swipes still scroll the page.
+      // A quick tap toggles the full Chrome portrait.
+      const TOUCH_OFFSET_Y = 46;
+      const TOUCH_HOLD_MS = 160;
+      const TOUCH_HIDE_MS = 800;
+      let touchTimer = null;
+      let touchHideTimer = null;
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchDragging = false;
+      let touchMoved = false;
+      let lastTouch = null;
+
+      const clampNum = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const setTouchTarget = (t) => {
+        if (!heroLensRect) heroLensRect = portraitLens.getBoundingClientRect();
+        targetX = clampNum(t.clientX - heroLensRect.left, 0, heroLensRect.width);
+        targetY = clampNum(t.clientY - heroLensRect.top - TOUCH_OFFSET_Y, 0, heroLensRect.height);
+      };
+      const beginTouchLens = (t) => {
+        clearTimeout(touchTimer);
+        touchTimer = null;
+        heroLensRect = portraitLens.getBoundingClientRect();
+        LENS_RADIUS = clampNum(heroLensRect.width * 0.4, 70, 126);
+        setTouchTarget(t);
+        if (!lensActive) {
+          curX = targetX;
+          curY = targetY;
+        }
+        lensActive = true;
+        touchDragging = true;
+        targetR = LENS_RADIUS;
+        if (stage) stage.classList.add('is-hovering');
+        startLens();
+      };
+
+      portraitLens.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches.length !== 1) return;
+          clearTimeout(touchHideTimer);
+          const t = e.touches[0];
+          lastTouch = t;
+          touchStartX = t.clientX;
+          touchStartY = t.clientY;
+          touchMoved = false;
+          touchDragging = false;
+          clearTimeout(touchTimer);
+          if (!state.portraitAuraPinned && perfEngine.tier !== 'low') {
+            touchTimer = setTimeout(() => {
+              if (lastTouch) beginTouchLens(lastTouch);
+            }, TOUCH_HOLD_MS);
+          }
+        },
+        { passive: true },
+      );
+
+      portraitLens.addEventListener(
+        'touchmove',
+        (e) => {
+          if (!e.touches.length) return;
+          const t = e.touches[0];
+          lastTouch = t;
+          if (touchDragging) {
+            if (e.cancelable) e.preventDefault();
+            setTouchTarget(t);
+            startLens();
+            return;
+          }
+          const dx = t.clientX - touchStartX;
+          const dy = t.clientY - touchStartY;
+          if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
+            touchMoved = true;
+            if (Math.abs(dx) > Math.abs(dy) && !state.portraitAuraPinned && perfEngine.tier !== 'low') {
+              beginTouchLens(t);
+              if (e.cancelable) e.preventDefault();
+            } else {
+              clearTimeout(touchTimer);
+              touchTimer = null;
+            }
+          }
+        },
+        { passive: false },
+      );
+
+      portraitLens.addEventListener(
+        'touchend',
+        () => {
+          clearTimeout(touchTimer);
+          touchTimer = null;
+          lastTouch = null;
+          if (touchDragging) {
+            touchDragging = false;
+            touchHideTimer = setTimeout(onLensLeave, TOUCH_HIDE_MS);
+          } else if (!touchMoved) {
+            togglePortraitAuraPinned();
+          }
+        },
+        { passive: true },
+      );
+
+      portraitLens.addEventListener(
+        'touchcancel',
+        () => {
+          clearTimeout(touchTimer);
+          touchTimer = null;
+          lastTouch = null;
+          touchDragging = false;
+          onLensLeave();
+        },
+        { passive: true },
+      );
+
       activeLensCleanup = () => {
+        clearTimeout(touchTimer);
+        clearTimeout(touchHideTimer);
         if (lensRafId) {
           cancelAnimationFrame(lensRafId);
           lensRafId = null;

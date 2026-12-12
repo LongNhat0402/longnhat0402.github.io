@@ -58,6 +58,12 @@
         value: 'facebook.com/lonq.nht',
         href: 'https://www.facebook.com/lonq.nht',
       },
+      {
+        id: 'zalo',
+        label: 'Zalo',
+        value: 'zalo.me/0376911866',
+        href: 'https://zalo.me/0376911866',
+      },
     ],
   };
 

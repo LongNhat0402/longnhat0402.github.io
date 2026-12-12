@@ -19,14 +19,16 @@
     studioPortrait: 'assets/images/hero-portrait.jpg',
     auraPortrait: 'assets/images/hero-portrait1.jpg',
     aboutParagraphs: [
-      "I'm Long Nhat, a Grade 12 student and builder based in Dong Nai City, Vietnam. I spend my time shipping full-stack React & TypeScript web apps, wiring ESP32-S3 IoT prototypes, and writing Python Telegram bots.",
-      'I daily-drive CachyOS Linux with Hyprland and Niri—combining lightweight Wayland ricing, embedded hardware engineering, and clean web interfaces into practical projects.',
+      "I'm Long Nhat, a Grade 12 student at Thong Nhat B High School in Dong Nai City, Vietnam. I don't call myself a professional developer—I'm simply a tech enthusiast who loves learning by doing, exploring how things work, and turning ideas into real projects.",
+      "On the software side, I build web applications using React, TypeScript, Vite, and Firebase, with a focus on minimalist dark interfaces and smooth user experiences—like LYRA, a hybrid web music player with synced lyrics. I also write Python Telegram bots with aiogram and experiment with integrating AI APIs.",
+      "Beyond the screen, I enjoy hands-on embedded electronics and IoT prototyping. I work with ESP32-S3 microcontrollers in PlatformIO, combining sensors, TFT displays, and 4G cellular modules to build practical hardware—such as my Smart Pillbox system for science and engineering competitions.",
+      "My daily driver is CachyOS Linux with the Fish shell, Hyprland. Outside of school, you'll find me ricing my Wayland setup, listening to music, and constantly learning something new.",
     ],
     aboutGrid: [
-      { label: 'Focus', value: 'Full-Stack Web, IoT & Python Bots' },
+      { label: 'Focus', value: 'Full-Stack Web, IoT' },
       { label: 'Based in', value: 'Dong Nai City, Vietnam' },
-      { label: 'Daily OS', value: 'CachyOS Linux · Hyprland & Niri' },
-      { label: 'School', value: 'THPT Thong Nhat B · Grade 12' },
+      { label: 'Daily OS', value: 'CachyOS Linux · Hyprland' },
+      { label: 'School', value: 'THPT Thong Nhat B' },
     ],
     contactHeadlineTop: 'Contact',
     contactHeadlineBottom: 'Me.',
@@ -171,12 +173,12 @@
   const PROJECTS = [
     {
       slug: 'lyra-music',
-      title: 'LYRA Music Player',
-      category: 'Web & PWA · 2026',
+      title: 'LYRA',
+      category: 'Music Website',
       filterGroup: 'web',
       year: '2026',
       summary:
-        'A hybrid web and PWA music player unifying SoundCloud streams, direct MP3 playback, custom visual themes, and synced lyrics.',
+        '“Don\'t just hear the music. Feel the universe within it.”',
       posterKind: 'image',
       image: 'assets/images/project-lyra.webp',
       alt: 'LYRA hybrid web and PWA music player interface',
@@ -185,7 +187,7 @@
       team: 'Solo',
       stack: ['TypeScript', 'React', 'Vite', 'Firebase Hosting', 'LRCLIB API', 'Cloud Run'],
       overview:
-        'LYRA is a personal hybrid web and PWA music player deployed on Firebase Hosting. It brings SoundCloud tracks, direct MP3 remix streams, and synchronized lyrics together inside a customizable, theme-aware interface.',
+        'LYRA isn\'t just built to play music. It\'s built to make you feel it, see it, and live every moment of it.Because music was never just about what you hear. It\'s about what you feel.Every beat tells a story. Every melody paints a picture. Every song takes you somewhere beyond words.No partner? No problem. No music? That\'s a whole different story.',
       problem:
         'Jumping between SoundCloud, local MP3 remixes, and lyric sites breaks the listening flow—especially when curating custom playlists with synced lyrics.',
       solution:
@@ -196,9 +198,9 @@
         'Installable PWA with custom visual themes and lightweight localStorage state',
       ],
       metrics: [
-        { label: 'Platform', value: 'Web + PWA' },
-        { label: 'Hosting', value: 'Firebase' },
-        { label: 'Stack', value: 'React + TS' },
+        { label: 'Platform', value: 'Website' },
+        { label: 'Hosting', value: 'AIstudio' },
+        { label: 'Stack', value: 'TypeScript · React · Vite' },
       ],
       marqueeItems: [
         'LYRA MUSIC PLAYER',
@@ -216,7 +218,9 @@
       year: '2026',
       summary:
         'An automated smart pillbox built around ESP32-S3, A7680C 4G voice/DTMF reminders, MAX30102 sensor, dual servos, Firebase dashboard, and AI prescription scanning.',
-      posterKind: 'pillbox',
+      posterKind: 'image',
+      image: 'assets/images/project-pillbox.webp',
+      fallbackPosterKind: 'pillbox',
       alt: 'Hộp Thuốc Thông Minh ESP32-S3 smart pillbox blueprint',
       role: 'Hardware & Software Engineer',
       team: 'KHKT Project',
@@ -283,75 +287,41 @@
       ],
     },
     {
-      slug: 'cachyos-rice',
-      title: 'CachyOS Wayland Rice',
-      category: 'Linux System · 2026',
-      filterGroup: 'data',
-      year: '2026',
-      summary:
-        'A lightweight Arch-based desktop setup running CachyOS with Hyprland, Niri, Fish shell, foot terminal, and systemd-managed mpvpaper video wallpapers.',
-      posterKind: 'cachyos',
-      alt: 'CachyOS Hyprland and Niri Wayland desktop configuration',
-      role: 'Linux Tinkerer',
-      team: 'Solo',
-      stack: ['CachyOS', 'Hyprland', 'Niri', 'Fish Shell', 'mpvpaper', 'systemd'],
-      overview:
-        'Tuned for smooth performance on an Intel Core i5-6200U with integrated graphics, this CachyOS setup pairs Hyprland and Niri with fast terminal tooling and clean modular wallpaper management.',
-      problem:
-        'Heavy desktop environments and hardcoded compositor wallpaper configs add clutter and make switching individual live video wallpapers cumbersome.',
-      solution:
-        'Decoupled mpvpaper live wallpapers (kuroha_1080.mp4, japanese_aesthetic.mp4) from hyprland.conf using systemd user services and Fish shell aliases for instant manual switching.',
-      highlights: [
-        'Dual Wayland workflow with Hyprland and Niri (cachyos-niri-noctalia)',
-        'Systemd user services & Fish aliases for one-command mpvpaper wallpaper swaps',
-        'Lightweight daily setup with foot terminal, Dolphin, Fcitx5 Vietnamese input & RustDesk',
-      ],
-      metrics: [
-        { label: 'Distro', value: 'CachyOS' },
-        { label: 'Compositors', value: 'Hypr / Niri' },
-        { label: 'Shell', value: 'Fish + foot' },
-      ],
-      marqueeItems: [
-        'CACHYOS ARCH LINUX',
-        'HYPRLAND & NIRI',
-        'MPVPAPER SYSTEMD',
-        'FISH SHELL & FOOT',
-      ],
-    },
-    {
-      slug: 'nguoi-gieo-nang',
-      title: 'NGƯỜI GIEO NẮNG',
-      category: 'AI Cinema · 2026',
+      slug: 'cuon-sach-ngan-ha-20-11',
+      title: 'Cuốn Sách Ngân Hà & Bến Đò Tri Ân',
+      category: '20-11 Tribute · 2026',
       filterGroup: 'web',
       year: '2026',
       summary:
-        'A cinematic documentary-style tribute film honoring teachers at Trường THPT Thống Nhất B, crafted with structured AI video generation prompts.',
-      posterKind: 'cinema',
-      alt: 'NGƯỜI GIEO NẮNG cinematic tribute film poster',
-      role: 'Director & Prompt Engineer',
+        'A special Vietnamese Teachers’ Day (20-11) tribute project blending the "Hoàng Kim Tri Thức" galaxy book concept with the glowing lotus "Bến Đò Tri Ân" visual story.',
+      posterKind: 'image',
+      image: 'assets/images/20-11.webp',
+      alt: 'Cuốn Sách Ngân Hà & Bến Đò Tri Ân 20-11 Teachers Day tribute poster',
+      role: 'Creator & Visual Designer',
       team: 'THPT Thong Nhat B',
-      stack: ['AI Video Gen', 'Prompt Direction', 'Storyboarding', 'Documentary Edit'],
+      stack: ['Web Interactive', 'Visual Art', '20-11 Tribute', 'Storytelling'],
       overview:
-        'Produced in November 2026, NGƯỜI GIEO NẮNG is a short documentary-style tribute celebrating the dedication of teachers at Trường THPT Thống Nhất B through warm, nostalgic cinematography.',
+        'Cuốn Sách Ngân Hà & Bến Đò Tri Ân is a special November 20 (Vietnamese Teachers’ Day) tribute project honoring teachers as the ferrymen of knowledge who turn chalk dust into starlight.',
       problem:
-        'Achieving consistent lighting, emotional pacing, and authentic Vietnamese high-school atmosphere across AI-generated scenes requires tight visual direction.',
+        'Traditional 20-11 greetings and tribute pages often feel repetitive and lack an immersive visual identity that captures the warmth and wonder of learning.',
       solution:
-        'Authored detailed shot-by-shot camera, lighting, and motion prompts to maintain narrative cohesion from opening classroom light to closing tribute frames.',
+        'Designed a cohesive "Hoàng Kim Tri Thức" theme pairing a galaxy-filled open book with a lantern-lit lotus river ("Bến Đò Tri Ân") to deliver a memorable digital tribute.',
       highlights: [
-        'Consistent documentary color grading and camera direction across scenes',
-        'Dedicated tribute for Vietnamese Teachers’ Day at THPT Thống Nhất B',
-        'Blends storytelling craft with modern generative video workflows',
+        'Original "Hoàng Kim Tri Thức" artwork featuring Cuốn Sách Ngân Hà & Bến Đò Tri Ân',
+        'Dedicated November 20 tribute honoring teachers at Trường THPT Thống Nhất B',
+        'Cohesive thematic storytelling: Chuyến Đò Tri Thức Ngàn Năm & Bụi Phấn Hóa Sao Trời',
       ],
       metrics: [
-        { label: 'Genre', value: 'Tribute Film' },
-        { label: 'Release', value: 'Nov 2026' },
-        { label: 'School', value: 'THPT TN B' },
+        { label: 'Occasion', value: '20 - 11' },
+        { label: 'Theme', value: 'Tri Ân' },
+        { label: 'Year', value: '2026' },
       ],
       marqueeItems: [
-        'NGƯỜI GIEO NẮNG',
-        'THPT THỐNG NHẤT B',
-        'CINEMATIC TRIBUTE',
-        'AI VIDEO DIRECTION',
+        'CUỐN SÁCH NGÂN HÀ',
+        'BẾN ĐÒ TRI ÂN 20-11',
+        'HOÀNG KIM TRI THỨC',
+        'BỤI PHẤN HÓA SAO TRỜI',
+        'TRI ÂN THẦY CÔ',
       ],
     },
   ];
@@ -362,13 +332,13 @@
   const SAAS_VENTURES = [
     {
       id: 'lyra',
-      status: 'Live on Firebase',
-      domain: 'lyra-music-0402.web.app',
+      status: 'Live',
+      domain: 'lyra-studio-0402.ai.studio',
       kicker: 'Web App · PWA · Audio',
       title: 'LYRA Music',
-      tagline: 'Hybrid streaming & synced lyrics player',
+      tagline: 'Don\'t just hear the music. Feel the universe within it.',
       description:
-        'A sleek TypeScript + React music player built for personal playlists, remix tracks, and SoundCloud streams—with real-time synced lyrics, custom themes, and zero bloat.',
+        'LYRA isn\'t just built to play music. It\'s built to make you feel it, see it, and live every moment of it.',
       bullets: [
         'Plays SoundCloud streams & direct MP3 audio seamlessly',
         'Synced lyrics powered by LRCLIB, Unison & Better Lyrics APIs',
@@ -377,7 +347,7 @@
       tags: ['React', 'TypeScript', 'Vite', 'Firebase'],
       detailSlug: 'lyra-music',
       detailLabel: 'Case study',
-      visitUrl: 'https://lyra-music-0402.web.app',
+      visitUrl: 'https://lyra-studio-0402.ai.studio',
       posterKind: 'image',
       image: 'assets/images/project-lyra.webp',
       alt: 'LYRA Music web player preview',
@@ -401,7 +371,9 @@
       detailSlug: 'hop-thuoc-thong-minh',
       detailLabel: 'Architecture',
       visitUrl: 'https://github.com/LongNhat0402',
-      posterKind: 'pillbox',
+      posterKind: 'image',
+      image: 'assets/images/project-pillbox.webp',
+      fallbackPosterKind: 'pillbox',
       alt: 'HopThuocTuDong smart pillbox system overview',
       accentColor: 'blue',
     },
@@ -830,12 +802,15 @@
     return { line: d, area, endX: last[0], endY: last[1] };
   })();
 
-  function renderPosterHtml(kind, image, alt, title) {
+  function renderPosterHtml(kind, image, alt, title, fallbackKind) {
     if (kind === 'image' && image) {
+      const fallbackHtml = fallbackKind
+        ? renderPosterHtml(fallbackKind, null, alt, title)
+        : `<div class="poster-fallback-box font-display" style="display:flex;"><span class="poster-fallback-title">${esc(title)}</span></div>`;
       return `
         <img src="${esc(image)}" alt="${esc(alt)}" loading="lazy" decoding="async" class="poster-cover" data-poster-img />
-        <div class="poster-fallback-box font-display">
-          <span class="poster-fallback-title">${esc(title)}</span>
+        <div class="poster-fallback-wrap" style="display:none;width:100%;height:100%;">
+          ${fallbackHtml}
         </div>`;
     }
 
@@ -860,7 +835,7 @@
               </div>
             </div>
             <div class="poster-foot">
-              <span>React · TypeScript · Vite</span><span>lyra-music-0402.web.app</span>
+              <span>React · TypeScript · Vite</span><span>lyra-studio-0402.ai.studio</span>
             </div>
           </div>`;
       case 'pillbox':
@@ -1188,7 +1163,7 @@
         ${CARD_BEAM_HTML}
         <button type="button" class="chamfer project-poster-btn" data-open-project="${esc(proj.slug)}" aria-label="Open ${esc(proj.title)} case study">
           <div class="project-poster-inner">
-            ${renderPosterHtml(proj.posterKind, proj.image, proj.alt, proj.title)}
+            ${renderPosterHtml(proj.posterKind, proj.image, proj.alt, proj.title, proj.fallbackPosterKind)}
           </div>
           <span class="project-hover-badge" aria-hidden="true">
             <span>Case study</span>${ICONS.arrowUpRight}
@@ -1561,7 +1536,7 @@
                         <span class="status-pill"><span class="live-dot" aria-hidden="true"></span><span>${esc(v.status)}</span></span>
                         <div class="tilted-frame ${rev ? 'tilt-right' : ''}">
                           <div class="chamfer tilted-box">
-                            ${renderPosterHtml(v.posterKind, v.image, v.alt, v.title)}
+                            ${renderPosterHtml(v.posterKind, v.image, v.alt, v.title, v.fallbackPosterKind)}
                           </div>
                         </div>
                         <p class="saas-domain">${esc(v.domain)}</p>
@@ -1723,7 +1698,7 @@
           ${renderTopoSvg(false, 9.2)}
           <div class="container detail-container-top">
             <div class="chamfer-lg detail-banner">
-              ${renderPosterHtml(project.posterKind, project.image, project.alt, project.title)}
+              ${renderPosterHtml(project.posterKind, project.image, project.alt, project.title, project.fallbackPosterKind)}
             </div>
           </div>
 
@@ -3266,14 +3241,15 @@
 
   function bindPosterFallbacks(scope = document) {
     scope.querySelectorAll('img[data-poster-img]').forEach((img) => {
-      img.addEventListener(
-        'error',
-        () => {
-          img.style.display = 'none';
-          if (img.nextElementSibling) img.nextElementSibling.style.display = 'flex';
-        },
-        { once: true },
-      );
+      const showFallback = () => {
+        img.style.display = 'none';
+        if (img.nextElementSibling) img.nextElementSibling.style.display = 'flex';
+      };
+      if (img.complete && img.naturalWidth === 0) {
+        showFallback();
+      } else {
+        img.addEventListener('error', showFallback, { once: true });
+      }
     });
   }
 

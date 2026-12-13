@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-perf="high">
+<html lang="vi" data-theme="light" data-perf="high">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,11 +8,15 @@
       (function () {
         var root = document.documentElement;
         var savedTheme = null;
+        var savedLang = null;
         try {
           savedTheme = localStorage.getItem('ln-portfolio-theme');
+          savedLang = localStorage.getItem('ln-portfolio-lang');
         } catch (e) {}
         var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'light';
+        var lang = savedLang === 'en' || savedLang === 'vi' ? savedLang : 'vi';
         root.setAttribute('data-theme', theme);
+        root.setAttribute('lang', lang);
         root.style.colorScheme = theme;
         var meta = document.getElementById('meta-theme-color');
         if (meta) meta.setAttribute('content', theme === 'dark' ? '#080d1f' : '#eef3f4');
@@ -50,15 +54,15 @@
         }
       })();
     </script>
-    <title>About Longnhat</title>
+    <title>Về Long Nhật</title>
     <meta
       name="description"
-      content="Personal portfolio of Long Nhat — Full-Stack Web, ESP32 IoT Hardware, Python Bots &amp; CachyOS Linux in Dong Nai City, Vietnam."
+      content="Portfolio của Long Nhật: web Full-Stack, phần cứng IoT ESP32, Python Bot và CachyOS Linux tại Đồng Nai, Việt Nam."
     />
-    <meta property="og:title" content="Long Nhat | Full-Stack, IoT &amp; Linux Portfolio" />
+    <meta property="og:title" content="Long Nhật | Web, IoT &amp; Linux" />
     <meta
       property="og:description"
-      content="Personal portfolio of Long Nhat — Full-Stack Web, ESP32 IoT Hardware, Python Bots &amp; CachyOS Linux in Dong Nai City, Vietnam."
+      content="Portfolio của Long Nhật: web Full-Stack, phần cứng IoT ESP32, Python Bot và CachyOS Linux tại Đồng Nai, Việt Nam."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -70,7 +74,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=JetBrains+Mono:wght@500;600;700&family=Onest:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=JetBrains+Mono:wght@500;600;700&family=Onest:wght@400;500;600;700&family=Sacramento&display=swap"
       rel="stylesheet"
     />
     <link rel="preload" as="image" href="assets/images/hero-portrait.jpg" fetchpriority="high" />
@@ -82,6 +86,22 @@
     </div>
     <div class="grain-overlay" aria-hidden="true"></div>
     <div id="app"></div>
+    <button
+      type="button"
+      class="scroll-top-fab"
+      id="scroll-top-fab"
+      aria-label="Cuộn lên đầu trang"
+      title="Lên đầu trang"
+    >
+      <svg class="scroll-top-ring" viewBox="0 0 44 44" aria-hidden="true">
+        <circle class="scroll-top-ring-bg" cx="22" cy="22" r="19" />
+        <circle class="scroll-top-ring-fill" id="scroll-top-ring-fill" cx="22" cy="22" r="19" />
+      </svg>
+      <svg class="scroll-top-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m5 12 7-7 7 7" />
+        <path d="M12 19V5" />
+      </svg>
+    </button>
     <div id="toast-host" class="toast-host" aria-live="polite" aria-atomic="true"></div>
 
     <script src="script.js" defer></script>

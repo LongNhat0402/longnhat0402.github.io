@@ -19,10 +19,10 @@
     studioPortrait: 'assets/images/hero-portrait.jpg',
     auraPortrait: 'assets/images/hero-portrait1.jpg',
     aboutParagraphs: [
-      "I'm Long Nhat, a Grade 12 student at Thong Nhat B High School in Dong Nai City, Vietnam. I don't call myself a professional developer—I'm simply a tech enthusiast who loves learning by doing, exploring how things work, and turning ideas into real projects.",
-      "On the software side, I build web applications using React, TypeScript, Vite, and Firebase, with a focus on minimalist dark interfaces and smooth user experiences—like LYRA, a hybrid web music player with synced lyrics. I also write Python Telegram bots with aiogram and experiment with integrating AI APIs.",
-      "Beyond the screen, I enjoy hands-on embedded electronics and IoT prototyping. I work with ESP32-S3 microcontrollers in PlatformIO, combining sensors, TFT displays, and 4G cellular modules to build practical hardware—such as my Smart Pillbox system for science and engineering competitions.",
-      "My daily driver is CachyOS Linux with the Fish shell, Hyprland. Outside of school, you'll find me ricing my Wayland setup, listening to music, and constantly learning something new.",
+      "I'm Long Nhat, a Grade 12 student at Thong Nhat B High School in Dong Nai City, Vietnam. I'm still a student, not a pro developer, and I mostly learn by building small projects until they work.",
+      "For software, I write web apps with React, TypeScript, Vite, and Firebase. I like clean dark interfaces and fast interactions, which led me to build LYRA, a web music player with synced lyrics. I also write Python Telegram bots using aiogram and test out AI APIs when an idea calls for one.",
+      "Away from web apps, I spend a lot of time wiring up embedded electronics. I program ESP32-S3 boards in PlatformIO and pair them with sensors, TFT screens, and 4G modules for school science competitions, including my Smart Pillbox.",
+      "My daily OS is CachyOS Linux with Fish and Hyprland. After school, I usually tweak my Wayland setup or listen to music.",
     ],
     aboutGrid: [
       { label: 'Focus', value: 'Full-Stack Web, IoT' },
@@ -32,8 +32,8 @@
     ],
     contactHeadlineTop: 'Contact',
     contactHeadlineBottom: 'Me.',
-    contactSubline: 'Open to tech collaborations, KHKT projects, and cool software/IoT ideas.',
-    footerCredit: 'Built with HTML, CSS & JS in Dong Nai City',
+    contactSubline: 'Reach out if you want to talk about KHKT competitions, web apps, or ESP32 hardware.',
+    footerCredit: 'Built with LongNhat',
     contacts: [
       {
         id: 'email',
@@ -80,7 +80,7 @@
       titleTop: 'Smart Pillbox',
       titleAccent: 'Hộp Thuốc Thông Minh',
       description:
-        'Designed and engineered an automated smart medication dispenser for the KHKT academic competition. Powered by an ESP32-S3 N16R8 with 4G SIM voice reminders, DTMF confirmation, dual-servo dispensing, MAX30102 vitals monitoring, a Firebase web dashboard, and AI prescription scanning.',
+        'An automated pill dispenser built for the KHKT science and engineering competition. It runs on an ESP32-S3 N16R8 with a 4G SIM module for voice reminder calls and DTMF confirmation, dual servos for dispensing, a MAX30102 vitals sensor, a Firebase web dashboard, and AI prescription scanning.',
       event: 'KHKT · THPT Thong Nhat B',
       date: '2026',
       role: 'Hardware & Full-Stack Dev',
@@ -90,7 +90,7 @@
       slides: [
         {
           id: 'slide-1',
-          caption: 'Hộp Thuốc Thông Minh — ESP32-S3 N16R8 & A7680C 4G IoT Architecture',
+          caption: 'Hop Thuoc Thong Minh: ESP32-S3 N16R8 and A7680C 4G IoT hardware layout',
           alt: 'Smart Pillbox ESP32-S3 IoT hardware architecture overview',
           posterKind: 'ach-pillbox',
         },
@@ -102,7 +102,7 @@
         },
         {
           id: 'slide-3',
-          caption: 'HopThuocTuDong Firebase dashboard & AI prescription scanner',
+          caption: 'HopThuocTuDong Firebase dashboard and AI prescription scanner',
           alt: 'Firebase web management dashboard and AI prescription scanning',
           posterKind: 'ach-dashboard',
         },
@@ -119,7 +119,7 @@
       kicker: 'Web & Cloud',
       title: 'Full-stack web',
       description:
-        'Building fast, responsive web apps and PWAs with modern TypeScript, React, and Firebase hosting.',
+        'Web apps and installable PWAs written in TypeScript and React, deployed on Firebase Hosting.',
       items: [
         { name: 'TypeScript', iconKey: 'ts' },
         { name: 'React', iconKey: 'react' },
@@ -136,7 +136,7 @@
       kicker: 'Hardware',
       title: 'Embedded & IoT',
       description:
-        'Prototyping real-world connected devices from microcontrollers and 4G modules to sensors and servos.',
+        'Connected hardware prototypes built with ESP32 microcontrollers, 4G SIM modules, sensors, and servos.',
       items: [
         { name: 'ESP32-S3', iconKey: 'arduino' },
         { name: 'C / C++', iconKey: 'cpp' },
@@ -153,7 +153,7 @@
       kicker: 'Systems & AI',
       title: 'Linux, bots & AI',
       description:
-        'Daily-driving Arch-based Linux desktops, building async Telegram bots, and orchestrating AI workflows.',
+        'Arch-based Linux desktops I use every day, async Python Telegram bots, and practical LLM integrations.',
       items: [
         { name: 'CachyOS / Arch', iconKey: 'linux' },
         { name: 'Hyprland & Niri', iconKey: 'wayland' },
@@ -178,7 +178,7 @@
       filterGroup: 'web',
       year: '2026',
       summary:
-        '“Don\'t just hear the music. Feel the universe within it.”',
+        'A web music player for SoundCloud tracks and local MP3 files with live synced lyrics.',
       posterKind: 'image',
       image: 'assets/images/project-lyra.webp',
       alt: 'LYRA hybrid web and PWA music player interface',
@@ -187,15 +187,15 @@
       team: 'Solo',
       stack: ['TypeScript', 'React', 'Vite', 'Firebase Hosting', 'LRCLIB API', 'Cloud Run'],
       overview:
-        'LYRA isn\'t just built to play music. It\'s built to make you feel it, see it, and live every moment of it.Because music was never just about what you hear. It\'s about what you feel.Every beat tells a story. Every melody paints a picture. Every song takes you somewhere beyond words.No partner? No problem. No music? That\'s a whole different story.',
+        'I built LYRA because I wanted one quiet place to listen to SoundCloud mixes and local MP3s with live lyrics on screen. No partner is fine, but listening without a proper music player was getting annoying.',
       problem:
-        'Jumping between SoundCloud, local MP3 remixes, and lyric sites breaks the listening flow—especially when curating custom playlists with synced lyrics.',
+        'Switching between SoundCloud, local MP3 remixes, and lyric websites breaks the listening flow when you want synced lyrics in a custom playlist.',
       solution:
-        'Built a unified React + Vite PWA with localStorage persistence on Firebase Spark Plan, integrating synced lyric providers (LRCLIB, Unison API, Better Lyrics API) and exploring Cloud Run backend services.',
+        'I built a React and Vite PWA backed by localStorage on Firebase Spark Plan, hooked into synced lyric APIs (LRCLIB, Unison API, and Better Lyrics API) with Cloud Run services in testing.',
       highlights: [
-        'Unified playback for SoundCloud streams and direct MP3 audio tracks',
-        'Real-time synchronized lyrics integration with LRCLIB and lyric APIs',
-        'Installable PWA with custom visual themes and lightweight localStorage state',
+        'Plays both SoundCloud streams and direct MP3 files in one queue',
+        'Pulls synced lyrics in real time from LRCLIB and other lyric APIs',
+        'Installs as a PWA with custom themes and lightweight localStorage state',
       ],
       metrics: [
         { label: 'Platform', value: 'Website' },
@@ -217,7 +217,7 @@
       filterGroup: 'hardware',
       year: '2026',
       summary:
-        'An automated smart pillbox built around ESP32-S3, A7680C 4G voice/DTMF reminders, MAX30102 sensor, dual servos, Firebase dashboard, and AI prescription scanning.',
+        'An automated pillbox built on ESP32-S3 with A7680C 4G voice/DTMF calls, a MAX30102 sensor, dual servos, a Firebase dashboard, and AI prescription scanning.',
       posterKind: 'image',
       image: 'assets/images/project-pillbox.webp',
       fallbackPosterKind: 'pillbox',
@@ -226,15 +226,15 @@
       team: 'KHKT Project',
       stack: ['ESP32-S3 N16R8', 'C++ / PlatformIO', 'A7680C 4G', 'DS3231', 'MAX30102', 'Firebase'],
       overview:
-        'Hộp Thuốc Thông Minh (HopThuocTuDong) is a student KHKT engineering project designed to help elderly patients take medication on time with reliable hardware automation and remote caregiver monitoring.',
+        'Hop Thuoc Thong Minh (HopThuocTuDong) is my KHKT student engineering project. It helps older family members take medicine on schedule and lets caregivers check in from a web dashboard.',
       problem:
-        'Missed or double-dosed medications are common among elderly patients, and Wi-Fi-only reminders fail when internet connectivity drops or patients ignore phone notifications.',
+        'Older patients often miss doses or take them twice. Wi-Fi alerts stop working when the router drops, and phone notifications are easy to miss.',
       solution:
-        'Combined an ESP32-S3 N16R8 with a DS3231 real-time clock, dual servo dispensing, ST7735 TFT display, 5V 3A UPS backup, and an A7680C 4G SIM module that places automated voice reminder calls with DTMF confirmation.',
+        'I paired an ESP32-S3 N16R8 with a DS3231 real-time clock, two dispensing servos, an ST7735 TFT screen, a 5V 3A UPS backup, and an A7680C 4G SIM module that places voice reminder calls and waits for a DTMF keypress to confirm.',
       highlights: [
-        'Automated 4G voice reminder calls with DTMF keypress confirmation via A7680C',
-        'Dual servo dispensing, ST7735 TFT display, MAX30102 pulse oximeter & 5V 3A UPS',
-        'Firebase Hosting web dashboard with AI-assisted prescription scanning',
+        'Places automated 4G voice reminder calls and logs DTMF keypress confirmation via A7680C',
+        'Dual-servo dispenser, ST7735 TFT screen, MAX30102 pulse oximeter, and 5V 3A UPS backup',
+        'Firebase Hosting web dashboard with AI prescription scanning',
       ],
       metrics: [
         { label: 'MCU', value: 'ESP32-S3' },
@@ -256,7 +256,7 @@
       filterGroup: 'data',
       year: '2026',
       summary:
-        'An asynchronous Python Telegram bot built with aiogram for phone number validation, carrier lookup, and structured OSINT reporting.',
+        'An async Python Telegram bot built with aiogram for checking phone formats, looking up carriers, and returning readable OSINT reports.',
       posterKind: 'image',
       image: 'assets/images/project-phoneintelxbot.webp',
       alt: 'PhoneIntelxBot Python aiogram Telegram bot poster',
@@ -264,15 +264,15 @@
       team: 'Solo',
       stack: ['Python', 'aiogram', 'AsyncIO', 'Telegram Bot API', 'OSINT'],
       overview:
-        '@PhoneIntelxBot automates phone number parsing, format validation, and structured intelligence reporting directly inside Telegram with fast async command handling.',
+        '@PhoneIntelxBot parses and validates phone numbers inside Telegram, then sends back a short OSINT summary using async Python handlers.',
       problem:
-        'Checking phone number metadata and formatting across multiple lookup tools manually is repetitive and slow on mobile.',
+        'Checking phone number details across several web lookup tools by hand takes too many tabs and feels clunky on a phone.',
       solution:
-        'Engineered an aiogram-powered Telegram bot that validates numbers, aggregates available metadata, and returns clean, readable reports in seconds.',
+        'I wrote an aiogram Telegram bot that normalizes numbers, collects available metadata, and replies with a plain text report in a few seconds.',
       highlights: [
-        'Fully asynchronous Python architecture powered by aiogram',
-        'Instant phone number normalization, validation, and structured output',
-        'Clean inline Telegram UX designed for quick mobile queries',
+        'Async Python backend written with aiogram',
+        'Instant phone number formatting, validation, and carrier lookup',
+        'Simple Telegram commands built for fast checks on mobile',
       ],
       metrics: [
         { label: 'Framework', value: 'aiogram' },
@@ -293,7 +293,7 @@
       filterGroup: 'web',
       year: '2026',
       summary:
-        'A special Vietnamese Teachers’ Day (20-11) tribute project blending the "Hoàng Kim Tri Thức" galaxy book concept with the glowing lotus "Bến Đò Tri Ân" visual story.',
+        'A Vietnamese Teachers\' Day (20-11) tribute web project pairing the "Hoàng Kim Tri Thức" galaxy book artwork with the "Bến Đò Tri Ân" lantern river scene.',
       posterKind: 'image',
       image: 'assets/images/20-11.webp',
       alt: 'Cuốn Sách Ngân Hà & Bến Đò Tri Ân 20-11 Teachers Day tribute poster',
@@ -301,15 +301,15 @@
       team: 'THPT Thong Nhat B',
       stack: ['Web Interactive', 'Visual Art', '20-11 Tribute', 'Storytelling'],
       overview:
-        'Cuốn Sách Ngân Hà & Bến Đò Tri Ân is a special November 20 (Vietnamese Teachers’ Day) tribute project honoring teachers as the ferrymen of knowledge who turn chalk dust into starlight.',
+        'Cuốn Sách Ngân Hà & Bến Đò Tri Ân is a November 20 tribute made for teachers at Thong Nhat B High School, built around the image of chalk dust turning into starlight.',
       problem:
-        'Traditional 20-11 greetings and tribute pages often feel repetitive and lack an immersive visual identity that captures the warmth and wonder of learning.',
+        'Most 20-11 greeting pages reuse the same templates, so I wanted to put together something with original artwork for our teachers.',
       solution:
-        'Designed a cohesive "Hoàng Kim Tri Thức" theme pairing a galaxy-filled open book with a lantern-lit lotus river ("Bến Đò Tri Ân") to deliver a memorable digital tribute.',
+        'I designed a "Hoàng Kim Tri Thức" visual set that pairs an open book filled with stars and a lantern-lit lotus river ("Bến Đò Tri Ân").',
       highlights: [
-        'Original "Hoàng Kim Tri Thức" artwork featuring Cuốn Sách Ngân Hà & Bến Đò Tri Ân',
-        'Dedicated November 20 tribute honoring teachers at Trường THPT Thống Nhất B',
-        'Cohesive thematic storytelling: Chuyến Đò Tri Thức Ngàn Năm & Bụi Phấn Hóa Sao Trời',
+        'Original "Hoàng Kim Tri Thức" artwork with Cuốn Sách Ngân Hà and Bến Đò Tri Ân',
+        'Made for November 20 to thank teachers at Trường THPT Thống Nhất B',
+        'Visual themes: Chuyến Đò Tri Thức Ngàn Năm and Bụi Phấn Hóa Sao Trời',
       ],
       metrics: [
         { label: 'Occasion', value: '20 - 11' },
@@ -336,13 +336,13 @@
       domain: 'lyra-studio-0402.ai.studio',
       kicker: 'Web App · PWA · Audio',
       title: 'LYRA Music',
-      tagline: 'Don\'t just hear the music. Feel the universe within it.',
+      tagline: 'SoundCloud, local MP3s, and live lyrics in one tab.',
       description:
-        'LYRA isn\'t just built to play music. It\'s built to make you feel it, see it, and live every moment of it.',
+        'A personal web music player I built so I can queue SoundCloud streams and local MP3 files side by side with synced lyrics.',
       bullets: [
-        'Plays SoundCloud streams & direct MP3 audio seamlessly',
-        'Synced lyrics powered by LRCLIB, Unison & Better Lyrics APIs',
-        'Exploring Cloud Run container backend & YouTube Music APIs',
+        'Plays SoundCloud streams and direct MP3 files in one player',
+        'Syncs lyrics via LRCLIB, Unison, and Better Lyrics APIs',
+        'Testing a Cloud Run container backend and YouTube Music APIs',
       ],
       tags: ['React', 'TypeScript', 'Vite', 'Firebase'],
       detailSlug: 'lyra-music',
@@ -359,13 +359,13 @@
       domain: 'Firebase Hosting · ESP32-S3',
       kicker: 'IoT · Embedded · AI',
       title: 'HopThuocTuDong',
-      tagline: 'Smart pillbox with 4G voice & AI scan',
+      tagline: 'Smart pillbox with 4G voice calls and AI scan',
       description:
-        'End-to-end hardware and cloud system pairing an ESP32-S3 N16R8 smart dispenser with a Firebase management dashboard, automated A7680C 4G voice reminders, and AI prescription scanning.',
+        'A hardware and web system linking an ESP32-S3 N16R8 dispenser to a Firebase dashboard, with A7680C 4G voice reminders and AI prescription scanning.',
       bullets: [
-        'Automated 4G voice calls & DTMF confirmation via A7680C module',
-        'Dual servo dispensing, DS3231 RTC, ST7735 TFT & MAX30102 sensor',
-        '5V 3A UPS power backup & Firebase web dashboard',
+        'Places 4G voice calls and logs DTMF confirmation through an A7680C module',
+        'Dual-servo dispenser, DS3231 RTC, ST7735 TFT screen, and MAX30102 sensor',
+        '5V 3A UPS battery backup and Firebase web dashboard',
       ],
       tags: ['ESP32-S3', 'PlatformIO', 'Firebase', '4G SIM'],
       detailSlug: 'hop-thuoc-thong-minh',
@@ -378,44 +378,6 @@
       accentColor: 'blue',
     },
   ];
-
-  const RETAIL_VENTURE = {
-    kicker: 'Tinkering · Linux & Media',
-    title: 'Desktop & Cinema Lab',
-    description:
-      'Outside web apps and microcontrollers—ricing CachyOS with Hyprland & Niri, scripting mpvpaper wallpapers via systemd, and directing AI documentary tributes.',
-    tags: ['CachyOS Linux', 'Hyprland & Niri', 'mpvpaper', 'AI Cinema'],
-    links: [
-      { label: 'GitHub', url: 'https://github.com/LongNhat0402' },
-      { label: 'Telegram', url: 'https://t.me/lonq_nht' },
-    ],
-    posters: [
-      {
-        id: 'poster-1',
-        title: 'CachyOS + Hyprland & Niri — Wayland Setup',
-        subtitle: 'Linux Rice · Arch-Based',
-        posterKind: 'lab-1',
-      },
-      {
-        id: 'poster-2',
-        title: 'mpvpaper Live Wallpapers — systemd & Fish',
-        subtitle: 'kuroha_1080.mp4 · japanese_aesthetic.mp4',
-        posterKind: 'lab-2',
-      },
-      {
-        id: 'poster-3',
-        title: 'NGƯỜI GIEO NẮNG — Tribute Film',
-        subtitle: 'THPT Thống Nhất B · Nov 2026',
-        posterKind: 'lab-3',
-      },
-      {
-        id: 'poster-4',
-        title: 'Lightweight Dev Stack — i5-6200U',
-        subtitle: 'Cursor · Claude Code · VS Code · PlatformIO',
-        posterKind: 'lab-4',
-      },
-    ],
-  };
 
   const NAV_SECTIONS = [
     { id: 'about', label: 'About' },
@@ -578,6 +540,7 @@
     zoom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;flex-shrink:0" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>',
     sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
     moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a14.5 14.5 0 0 0 0 18"/><path d="M12 3a14.5 14.5 0 0 1 0 18"/></svg>',
   };
 
   const ESC_MAP = {
@@ -673,8 +636,16 @@
     if (nextTier === 'low') {
       stopAchAutoplay();
       stopHeroParallaxLoop();
+      stopHeroConstellation();
+      resetActiveTilt();
+      resetActiveMagnetic();
     } else {
       syncAchAutoplayLoop();
+      if (nextTier === 'high') {
+        initHeroConstellation();
+      } else {
+        stopHeroConstellation();
+      }
     }
   }
 
@@ -989,11 +960,419 @@
   }
 
   // =========================================================================
-  // 9. TOAST, THEME & APPLICATION STATE
+  // 9. LOCALIZATION (VI DEFAULT <-> EN), TOAST, THEME & APPLICATION STATE
   // =========================================================================
   const THEME_STORAGE_KEY = 'ln-portfolio-theme';
+  const LANG_STORAGE_KEY = 'ln-portfolio-lang';
   let toastShowTimer = null;
   let toastHideTimer = null;
+
+  const UI_TEXT = {
+    vi: {
+      pageTitle: 'Về Long Nhật',
+      skipToContent: 'Bỏ qua đến nội dung',
+      nav: {
+        about: 'Giới thiệu',
+        achievements: 'KHKT',
+        skills: 'Kỹ năng',
+        projects: 'Dự án',
+        business: 'Nổi bật',
+      },
+      contactCta: 'Liên hệ',
+      menuToggleLabel: 'Mở/đóng menu điều hướng',
+      switchToLight: 'Chuyển sang giao diện sáng',
+      switchToDark: 'Chuyển sang giao diện tối',
+      darkEnabled: 'Đã bật chế độ tối',
+      lightEnabled: 'Đã bật chế độ sáng',
+      langSwitchTitle: 'Switch to English (EN)',
+      langSwitchBtn: 'VI',
+      langSwitchedToast: 'Đã chuyển sang Tiếng Việt',
+      heroCurrently: 'Hiện tại',
+      heroLatestProject: 'Dự án mới nhất',
+      heroAtAGlance: 'Tổng quan',
+      heroProjectsLabel: 'Dự án',
+      heroSkillsLabel: 'Kỹ năng',
+      heroTracksLabel: 'Mảng chính',
+      scrollToExplore: 'Cuộn để khám phá',
+      viewProjects: 'Xem dự án',
+      aboutHeading: 'Giới thiệu',
+      aboutKicker: 'Mình là ai',
+      khktHeading: 'KHKT & Nghiên cứu',
+      khktKicker: 'Kỹ thuật học sinh',
+      khktCaption: 'Phần cứng & Phần mềm',
+      inspectHint: 'Phóng to',
+      achEventLabel: 'Cuộc thi',
+      achYearLabel: 'Năm',
+      achRoleLabel: 'Vai trò',
+      achSystemDetails: 'Chi tiết hệ thống',
+      achSeeLyra: 'Xem LYRA Music',
+      skillsHeading: 'Kỹ năng',
+      skillsKicker: 'Công nghệ sử dụng',
+      skillsCaption: '3 mảng cốt lõi',
+      projectsHeading: 'Dự án',
+      filterTabs: {
+        all: 'Tất cả',
+        web: 'Web & Media',
+        data: 'Bot & Linux',
+        hardware: 'IoT & Phần cứng',
+      },
+      caseStudyBadge: 'Xem chi tiết',
+      detailsBtn: 'Chi tiết',
+      liveSiteLink: 'Xem web',
+      labHeading: 'Sản phẩm nổi bật',
+      labKicker: 'Đang phát triển',
+      labCaption: 'Web, IoT & Linux',
+      labFlagshipKicker: 'Chủ lực',
+      labCoreTitle: 'Nền tảng cốt lõi',
+      labCoreNote: 'Tự xây dựng & triển khai',
+      openLink: 'Mở liên kết',
+      clockPrefix: 'Đồng Nai',
+      copy: 'Chép',
+      copied: 'Đã chép',
+      copiedToast: (v) => `Đã sao chép ${v}`,
+      backToTop: 'Lên đầu trang',
+      detailBack: 'Trang chính',
+      detailRole: 'Vai trò',
+      detailTeam: 'Nhóm',
+      detailVisitLive: 'Mở dự án trực tiếp',
+      detailChallenge: 'Bài toán đặt ra',
+      detailSolution: 'Giải pháp thực hiện',
+      detailHighlights: 'Điểm nổi bật',
+      detailTechStack: 'Công nghệ sử dụng',
+      detailPrev: 'Dự án trước',
+      detailNext: 'Dự án tiếp theo',
+      lightboxPrev: 'Trước',
+      lightboxNext: 'Sau',
+      lightboxClose: 'Đóng hộp xem ảnh',
+    },
+    en: {
+      pageTitle: 'About Longnhat',
+      skipToContent: 'Skip to content',
+      nav: {
+        about: 'About',
+        achievements: 'KHKT',
+        skills: 'Skills',
+        projects: 'Projects',
+        business: 'Lab',
+      },
+      contactCta: 'Contact',
+      menuToggleLabel: 'Toggle navigation menu',
+      switchToLight: 'Switch to light mode',
+      switchToDark: 'Switch to dark mode',
+      darkEnabled: 'Dark mode enabled',
+      lightEnabled: 'Light mode enabled',
+      langSwitchTitle: 'Chuyển sang Tiếng Việt (VI)',
+      langSwitchBtn: 'EN',
+      langSwitchedToast: 'Switched to English',
+      heroCurrently: 'Currently',
+      heroLatestProject: 'Latest project',
+      heroAtAGlance: 'At a glance',
+      heroProjectsLabel: 'Projects',
+      heroSkillsLabel: 'Skills',
+      heroTracksLabel: 'Tracks',
+      scrollToExplore: 'Scroll to explore',
+      viewProjects: 'View projects',
+      aboutHeading: 'About',
+      aboutKicker: 'Who I am',
+      khktHeading: 'KHKT & Research',
+      khktKicker: 'Student Engineering',
+      khktCaption: 'Hardware & Software',
+      inspectHint: 'Inspect',
+      achEventLabel: 'Event',
+      achYearLabel: 'Year',
+      achRoleLabel: 'Role',
+      achSystemDetails: 'System details',
+      achSeeLyra: 'See LYRA Music',
+      skillsHeading: 'Skills',
+      skillsKicker: 'What I work with',
+      skillsCaption: '3 core domains',
+      projectsHeading: 'Projects',
+      filterTabs: {
+        all: 'All works',
+        web: 'Web & Media',
+        data: 'Bots & Linux',
+        hardware: 'IoT & Hardware',
+      },
+      caseStudyBadge: 'Case study',
+      detailsBtn: 'Details',
+      liveSiteLink: 'Live site',
+      labHeading: 'Featured Lab',
+      labKicker: 'Active builds',
+      labCaption: 'Web, IoT & Linux',
+      labFlagshipKicker: 'Flagship',
+      labCoreTitle: 'Core platforms',
+      labCoreNote: 'Built & deployed by me',
+      openLink: 'Open link',
+      clockPrefix: 'Dong Nai City',
+      copy: 'Copy',
+      copied: 'Copied',
+      copiedToast: (v) => `Copied ${v} to clipboard`,
+      backToTop: 'Back to top',
+      detailBack: 'Portfolio',
+      detailRole: 'Role',
+      detailTeam: 'Team',
+      detailVisitLive: 'Visit live project',
+      detailChallenge: 'The Challenge',
+      detailSolution: 'The Solution',
+      detailHighlights: 'Key Highlights',
+      detailTechStack: 'Tech Stack',
+      detailPrev: 'Previous project',
+      detailNext: 'Next project',
+      lightboxPrev: 'Prev',
+      lightboxNext: 'Next',
+      lightboxClose: 'Close lightbox',
+    },
+  };
+
+  const VI_CONTENT = {
+    profile: {
+      statusBadge: 'Lớp 12 · Tự học lập trình & làm mạch · 2026',
+      location: 'Đồng Nai, Việt Nam',
+      educationLine: 'Lớp 12 · THPT Thống Nhất B',
+      focusLine: 'Web Full-Stack, IoT ESP32 & Linux',
+      currentlyRole: 'Học sinh lập trình & làm mạch',
+      currentlyOrg: 'Đồng Nai · Web & IoT',
+      aboutParagraphs: [
+'Mình là Long Nhật, học sinh lớp 12 tại THPT Thống Nhất B, Đồng Nai. Dù vẫn đang ngồi trên ghế nhà trường, mình có niềm đam mê lớn với việc tự nghiên cứu và làm chủ nhiều mảng công nghệ khác nhau — từ phần mềm, AI cho đến phần cứng thông qua việc trực tiếp xây dựng các dự án hoàn chỉnh từ ý tưởng đến khi vận hành thực tế.',
+        'Ở mảng phần mềm,mình đã tự phát triển LYRA — ứng dụng nghe nhạc. Song song đó, mình còn mở rộng khả năng tự động hóa cho nhiều bài toán thực tế.',
+        'Không dừng lại ở code web, mình còn lấn sân sang kỹ thuật phần cứng và IoT. Mình trực tiếp thiết kế mạch, lập trình vi điều khiển ESP32-S3 trên PlatformIO để tạo ra các thiết bị thông minh có tính ứng dụng cao — tiêu biểu là dự án Hộp Thuốc Thông Minh mang đi thi Khoa học Kỹ thuật.',
+        'Môi trường làm việc hằng ngày của mình là CachyOS Linux kết hợp cùng Hyprland.',
+      ],
+      aboutGrid: [
+        { label: 'Trọng tâm', value: 'Web Full-Stack, IoT' },
+        { label: 'Nơi sống', value: 'Đồng Nai, Việt Nam' },
+        { label: 'Hệ điều hành', value: 'CachyOS Linux · Hyprland' },
+        { label: 'Trường học', value: 'THPT Thống Nhất B' },
+      ],
+      contactHeadlineTop: 'Liên hệ',
+      contactHeadlineBottom: 'Ngay.',
+      contactSubline: 'Cứ nhắn cho mình nếu bạn muốn trao đổi về thi KHKT, làm web hoặc mạch ESP32.',
+      footerCredit: 'Làm bởi LongNhat',
+    },
+    achievements: {
+      'khkt-2026': {
+        kicker: 'Cuộc thi Khoa học Kỹ thuật',
+        titleTop: 'Smart Pillbox',
+        titleAccent: 'Hộp Thuốc Thông Minh',
+        description:
+          'Hệ thống hộp thuốc Thông Minh mình làm cho cuộc thi Khoa học Kỹ thuật (KHKT). Mạch chính dùng ESP32-S3 N16R8, gắn module SIM 4G để tự gọi thoại nhắc uống thuốc và nhận phím xác nhận DTMF, hai servo xả thuốc, cảm biến nhịp tim MAX30102, trang quản lý trên Firebase và tính năng chụp đơn thuốc bằng AI.',
+        event: 'KHKT · THPT Thống Nhất B',
+        role: 'IOT & Full-Stack',
+        slides: [
+          'Hộp Thuốc Thông Minh: Sơ đồ mạch ESP32-S3 N16R8 ',
+          'Tự động gọi thoại nhắc uống thuốc qua 4G và xác nhận bằng phím DTMF',
+          'Trang quản lý Firebase HopThuocThongMinh và quét đơn thuốc bằng AI',
+        ],
+      },
+    },
+    skillGroups: {
+      web: {
+        kicker: 'Web & Đám mây',
+        title: 'Web Full-Stack',
+        description:
+          'Làm ứng dụng web.',
+      },
+      iot: {
+        kicker: 'Phần cứng',
+        title: 'Nhúng & IoT',
+        description:
+          'Tự lắp mạch và lập trình thiết bị IoT với vi điều khiển ESP32.',
+      },
+      linux: {
+        kicker: 'Hệ thống & AI',
+        title: 'Linux & AI',
+        description:
+          'Dùng CachyOS Linux hằng ngày.',
+      },
+    },
+    projects: {
+      'lyra-music': {
+        category: 'Web Nghe Nhạc',
+        summary: 'Trang nghe nhạc cá nhân.',
+        role: 'Tác giả & Lập trình Full-Stack',
+        team: 'Cá nhân',
+        overview:
+          'Mình làm LYRA để gom các bản remix trên SoundCloud với file MP3 trên máy vào chung một nơi, có sẵn lời bài hát chạy theo nhạc. Không có người yêu thì không sao, chứ nghe nhạc mà thiếu chỗ phát cho gọn thì hơi khó chịu.',
+        problem:
+          'Cứ phải chuyển qua lại giữa SoundCloud, file MP3 tải về và web tìm lời bài hát rất dễ đứt mạch lúc đang nghe nhạc theo playlist riêng.',
+        solution:
+          'Mình viết một ứng dụng web PWA bằng React và Vite, lưu dữ liệu bằng localStorage trên Firebase Spark Plan, lấy lời bài hát từ LRCLIB, Unison API, Better Lyrics API và đang thử thêm backend trên Cloud Run.',
+        highlights: [
+          'Phát chung cả link SoundCloud và file MP3 trực tiếp trong một danh sách',
+          'Lấy lời bài hát chạy theo thời gian thực qua LRCLIB và các API lời nhạc',
+          'Cài được như ứng dụng PWA, đổi giao diện tùy thích và lưu trạng thái nhẹ bằng localStorage',
+        ],
+        metrics: [
+          { label: 'Nền tảng', value: 'Website' },
+          { label: 'Triển khai', value: 'AIstudio' },
+          { label: 'Công nghệ', value: 'TypeScript · React · Vite' },
+        ],
+      },
+      'hop-thuoc-thong-minh': {
+        category: 'IoT ESP32-S3 · 2026',
+        summary:
+          'Hộp thuốc tự động dùng ESP32-S3, gọi thoại/DTMF qua 4G A7680C, cảm biến MAX30102, 2 servo, trang web Firebase và quét đơn thuốc AI.',
+        role: 'Phần cứng & Phần mềm',
+        team: 'Dự án KHKT',
+        overview:
+          'Hộp Thuốc Thông Minh (HopThuocTuDong) là dự án mình làm cho cuộc thi KHKT nhằm giúp ông bà, người lớn tuổi uống thuốc đúng giờ, đồng thời để người nhà theo dõi lịch uống từ xa qua web.',
+        problem:
+          'Người lớn tuổi rất hay quên giờ uống hoặc uống nhầm hai lần. Các loại hộp chỉ báo qua Wi-Fi hay gửi thông báo điện thoại sẽ tắt tiếng khi rớt mạng hoặc khi ông bà không để ý điện thoại.',
+        solution:
+          'Mình ghép ESP32-S3 N16R8 với mạch đồng hồ DS3231, hai servo xả thuốc, màn hình TFT ST7735, mạch nguồn dự phòng UPS 5V 3A và module SIM 4G A7680C để máy tự gọi điện thoại nhắc uống thuốc và chờ bấm phím DTMF xác nhận.',
+        highlights: [
+          'Tự gọi thoại nhắc uống thuốc qua mạng 4G và ghi nhận phím xác nhận DTMF (A7680C)',
+          'Cơ cấu xả thuốc 2 servo, màn hình ST7735 TFT, cảm biến nhịp tim/SpO2 MAX30102 và nguồn dự phòng UPS 5V 3A',
+          'Trang quản lý trên Firebase Hosting có tính năng quét đơn thuốc bằng AI',
+        ],
+        metrics: [
+          { label: 'Vi điều khiển', value: 'ESP32-S3' },
+          { label: 'Kết nối', value: '4G A7680C' },
+          { label: 'Dự phòng', value: 'UPS 5V 3A' },
+        ],
+      },
+      'phoneintel-bot': {
+        category: 'Python Bot · 2026',
+        summary:
+          'Bot Telegram bất đồng bộ viết bằng Python và aiogram để kiểm tra định dạng số điện thoại, tra nhà mạng và trả kết quả OSINT gọn.',
+        role: 'Lập trình viên Bot',
+        team: 'Cá nhân',
+        overview:
+          '@PhoneIntelxBot giúp kiểm tra định dạng số điện thoại và tổng hợp thông tin cơ bản ngay trong Telegram, viết bằng Python bất đồng bộ nên phản hồi khá nhanh.',
+        problem:
+          'Mỗi lần cần xem thông tin một số điện thoại mà phải mở nhiều trang web tra cứu lẻ trên điện thoại khá mất công.',
+        solution:
+          'Mình viết một con bot Telegram dùng thư viện aiogram để chuẩn hóa số, gom dữ liệu tra được và gửi lại thành một tin nhắn gọn trong vài giây.',
+        highlights: [
+          'Viết bằng Python bất đồng bộ với thư viện aiogram',
+          'Chuẩn hóa định dạng số điện thoại, kiểm tra hợp lệ và tra nhà mạng nhanh',
+          'Lệnh gõ ngắn gọn trong Telegram, tiện tra cứu trên điện thoại',
+        ],
+        metrics: [
+          { label: 'Thư viện', value: 'aiogram' },
+          { label: 'Ngôn ngữ', value: 'Python' },
+          { label: 'Nền tảng', value: 'Telegram' },
+        ],
+      },
+      'cuon-sach-ngan-ha-20-11': {
+        category: 'Tri ân 20-11 · 2026',
+        summary:
+          'Trang web tri ân Ngày Nhà giáo Việt Nam 20-11 ghép bộ hình "Cuốn Sách Ngân Hà (Hoàng Kim Tri Thức)" với khung cảnh hoa đăng "Bến Đò Tri Ân".',
+        role: 'Ý tưởng & Thiết kế Hình ảnh',
+        team: 'THPT Thống Nhất B',
+        overview:
+          'Cuốn Sách Ngân Hà & Bến Đò Tri Ân là trang tri ân ngày 20-11 mình làm tặng thầy cô trường THPT Thống Nhất B, lấy hình ảnh bụi phấn hóa thành sao trời làm trục chính.',
+        problem:
+          'Nhiều trang chúc mừng 20-11 hay dùng lại mẫu có sẵn nên mình muốn tự vẽ và dựng một trang riêng dành cho thầy cô trong trường.',
+        solution:
+          'Mình dựng bộ hình "Hoàng Kim Tri Thức" gồm cuốn sách mở chứa dải ngân hà đi cùng cảnh sông hoa đăng ("Bến Đò Tri Ân").',
+        highlights: [
+          'Bộ hình tự thiết kế "Hoàng Kim Tri Thức" gồm Cuốn Sách Ngân Hà và Bến Đò Tri Ân',
+          'Làm riêng cho dịp 20-11 gửi tặng quý thầy cô Trường THPT Thống Nhất B',
+          'Hai chủ đề hình ảnh chính: Chuyến Đò Tri Thức Ngàn Năm và Bụi Phấn Hóa Sao Trời',
+        ],
+        metrics: [
+          { label: 'Dịp lễ', value: '20 - 11' },
+          { label: 'Chủ đề', value: 'Tri Ân' },
+          { label: 'Năm', value: '2026' },
+        ],
+      },
+    },
+    saasVentures: {
+      lyra: {
+        status: 'Đang hoạt động',
+        kicker: 'Ứng dụng Web · PWA · Âm nhạc',
+        tagline: 'Nghe SoundCloud, file MP3 và xem lời nhạc đồng bộ trong một tab.',
+        description:
+          'Trang nghe nhạc cá nhân mình tự làm để phát chung luồng SoundCloud và file MP3 có sẵn lời bài hát chạy theo nhạc.',
+        bullets: [
+          'Phát cả link SoundCloud và file MP3 trực tiếp trên cùng một trình phát',
+          'Đồng bộ lời bài hát qua LRCLIB, Unison và Better Lyrics API',
+          'Đang thử nghiệm backend container trên Cloud Run và API YouTube Music',
+        ],
+        detailLabel: 'Xem chi tiết',
+      },
+      hopthuoc: {
+        status: 'Nguyên mẫu KHKT',
+        kicker: 'IoT · Nhúng · AI',
+        tagline: 'Hộp thuốc tự động gọi thoại 4G và quét đơn thuốc AI',
+        description:
+          'Hệ thống nối hộp xả thuốc ESP32-S3 N16R8 với trang web quản lý trên Firebase, tự gọi nhắc lịch qua SIM 4G A7680C và hỗ trợ quét đơn thuốc bằng AI.',
+        bullets: [
+          'Gọi thoại nhắc uống thuốc qua 4G và xác nhận phím bấm DTMF bằng module A7680C',
+          'Xả thuốc 2 servo, đồng hồ DS3231, màn hình ST7735 TFT và cảm biến MAX30102',
+          'Pin dự phòng UPS 5V 3A và trang điều khiển web Firebase Hosting',
+        ],
+        detailLabel: 'Kiến trúc hệ thống',
+      },
+    },
+  };
+
+  function getInitialLang() {
+    const attr = document.documentElement.getAttribute('lang');
+    if (attr === 'en' || attr === 'vi') return attr;
+    try {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved === 'en' || saved === 'vi') return saved;
+    } catch {}
+    return 'vi';
+  }
+
+  const localizedCache = new Map();
+
+  function getLocalizedData(lang = state.lang) {
+    const key = lang === 'en' ? 'en' : 'vi';
+    if (localizedCache.has(key)) return localizedCache.get(key);
+
+    if (key === 'en') {
+      const bundle = {
+        ui: UI_TEXT.en,
+        profile: DEFAULT_PROFILE,
+        achievements: ACHIEVEMENTS,
+        skillGroups: SKILL_GROUPS,
+        projects: PROJECTS,
+        saasVentures: SAAS_VENTURES,
+      };
+      localizedCache.set('en', bundle);
+      return bundle;
+    }
+
+    const bundle = {
+      ui: UI_TEXT.vi,
+      profile: { ...DEFAULT_PROFILE, ...VI_CONTENT.profile },
+      achievements: ACHIEVEMENTS.map((a) => {
+        const ov = VI_CONTENT.achievements[a.id];
+        if (!ov) return a;
+        return {
+          ...a,
+          kicker: ov.kicker,
+          titleTop: ov.titleTop,
+          titleAccent: ov.titleAccent,
+          description: ov.description,
+          event: ov.event,
+          role: ov.role,
+          slides: a.slides.map((s, idx) => ({
+            ...s,
+            caption: (ov.slides && ov.slides[idx]) || s.caption,
+          })),
+        };
+      }),
+      skillGroups: SKILL_GROUPS.map((g) => {
+        const ov = VI_CONTENT.skillGroups[g.id];
+        return ov ? { ...g, ...ov } : g;
+      }),
+      projects: PROJECTS.map((p) => {
+        const ov = VI_CONTENT.projects[p.slug];
+        return ov ? { ...p, ...ov } : p;
+      }),
+      saasVentures: SAAS_VENTURES.map((v) => {
+        const ov = VI_CONTENT.saasVentures[v.id];
+        return ov ? { ...v, ...ov } : v;
+      }),
+    };
+    localizedCache.set('vi', bundle);
+    return bundle;
+  }
 
   function showToast(message) {
     const host = document.getElementById('toast-host');
@@ -1043,6 +1422,7 @@
 
   const state = {
     theme: getActiveTheme(),
+    lang: getInitialLang(),
     portraitAuraPinned: false,
     profile: DEFAULT_PROFILE,
     activeSlug: parseSlugFromLocation(),
@@ -1058,51 +1438,168 @@
     mobileMenuOpen: false,
   };
 
-  let themeTransitionTimer = null;
-
-  function applyTheme(nextTheme, announce = false) {
-    const theme = nextTheme === 'dark' ? 'dark' : 'light';
-    state.theme = theme;
-    if (announce && !isReducedMotion() && perfEngine.tier !== 'low') {
-      clearTimeout(themeTransitionTimer);
-      document.documentElement.classList.add('is-theme-transitioning');
-      themeTransitionTimer = setTimeout(() => {
-        document.documentElement.classList.remove('is-theme-transitioning');
-      }, 340);
-    }
-    document.documentElement.setAttribute('data-theme', theme);
-    document.documentElement.style.colorScheme = theme;
-    const meta = document.getElementById('meta-theme-color');
-    if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#080d1f' : '#eef3f4');
-    }
+  function applyLanguage(nextLang, announce = true) {
+    const lang = nextLang === 'en' ? 'en' : 'vi';
+    if (lang === state.lang && announce) return;
+    const savedY = window.scrollY;
+    state.lang = lang;
+    document.documentElement.setAttribute('lang', lang);
+    const { ui } = getLocalizedData(lang);
+    document.title = ui.pageTitle;
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
+      localStorage.setItem(LANG_STORAGE_KEY, lang);
     } catch {}
 
-    const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
-    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-      btn.setAttribute('aria-label', label);
-      btn.setAttribute('title', label);
-      btn.setAttribute('aria-pressed', String(theme === 'dark'));
-    });
+    const commitRender = () => {
+      renderApp();
+      setImmediateScroll(savedY);
+      // Reveal elements already above/inside viewport after language swap
+      document.querySelectorAll('.reveal').forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.95) {
+          el.classList.add('is-visible');
+        }
+      });
+    };
+
+    if (
+      announce &&
+      !isReducedMotion() &&
+      perfEngine.tier !== 'low' &&
+      typeof document.startViewTransition === 'function'
+    ) {
+      document.startViewTransition(commitRender);
+    } else {
+      commitRender();
+    }
 
     if (announce) {
-      showToast(theme === 'dark' ? 'Dark mode enabled' : 'Light mode enabled');
+      showToast(ui.langSwitchedToast);
     }
+  }
+
+  let themeTransitionTimer = null;
+
+  function applyTheme(nextTheme, announce = false, originEvent = null) {
+    const theme = nextTheme === 'dark' ? 'dark' : 'light';
+    const { ui } = getLocalizedData();
+    const commitTheme = () => {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.style.colorScheme = theme;
+      const meta = document.getElementById('meta-theme-color');
+      if (meta) {
+        meta.setAttribute('content', theme === 'dark' ? '#080d1f' : '#eef3f4');
+      }
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+      } catch {}
+
+      const label = theme === 'dark' ? ui.switchToLight : ui.switchToDark;
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+        btn.setAttribute('aria-pressed', String(theme === 'dark'));
+      });
+    };
+
+    const canViewTransition =
+      announce &&
+      !isReducedMotion() &&
+      perfEngine.tier !== 'low' &&
+      typeof document.startViewTransition === 'function';
+
+    if (canViewTransition) {
+      let x = window.innerWidth - 48;
+      let y = 36;
+      if (originEvent) {
+        const btn =
+          originEvent.target && originEvent.target.closest
+            ? originEvent.target.closest('[data-theme-toggle]')
+            : null;
+        if (btn) {
+          const rect = btn.getBoundingClientRect();
+          x = rect.left + rect.width / 2;
+          y = rect.top + rect.height / 2;
+        } else if (typeof originEvent.clientX === 'number' && originEvent.clientX > 0) {
+          x = originEvent.clientX;
+          y = originEvent.clientY;
+        }
+      }
+      const maxRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y),
+      );
+      document.documentElement.classList.add('is-vt-theme');
+      const transition = document.startViewTransition(() => {
+        commitTheme();
+      });
+      transition.ready
+        .then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`,
+                `circle(${maxRadius.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`,
+              ],
+            },
+            {
+              duration: 560,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              pseudoElement: '::view-transition-new(root)',
+            },
+          );
+        })
+        .catch(() => {});
+      transition.finished
+        .finally(() => {
+          document.documentElement.classList.remove('is-vt-theme');
+        })
+        .catch(() => {});
+    } else {
+      if (announce && !isReducedMotion() && perfEngine.tier !== 'low') {
+        clearTimeout(themeTransitionTimer);
+        document.documentElement.classList.add('is-theme-transitioning');
+        themeTransitionTimer = setTimeout(() => {
+          document.documentElement.classList.remove('is-theme-transitioning');
+        }, 400);
+      }
+      commitTheme();
+    }
+
+    if (announce) {
+      showToast(theme === 'dark' ? ui.darkEnabled : ui.lightEnabled);
+    }
+  }
+
+  function renderLangToggleButton() {
+    const { ui } = getLocalizedData();
+    return `
+      <button
+        type="button"
+        class="lang-toggle-btn"
+        data-lang-toggle
+        aria-label="${esc(ui.langSwitchTitle)}"
+        title="${esc(ui.langSwitchTitle)}"
+      >
+        ${ICONS.globe}
+        <span>${esc(ui.langSwitchBtn)}</span>
+      </button>
+    `;
   }
 
   function renderThemeToggleButton() {
     const isDark = state.theme === 'dark';
-    const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    const { ui } = getLocalizedData();
+    const label = isDark ? ui.switchToLight : ui.switchToDark;
     return `
       <button
         type="button"
         class="theme-toggle-btn"
         data-theme-toggle
-        aria-label="${label}"
+        aria-label="${esc(label)}"
         aria-pressed="${isDark}"
-        title="${label}"
+        title="${esc(label)}"
       >
         <span class="theme-icon theme-icon-sun" aria-hidden="true">${ICONS.sun}</span>
         <span class="theme-icon theme-icon-moon" aria-hidden="true">${ICONS.moon}</span>
@@ -1113,7 +1610,7 @@
   // =========================================================================
   // 10. HTML TEMPLATES (SEMANTIC, ACCESSIBLE, ZERO INLINE BLOAT)
   // =========================================================================
-  function renderHeader(p) {
+  function renderHeader(p, ui) {
     return `
       <header class="site-header" id="site-header">
         <div class="header-outer">
@@ -1127,16 +1624,17 @@
               <ul class="header-nav-list" id="header-nav-list">
                 ${NAV_SECTIONS.map(
                   (sec) =>
-                    `<li><a href="#${sec.id}" class="header-nav-link" data-nav-sec="${sec.id}">${esc(sec.label)}</a></li>`,
+                    `<li><a href="#${sec.id}" class="header-nav-link" data-nav-sec="${sec.id}">${esc(ui.nav[sec.id] || sec.label)}</a></li>`,
                 ).join('')}
               </ul>
             </nav>
             <div class="header-actions">
+              ${renderLangToggleButton()}
               ${renderThemeToggleButton()}
               <div class="header-cta-wrap">
-                <a href="#contact" class="header-cta"><span>Contact</span>${ICONS.arrowUpRight}</a>
+                <a href="#contact" class="header-cta" data-magnetic><span>${esc(ui.contactCta)}</span>${ICONS.arrowUpRight}</a>
               </div>
-              <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-dropdown">
+              <button type="button" class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="${esc(ui.menuToggleLabel)}" aria-expanded="false" aria-controls="mobile-dropdown">
                 ${ICONS.menu}
               </button>
             </div>
@@ -1146,27 +1644,28 @@
           <ul>
             ${NAV_SECTIONS.map(
               (sec) =>
-                `<li><a href="#${sec.id}" class="mobile-dropdown-link" data-mobile-sec="${sec.id}"><span>${esc(sec.label)}</span>${ICONS.arrowUpRight}</a></li>`,
+                `<li><a href="#${sec.id}" class="mobile-dropdown-link" data-mobile-sec="${sec.id}"><span>${esc(ui.nav[sec.id] || sec.label)}</span>${ICONS.arrowUpRight}</a></li>`,
             ).join('')}
-            <li><a href="#contact" class="mobile-dropdown-cta" data-mobile-cta><span>Contact</span>${ICONS.arrowUpRight}</a></li>
+            <li><a href="#contact" class="mobile-dropdown-cta" data-mobile-cta><span>${esc(ui.contactCta)}</span>${ICONS.arrowUpRight}</a></li>
           </ul>
         </div>
       </header>
     `;
   }
 
-  function renderProjectCardsMarkup(list) {
+  function renderProjectCardsMarkup(list, animateFilter = false) {
+    const { ui } = getLocalizedData();
     return list
       .map(
         (proj, idx) => `
-      <li class="project-card reveal" style="--i:${idx};">
+      <li class="project-card reveal${animateFilter ? ' is-visible is-filter-enter' : ''}" data-tilt-card="3.2" style="--i:${idx};">
         ${CARD_BEAM_HTML}
-        <button type="button" class="chamfer project-poster-btn" data-open-project="${esc(proj.slug)}" aria-label="Open ${esc(proj.title)} case study">
+        <button type="button" class="chamfer project-poster-btn" data-open-project="${esc(proj.slug)}" aria-label="${esc(ui.detailsBtn)}: ${esc(proj.title)}">
           <div class="project-poster-inner">
             ${renderPosterHtml(proj.posterKind, proj.image, proj.alt, proj.title, proj.fallbackPosterKind)}
           </div>
           <span class="project-hover-badge" aria-hidden="true">
-            <span>Case study</span>${ICONS.arrowUpRight}
+            <span>${esc(ui.caseStudyBadge)}</span>${ICONS.arrowUpRight}
           </span>
         </button>
         <div class="project-body">
@@ -1182,10 +1681,10 @@
           <h3 class="font-display project-title">${esc(proj.title)}</h3>
           <p class="project-summary">${esc(proj.summary)}</p>
           <div class="project-actions">
-            <button type="button" class="chamfer btn-teal" data-open-project="${esc(proj.slug)}"><span>Details</span>${ICONS.arrowUpRight}</button>
+            <button type="button" class="chamfer btn-teal" data-magnetic data-open-project="${esc(proj.slug)}"><span>${esc(ui.detailsBtn)}</span>${ICONS.arrowUpRight}</button>
             ${
               proj.liveUrl
-                ? `<a href="${esc(safeUrl(proj.liveUrl))}" target="_blank" rel="noopener noreferrer" class="underline-link"><span>Live site</span>${ICONS.arrowUpRight}</a>`
+                ? `<a href="${esc(safeUrl(proj.liveUrl))}" target="_blank" rel="noopener noreferrer" class="underline-link"><span>${esc(ui.liveSiteLink)}</span>${ICONS.arrowUpRight}</a>`
                 : ''
             }
           </div>
@@ -1196,25 +1695,26 @@
   }
 
   function renderHome() {
-    const p = state.profile;
-    const latest = PROJECTS.find((item) => item.slug === p.latestProjectSlug) || PROJECTS[0];
+    const { ui, profile: p, achievements, skillGroups, projects, saasVentures } = getLocalizedData();
+    const latest = projects.find((item) => item.slug === p.latestProjectSlug) || projects[0];
     const filtered =
       state.projectFilter === 'all'
-        ? PROJECTS
-        : PROJECTS.filter((item) => item.filterGroup === state.projectFilter);
+        ? projects
+        : projects.filter((item) => item.filterGroup === state.projectFilter);
 
-    const ach = ACHIEVEMENTS[0];
+    const ach = achievements[0];
     const activeSlide = ach.slides[state.achievementSlideIdx] || ach.slides[0];
 
     return `
-      <a href="#about" class="sr-only skip-link">Skip to content</a>
-      ${renderHeader(p)}
+      <a href="#about" class="sr-only skip-link">${esc(ui.skipToContent)}</a>
+      ${renderHeader(p, ui)}
       <main>
         <!-- HERO -->
         <section id="top" class="hero-section is-inview">
           <div class="ambient-aurora aurora-hero-1" aria-hidden="true"></div>
           <div class="ambient-aurora aurora-hero-2" aria-hidden="true"></div>
           ${renderTopoSvg(false, 0.4)}
+          <canvas class="constellation-canvas" id="hero-constellation" aria-hidden="true"></canvas>
           <div class="container hero-inner">
             <div class="hero-grid">
               <div class="hero-left">
@@ -1267,25 +1767,38 @@
                       </div>
                     </div>
                   </div>
+                  <div class="portrait-signature" aria-label="Longnhat signature">
+                    <span class="portrait-signature-text">Longnhat</span>
+                    <svg class="portrait-signature-flourish" viewBox="0 0 220 20" fill="none" aria-hidden="true">
+                      <path
+                        class="portrait-signature-stroke"
+                        d="M12 14.5C58 6.5 132 4.5 208 10.5"
+                        stroke="currentColor"
+                        stroke-width="1.65"
+                        stroke-linecap="round"
+                      />
+                      <circle class="portrait-signature-dot" cx="212" cy="10.5" r="2.2" fill="var(--yellow)" />
+                    </svg>
+                  </div>
                 </div>
               </div>
 
-              <aside class="hero-right" aria-label="At a glance">
-                <div class="bracket-frame bracket-hover spotlight-card telemetry-card">
+              <aside class="hero-right" aria-label="${esc(ui.heroAtAGlance)}">
+                <div class="bracket-frame bracket-hover spotlight-card telemetry-card" data-tilt-card="4.2">
                   ${bracketCorners(true)}
                   <div class="telemetry-head">
-                    <p class="kicker">Currently</p>
+                    <p class="kicker">${esc(ui.heroCurrently)}</p>
                     <span class="live-dot" aria-hidden="true"></span>
                   </div>
                   <p class="telemetry-title">${esc(p.currentlyRole)}</p>
                   <p class="telemetry-sub">${esc(p.currentlyOrg)}</p>
                 </div>
 
-                <div class="bracket-frame bracket-hover spotlight-card telemetry-card telemetry-card-flush">
+                <div class="bracket-frame bracket-hover spotlight-card telemetry-card telemetry-card-flush" data-tilt-card="4.2">
                   ${bracketCorners(true)}
                   <button type="button" class="telemetry-btn" data-open-project="${esc(latest.slug)}">
                     <div class="telemetry-head">
-                      <p class="kicker">Latest project</p>
+                      <p class="kicker">${esc(ui.heroLatestProject)}</p>
                       <span class="telemetry-arrow">${ICONS.arrowUpRight}</span>
                     </div>
                     <p class="telemetry-title">${esc(latest.title)}</p>
@@ -1304,13 +1817,13 @@
                   </button>
                 </div>
 
-                <div class="bracket-frame bracket-hover spotlight-card telemetry-card">
+                <div class="bracket-frame bracket-hover spotlight-card telemetry-card" data-tilt-card="4.2">
                   ${bracketCorners(true)}
-                  <p class="kicker">At a glance</p>
+                  <p class="kicker">${esc(ui.heroAtAGlance)}</p>
                   <dl class="glance-grid">
-                    <div><dt>Projects</dt><dd class="font-display tabular-nums" data-countup="${PROJECTS.length}">${PROJECTS.length}</dd></div>
-                    <div><dt>Skills</dt><dd class="font-display tabular-nums" data-countup="${TOTAL_SKILL_COUNT}">${TOTAL_SKILL_COUNT}</dd></div>
-                    <div><dt>Tracks</dt><dd class="font-display tabular-nums" data-countup="${SAAS_VENTURES.length + 1}">${SAAS_VENTURES.length + 1}</dd></div>
+                    <div><dt>${esc(ui.heroProjectsLabel)}</dt><dd class="font-display tabular-nums" data-countup="${projects.length}">${projects.length}</dd></div>
+                    <div><dt>${esc(ui.heroSkillsLabel)}</dt><dd class="font-display tabular-nums" data-countup="${TOTAL_SKILL_COUNT}">${TOTAL_SKILL_COUNT}</dd></div>
+                    <div><dt>${esc(ui.heroTracksLabel)}</dt><dd class="font-display tabular-nums" data-countup="${saasVentures.length}">${saasVentures.length}</dd></div>
                   </dl>
                 </div>
               </aside>
@@ -1319,13 +1832,13 @@
             <div class="hero-bottom">
               <div class="scroll-cue" aria-hidden="true">
                 <span class="scroll-cue-line"></span>
-                <span>Scroll to explore</span>
+                <span>${esc(ui.scrollToExplore)}</span>
               </div>
-              <a href="#projects" class="view-projects-btn">
+              <a href="#projects" class="view-projects-btn" data-magnetic>
                 ${CARD_BEAM_HTML}
                 <span class="btn-tick-tr" aria-hidden="true"></span>
                 <span class="btn-tick-bl" aria-hidden="true"></span>
-                <span>View projects</span>
+                <span>${esc(ui.viewProjects)}</span>
                 ${ICONS.arrowUpRight}
               </a>
             </div>
@@ -1339,9 +1852,9 @@
           ${renderTopoSvg(true, 1.2)}
           <div class="container">
             <div class="section-head reveal reveal-wipe">
-              <h2 class="font-display section-h2 section-h2-invert">About</h2>
+              <h2 class="font-display section-h2 section-h2-invert">${esc(ui.aboutHeading)}</h2>
               <div class="section-sub-right">
-                <p class="kicker kicker-yellow">Who I am</p>
+                <p class="kicker kicker-yellow">${esc(ui.aboutKicker)}</p>
                 <p class="section-sub-caption section-sub-caption-dark">${esc(p.location)}</p>
               </div>
             </div>
@@ -1354,7 +1867,7 @@
                 ${p.aboutGrid
                   .map(
                     (item, idx) => `
-                  <div class="bracket-frame bracket-dark bracket-hover spotlight-card about-card reveal" style="--i:${idx};">
+                  <div class="bracket-frame bracket-dark bracket-hover spotlight-card about-card reveal" data-tilt-card="4" style="--i:${idx};">
                     ${bracketCorners(true)}
                     <dt class="kicker kicker-yellow">${esc(item.label)}</dt>
                     <dd>${esc(item.value)}</dd>
@@ -1371,10 +1884,10 @@
           ${renderTopoSvg(false, 2.5)}
           <div class="container">
             <div class="section-head reveal reveal-wipe">
-              <h2 class="font-display section-h2">KHKT &amp; Research</h2>
+              <h2 class="font-display section-h2">${esc(ui.khktHeading)}</h2>
               <div class="section-sub-right">
-                <p class="kicker">Student Engineering</p>
-                <p class="section-sub-caption">Hardware &amp; Software</p>
+                <p class="kicker">${esc(ui.khktKicker)}</p>
+                <p class="section-sub-caption">${esc(ui.khktCaption)}</p>
               </div>
             </div>
 
@@ -1383,8 +1896,8 @@
               <div class="ach-grid">
                 <div class="ach-media-col">
                   <div class="chamfer ach-carousel-box" id="ach-carousel-box">
-                    <span class="ach-zoom-hint" aria-hidden="true">${ICONS.zoom}<span>Inspect</span></span>
-                    <button type="button" class="ach-inspect-btn" id="ach-inspect-btn" data-ach-inspect aria-label="Inspect ${esc(activeSlide.caption)}">
+                    <span class="ach-zoom-hint" aria-hidden="true">${ICONS.zoom}<span>${esc(ui.inspectHint)}</span></span>
+                    <button type="button" class="ach-inspect-btn" id="ach-inspect-btn" data-ach-inspect aria-label="${esc(ui.inspectHint)}: ${esc(activeSlide.caption)}">
                       <div class="ach-slide-stage" id="ach-slide-stage">
                         ${ach.slides
                           .map(
@@ -1398,16 +1911,16 @@
                     </button>
                     <div class="ach-caption-bar" id="ach-caption-bar">${esc(activeSlide.caption)}</div>
                     <div class="ach-controls">
-                      <button type="button" class="ach-arrow-btn" data-ach-step="-1" aria-label="Previous slide">${ICONS.chevronLeft}</button>
+                      <button type="button" class="ach-arrow-btn" data-ach-step="-1" aria-label="${esc(ui.lightboxPrev)}">${ICONS.chevronLeft}</button>
                       <div class="ach-dots">
                         ${ach.slides
                           .map(
                             (s, i) =>
-                              `<button type="button" class="ach-dot ${i === state.achievementSlideIdx ? 'is-active' : ''}" data-ach-dot="${i}" aria-label="Slide ${i + 1} of ${ach.slides.length}"></button>`,
+                              `<button type="button" class="ach-dot ${i === state.achievementSlideIdx ? 'is-active' : ''}" data-ach-dot="${i}" aria-label="Slide ${i + 1} / ${ach.slides.length}"></button>`,
                           )
                           .join('')}
                       </div>
-                      <button type="button" class="ach-arrow-btn" data-ach-step="1" aria-label="Next slide">${ICONS.chevronRight}</button>
+                      <button type="button" class="ach-arrow-btn" data-ach-step="1" aria-label="${esc(ui.lightboxNext)}">${ICONS.chevronRight}</button>
                     </div>
                     <div class="ach-progress-track" aria-hidden="true">
                       <div class="ach-progress-fill" id="ach-progress-fill"></div>
@@ -1424,16 +1937,16 @@
                   </h3>
                   <p class="ach-desc">${esc(ach.description)}</p>
                   <dl class="ach-strip">
-                    <div><dt>Event</dt><dd>${esc(ach.event)}</dd></div>
-                    <div><dt>Year</dt><dd class="tabular-nums">${esc(ach.date)}</dd></div>
-                    <div><dt>Role</dt><dd>${esc(ach.role)}</dd></div>
+                    <div><dt>${esc(ui.achEventLabel)}</dt><dd>${esc(ach.event)}</dd></div>
+                    <div><dt>${esc(ui.achYearLabel)}</dt><dd class="tabular-nums">${esc(ach.date)}</dd></div>
+                    <div><dt>${esc(ui.achRoleLabel)}</dt><dd>${esc(ach.role)}</dd></div>
                   </dl>
                   <div class="tag-row">
                     ${ach.tags.map((t) => `<span class="tag-box">${esc(t)}</span>`).join('')}
                   </div>
                   <div class="text-links-row">
-                    <button type="button" class="underline-link" data-open-project="${esc(ach.storySlug)}"><span>System details</span>${ICONS.arrowUpRight}</button>
-                    <button type="button" class="underline-link" data-open-project="${esc(ach.startupSlug)}"><span>See LYRA Music</span>${ICONS.arrowUpRight}</button>
+                    <button type="button" class="underline-link" data-open-project="${esc(ach.storySlug)}"><span>${esc(ui.achSystemDetails)}</span>${ICONS.arrowUpRight}</button>
+                    <button type="button" class="underline-link" data-open-project="${esc(ach.startupSlug)}"><span>${esc(ui.achSeeLyra)}</span>${ICONS.arrowUpRight}</button>
                   </div>
                 </div>
               </div>
@@ -1446,17 +1959,18 @@
           ${renderTopoSvg(false, 3.7)}
           <div class="container">
             <div class="section-head reveal reveal-wipe">
-              <h2 class="font-display section-h2">Skills</h2>
+              <h2 class="font-display section-h2">${esc(ui.skillsHeading)}</h2>
               <div class="section-sub-right">
-                <p class="kicker">What I work with</p>
-                <p class="section-sub-caption">${SKILL_GROUPS.length} core domains</p>
+                <p class="kicker">${esc(ui.skillsKicker)}</p>
+                <p class="section-sub-caption">${esc(ui.skillsCaption)}</p>
               </div>
             </div>
 
             <div class="skills-grid">
-              ${SKILL_GROUPS.map(
-                (g, gIdx) => `
-                <article class="bracket-frame bracket-hover spotlight-card skill-card reveal" style="--i:${gIdx};">
+              ${skillGroups
+                .map(
+                  (g, gIdx) => `
+                <article class="bracket-frame bracket-hover spotlight-card skill-card reveal" data-tilt-card="3" style="--i:${gIdx};">
                   ${bracketCorners(true)}
                   <div class="skill-card-head">
                     <p class="kicker">${esc(g.kicker)}</p>
@@ -1466,17 +1980,18 @@
                   <p class="desc">${esc(g.description)}</p>
                   <ul class="skill-list">
                     ${g.items
-                      .map((item) => {
+                      .map((item, cIdx) => {
                         const icon = SKILL_ICON_MAP[item.iconKey] || {
                           color: 'var(--accent-teal)',
                           svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/></svg>',
                         };
-                        return `<li><span class="skill-chip"><span class="skill-glyph" aria-hidden="true" style="color:${icon.color};">${icon.svg}</span><span>${esc(item.name)}</span></span></li>`;
+                        return `<li><span class="skill-chip" style="--ci:${cIdx};--chip-accent:${icon.color};"><span class="skill-glyph" aria-hidden="true" style="color:${icon.color};">${icon.svg}</span><span>${esc(item.name)}</span></span></li>`;
                       })
                       .join('')}
                   </ul>
                 </article>`,
-              ).join('')}
+                )
+                .join('')}
             </div>
           </div>
         </section>
@@ -1486,13 +2001,13 @@
           ${renderTopoSvg(false, 4.8)}
           <div class="container">
             <div class="section-head reveal reveal-wipe">
-              <h2 class="font-display section-h2">Projects</h2>
+              <h2 class="font-display section-h2">${esc(ui.projectsHeading)}</h2>
               <div class="filter-bar-scroll">
-                <div class="filter-bar" id="project-filter-bar" role="group" aria-label="Filter projects by category">
+                <div class="filter-bar" id="project-filter-bar" role="group" aria-label="${esc(ui.projectsHeading)}">
                   <span class="filter-active-pill" id="filter-active-pill" aria-hidden="true"></span>
                   ${PROJECT_FILTER_TABS.map(
                     (tab) =>
-                      `<button type="button" class="filter-btn ${state.projectFilter === tab.id ? 'is-active' : ''}" data-filter="${tab.id}" aria-pressed="${state.projectFilter === tab.id}"><span>${tab.label}</span><span class="filter-count tabular-nums">${FILTER_COUNTS[tab.id]}</span></button>`,
+                      `<button type="button" class="filter-btn ${state.projectFilter === tab.id ? 'is-active' : ''}" data-filter="${tab.id}" aria-pressed="${state.projectFilter === tab.id}"><span>${esc(ui.filterTabs[tab.id] || tab.label)}</span><span class="filter-count tabular-nums">${FILTER_COUNTS[tab.id]}</span></button>`,
                   ).join('')}
                 </div>
               </div>
@@ -1509,26 +2024,27 @@
           ${renderTopoSvg(false, 6.1)}
           <div class="container">
             <div class="section-head reveal reveal-wipe">
-              <h2 class="font-display section-h2">Featured Lab</h2>
+              <h2 class="font-display section-h2">${esc(ui.labHeading)}</h2>
               <div class="section-sub-right">
-                <p class="kicker">Active builds</p>
-                <p class="section-sub-caption">Web, IoT &amp; Linux</p>
+                <p class="kicker">${esc(ui.labKicker)}</p>
+                <p class="section-sub-caption">${esc(ui.labCaption)}</p>
               </div>
             </div>
 
             <div class="sub-divider">
-              <p class="kicker">Flagship</p>
+              <p class="kicker">${esc(ui.labFlagshipKicker)}</p>
               <div class="sub-divider-row">
-                <h3 class="font-display">Core platforms</h3>
-                <p class="sub-divider-note">Built &amp; deployed by me</p>
+                <h3 class="font-display">${esc(ui.labCoreTitle)}</h3>
+                <p class="sub-divider-note">${esc(ui.labCoreNote)}</p>
               </div>
             </div>
 
             <ul class="saas-list">
-              ${SAAS_VENTURES.map((v, idx) => {
-                const rev = idx % 2 === 1;
-                const isBlue = v.accentColor === 'blue';
-                return `
+              ${saasVentures
+                .map((v, idx) => {
+                  const rev = idx % 2 === 1;
+                  const isBlue = v.accentColor === 'blue';
+                  return `
                   <li class="reveal" style="--i:${idx};">
                     <article class="bracket-frame spotlight-card saas-card">
                       ${bracketCorners()}
@@ -1559,62 +2075,14 @@
                         </div>
                         <div class="saas-footer">
                           <button type="button" class="underline-link" data-open-project="${esc(v.detailSlug)}"><span>${esc(v.detailLabel)}</span>${ICONS.arrowUpRight}</button>
-                          <a href="${esc(safeUrl(v.visitUrl))}" target="_blank" rel="noopener noreferrer" class="chamfer btn-teal ${isBlue ? 'btn-blue' : ''}"><span>Open link</span>${ICONS.arrowUpRight}</a>
+                          <a href="${esc(safeUrl(v.visitUrl))}" target="_blank" rel="noopener noreferrer" class="chamfer btn-teal ${isBlue ? 'btn-blue' : ''}"><span>${esc(ui.openLink)}</span>${ICONS.arrowUpRight}</a>
                         </div>
                       </div>
                     </article>
                   </li>`;
-              }).join('')}
+                })
+                .join('')}
             </ul>
-
-            <div class="sub-divider sub-divider-spaced">
-              <p class="kicker">Personal Space</p>
-              <div class="sub-divider-row">
-                <h3 class="font-display">Linux &amp; creative craft</h3>
-                <p class="sub-divider-note">Daily environment &amp; AI video</p>
-              </div>
-            </div>
-
-            <div class="bracket-frame spotlight-card retail-box reveal" style="--i:1;">
-              ${bracketCorners()}
-              <div class="retail-head">
-                <div class="retail-brand">
-                  <div class="retail-emblem">
-                    <span class="font-display retail-emblem-main">LN</span>
-                    <span class="retail-emblem-sub">Lab</span>
-                  </div>
-                  <div>
-                    <p class="kicker">${esc(RETAIL_VENTURE.kicker)}</p>
-                    <h3 class="font-display retail-title">${esc(RETAIL_VENTURE.title)}</h3>
-                    <p class="retail-desc">${esc(RETAIL_VENTURE.description)}</p>
-                    <div class="tag-row">
-                      ${RETAIL_VENTURE.tags.map((t) => `<span class="tag-box">${esc(t)}</span>`).join('')}
-                    </div>
-                  </div>
-                </div>
-                <div class="retail-links">
-                  ${RETAIL_VENTURE.links
-                    .map(
-                      (l) =>
-                        `<a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer" class="btn-outline-teal"><span>${esc(l.label)}</span>${ICONS.arrowUpRight}</a>`,
-                    )
-                    .join('')}
-                </div>
-              </div>
-
-              <ul class="posters-grid" aria-label="${esc(RETAIL_VENTURE.title)} cards">
-                ${RETAIL_VENTURE.posters
-                  .map(
-                    (poster, idx) => `
-                  <li>
-                    <button type="button" class="chamfer retail-poster-btn" data-retail-poster="${idx}" aria-label="Open card ${idx + 1}: ${esc(poster.title)}">
-                      ${renderPosterHtml(poster.posterKind, null, poster.title, poster.title)}
-                    </button>
-                  </li>`,
-                  )
-                  .join('')}
-              </ul>
-            </div>
           </div>
         </section>
       </main>
@@ -1633,7 +2101,7 @@
               <p class="footer-sub">${esc(p.contactSubline)}</p>
               <div class="footer-time-badge">
                 <span class="live-dot" aria-hidden="true"></span>
-                <span>Dong Nai City · <strong id="local-time-clock" class="tabular-nums footer-clock-strong">--:-- ICT</strong></span>
+                <span>${esc(ui.clockPrefix)} · <strong id="local-time-clock" class="tabular-nums footer-clock-strong">--:-- ICT</strong></span>
               </div>
             </div>
             <ul class="contact-list">
@@ -1651,7 +2119,7 @@
                       </a>
                       ${
                         c.copyValue
-                          ? `<button type="button" class="contact-copy-btn" data-copy-text="${esc(c.copyValue)}" aria-label="Copy ${esc(c.label)} address">${ICONS.copy}<span>Copy</span></button>`
+                          ? `<button type="button" class="contact-copy-btn" data-copy-text="${esc(c.copyValue)}" aria-label="${esc(ui.copy)} ${esc(c.label)}">${ICONS.copy}<span>${esc(ui.copy)}</span></button>`
                           : ''
                       }
                     </div>
@@ -1664,7 +2132,7 @@
             <span class="font-display footer-brand">${esc(p.fullName)}</span>
             <div class="footer-bottom-right">
               <span class="footer-credit">${esc(p.footerCredit)}</span>
-              <a href="#top" class="back-top-btn"><span>Back to top</span>${ICONS.arrowUp}</a>
+              <a href="#top" class="back-top-btn"><span>${esc(ui.backToTop)}</span>${ICONS.arrowUp}</a>
             </div>
           </div>
         </div>
@@ -1673,22 +2141,24 @@
   }
 
   function renderProjectDetail(project) {
-    const idx = PROJECTS.findIndex((p) => p.slug === project.slug);
-    const prev = idx > 0 ? PROJECTS[idx - 1] : PROJECTS[PROJECTS.length - 1];
-    const next = idx < PROJECTS.length - 1 ? PROJECTS[idx + 1] : PROJECTS[0];
+    const { ui, profile, projects } = getLocalizedData();
+    const idx = projects.findIndex((p) => p.slug === project.slug);
+    const prev = idx > 0 ? projects[idx - 1] : projects[projects.length - 1];
+    const next = idx < projects.length - 1 ? projects[idx + 1] : projects[0];
 
     return `
       <div class="detail-view">
         <header class="detail-header">
           <div class="detail-header-inner">
             <button type="button" data-back-restore class="detail-back-pill">
-              ${ICONS.arrowLeft}<span>Portfolio</span>
+              ${ICONS.arrowLeft}<span>${esc(ui.detailBack)}</span>
             </button>
             <button type="button" data-back-home class="font-display detail-brand-btn">
-              ${esc(state.profile.fullName)}
+              ${esc(profile.fullName)}
             </button>
             <div class="detail-header-right">
               <span class="font-mono detail-meta-label">${esc(project.year)} · ${esc(project.title)}</span>
+              ${renderLangToggleButton()}
               ${renderThemeToggleButton()}
             </div>
           </div>
@@ -1703,7 +2173,7 @@
           </div>
 
           <div class="marquee-ribbon" aria-label="Project highlights banner">
-            <div class="marquee-track">
+            <div class="marquee-track" id="detail-marquee-track">
               ${project.marqueeItems
                 .map(
                   (text, mIdx) =>
@@ -1720,18 +2190,18 @@
                 <dl class="detail-role-grid">
                   <div class="bracket-frame spotlight-card detail-card">
                     ${bracketCorners(true)}
-                    <dt class="kicker">Role</dt>
+                    <dt class="kicker">${esc(ui.detailRole)}</dt>
                     <dd class="detail-role-val">${esc(project.role)}</dd>
                   </div>
                   <div class="bracket-frame spotlight-card detail-card">
                     ${bracketCorners(true)}
-                    <dt class="kicker">Team</dt>
+                    <dt class="kicker">${esc(ui.detailTeam)}</dt>
                     <dd class="detail-role-val">${esc(project.team)}</dd>
                   </div>
                 </dl>
                 ${
                   project.liveUrl
-                    ? `<div class="detail-cta-row"><a href="${esc(safeUrl(project.liveUrl))}" target="_blank" rel="noopener noreferrer" class="chamfer btn-teal detail-cta-btn"><span>Visit live project</span>${ICONS.arrowUpRight}</a></div>`
+                    ? `<div class="detail-cta-row"><a href="${esc(safeUrl(project.liveUrl))}" target="_blank" rel="noopener noreferrer" class="chamfer btn-teal detail-cta-btn" data-magnetic><span>${esc(ui.detailVisitLive)}</span>${ICONS.arrowUpRight}</a></div>`
                     : ''
                 }
               </div>
@@ -1754,18 +2224,18 @@
                 <div class="detail-two-col">
                   <div class="bracket-frame spotlight-card detail-card detail-card-lg">
                     ${bracketCorners(true)}
-                    <h2 class="kicker">The Challenge</h2>
+                    <h2 class="kicker">${esc(ui.detailChallenge)}</h2>
                     <p class="detail-card-copy">${esc(project.problem)}</p>
                   </div>
                   <div class="bracket-frame spotlight-card detail-card detail-card-lg">
                     ${bracketCorners(true)}
-                    <h2 class="kicker">The Solution</h2>
+                    <h2 class="kicker">${esc(ui.detailSolution)}</h2>
                     <p class="detail-card-copy">${esc(project.solution)}</p>
                   </div>
                 </div>
 
                 <div>
-                  <h2 class="kicker">Key Highlights</h2>
+                  <h2 class="kicker">${esc(ui.detailHighlights)}</h2>
                   <ul class="detail-highlights-list">
                     ${project.highlights
                       .map((h) => `<li>${ICONS.checkCircle}<span>${esc(h)}</span></li>`)
@@ -1774,7 +2244,7 @@
                 </div>
 
                 <div>
-                  <h2 class="kicker">Tech Stack</h2>
+                  <h2 class="kicker">${esc(ui.detailTechStack)}</h2>
                   <div class="tag-row detail-stack-row">
                     ${project.stack.map((t) => `<span class="tag-box detail-tag">${esc(t)}</span>`).join('')}
                   </div>
@@ -1788,7 +2258,7 @@
                 <span class="detail-adj-inner">
                   <span class="detail-adj-arrow">${ICONS.arrowLeft}</span>
                   <span>
-                    <span class="font-mono detail-adj-kicker">Previous project</span>
+                    <span class="font-mono detail-adj-kicker">${esc(ui.detailPrev)}</span>
                     <span class="font-display detail-adj-title">${esc(prev.title)}</span>
                   </span>
                 </span>
@@ -1797,7 +2267,7 @@
                 ${bracketCorners(true)}
                 <span class="detail-adj-inner">
                   <span>
-                    <span class="font-mono detail-adj-kicker">Next project</span>
+                    <span class="font-mono detail-adj-kicker">${esc(ui.detailNext)}</span>
                     <span class="font-display detail-adj-title">${esc(next.title)}</span>
                   </span>
                   <span class="detail-adj-arrow">${ICONS.arrowRight}</span>
@@ -1813,16 +2283,17 @@
   function renderLightbox() {
     const item = state.lightboxIndex !== null ? state.lightboxItems[state.lightboxIndex] : null;
     if (!item) return `<div class="modal-backdrop" id="lightbox-modal" hidden></div>`;
+    const { ui } = getLocalizedData();
     const total = state.lightboxItems.length;
     return `
       <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="${esc(item.title)}">
         <div class="lightbox-box" id="lightbox-box">
           <div class="lightbox-head">
             <div>
-              <p class="kicker kicker-yellow" id="lightbox-kicker">${esc(item.subtitle || `Item ${state.lightboxIndex + 1} of ${total}`)}</p>
+              <p class="kicker kicker-yellow" id="lightbox-kicker">${esc(item.subtitle || `${state.lightboxIndex + 1} / ${total}`)}</p>
               <h3 class="font-display lightbox-title" id="lightbox-title">${esc(item.title)}</h3>
             </div>
-            <button type="button" id="lightbox-close-btn" class="lightbox-close-btn" data-lb-close aria-label="Close lightbox">
+            <button type="button" id="lightbox-close-btn" class="lightbox-close-btn" data-lb-close aria-label="${esc(ui.lightboxClose)}">
               ${ICONS.close}
             </button>
           </div>
@@ -1832,9 +2303,9 @@
           ${
             total > 1
               ? `<div class="lightbox-foot">
-                  <button type="button" data-lb-step="-1" class="lightbox-nav-btn">${ICONS.chevronLeft}<span>Prev</span></button>
+                  <button type="button" data-lb-step="-1" class="lightbox-nav-btn">${ICONS.chevronLeft}<span>${esc(ui.lightboxPrev)}</span></button>
                   <span class="font-mono tabular-nums lightbox-counter" id="lightbox-counter">${state.lightboxIndex + 1} / ${total}</span>
-                  <button type="button" data-lb-step="1" class="lightbox-nav-btn"><span>Next</span>${ICONS.chevronRight}</button>
+                  <button type="button" data-lb-step="1" class="lightbox-nav-btn"><span>${esc(ui.lightboxNext)}</span>${ICONS.chevronRight}</button>
                 </div>`
               : ''
           }
@@ -1849,6 +2320,8 @@
   const domCache = {
     appEl: null,
     progressBarEl: null,
+    scrollTopFabEl: null,
+    scrollTopRingEl: null,
     headerEl: null,
     navEl: null,
     navListEl: null,
@@ -1863,6 +2336,7 @@
     achBoxEl: null,
     achFillEl: null,
     clockEl: null,
+    topoLayers: [],
   };
 
   const layoutCache = {
@@ -1895,7 +2369,10 @@
     stopAchAutoplay();
     stopHeroParallaxLoop();
     stopPortraitLensLoop();
+    stopHeroConstellation();
     stopLocalClock();
+    resetActiveTilt();
+    resetActiveMagnetic();
     clearTimeout(filterSwitchTimer);
     clearTimeout(mobileCloseTimer);
 
@@ -1920,11 +2397,14 @@
     domCache.achBoxEl = null;
     domCache.achFillEl = null;
     domCache.clockEl = null;
+    domCache.topoLayers = [];
   }
 
   function refreshDomAndLayoutCache() {
     domCache.appEl = document.getElementById('app');
     domCache.progressBarEl = document.getElementById('scroll-progress-bar');
+    domCache.scrollTopFabEl = document.getElementById('scroll-top-fab');
+    domCache.scrollTopRingEl = document.getElementById('scroll-top-ring-fill');
     domCache.headerEl = document.getElementById('site-header');
     domCache.navEl = document.getElementById('header-nav');
     domCache.navListEl = document.getElementById('header-nav-list');
@@ -1943,6 +2423,9 @@
     domCache.achBoxEl = document.getElementById('ach-carousel-box');
     domCache.achFillEl = document.getElementById('ach-progress-fill');
     domCache.clockEl = document.getElementById('local-time-clock');
+    domCache.topoLayers = domCache.appEl
+      ? Array.from(domCache.appEl.querySelectorAll('.topo-layer'))
+      : [];
 
     layoutCache.headerScrolled = Boolean(
       domCache.headerEl && domCache.headerEl.classList.contains('is-scrolled'),
@@ -1961,6 +2444,8 @@
       document.documentElement.scrollHeight - layoutCache.viewportH,
     );
     spotCachedRect = null;
+    tiltCachedRect = null;
+    magCachedRect = null;
     invalidateHeroRects();
 
     if (state.activeSlug) {
@@ -1995,13 +2480,15 @@
     }
   }
 
-  // Smooth anchor scrolling (interruptible, no wheel hijacking)
+  // Smooth anchor & inertia wheel scrolling (interruptible, velocity-damped)
   let smoothCurrentY = window.scrollY;
   let smoothTargetY = window.scrollY;
   let smoothRafId = null;
   let smoothLastTs = 0;
+  let smoothLerpRate = 9.4;
   let lastHeaderScrollY = window.scrollY;
   let scrollFramePending = false;
+  const SCROLL_RING_CIRCUMFERENCE = 119.38;
 
   function cancelAnchorScroll() {
     if (smoothRafId) {
@@ -2011,10 +2498,37 @@
   }
 
   function updateScrollProgress(y) {
-    const bar = domCache.progressBarEl;
-    if (!bar) return;
     const ratio = Math.max(0, Math.min(1, y / layoutCache.maxScroll));
-    bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    const bar = domCache.progressBarEl;
+    if (bar) {
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+    const fab = domCache.scrollTopFabEl;
+    if (fab) {
+      fab.classList.toggle('is-visible', y > 420 && state.lightboxIndex === null);
+    }
+    const ring = domCache.scrollTopRingEl;
+    if (ring) {
+      ring.style.strokeDashoffset = (SCROLL_RING_CIRCUMFERENCE * (1 - ratio)).toFixed(2);
+    }
+  }
+
+  function updateTopoParallax(y) {
+    if (perfEngine.tier !== 'high' || isReducedMotion()) return;
+    const vh = layoutCache.viewportH || 800;
+    for (let i = 0; i < domCache.topoLayers.length; i++) {
+      const layer = domCache.topoLayers[i];
+      const parent = layer.parentElement;
+      if (!parent || !parent.classList.contains('is-inview')) continue;
+      const offset = ((y - parent.offsetTop) / vh) * 28;
+      const clamped = Math.max(-34, Math.min(34, offset));
+      layer.style.setProperty('--topo-y', `${clamped.toFixed(1)}px`);
+    }
+    const marqueeTrack = document.getElementById('detail-marquee-track');
+    if (marqueeTrack) {
+      const shift = Math.max(-28, Math.min(28, (y - 340) * -0.045));
+      marqueeTrack.style.setProperty('--marquee-x', `${shift.toFixed(1)}px`);
+    }
   }
 
   function updateHeaderScroll(y) {
@@ -2129,11 +2643,14 @@
 
     const y = window.scrollY;
     spotCachedRect = null;
+    tiltCachedRect = null;
+    magCachedRect = null;
     if (heroLensRect) heroLensRect = null;
 
     updateHeaderScroll(y);
     updateScrollProgress(y);
     updateScrollSpy(y);
+    updateTopoParallax(y);
 
     if (y >= layoutCache.maxScroll - 48) {
       document.querySelectorAll('.reveal:not(.is-visible)').forEach((n) => {
@@ -2180,7 +2697,7 @@
       onScrollVisualUpdate(now);
       return;
     }
-    const alpha = 1 - Math.exp(-11.8 * dt);
+    const alpha = 1 - Math.exp(-smoothLerpRate * dt);
     smoothCurrentY += diff * alpha;
     window.scrollTo(0, smoothCurrentY);
     onScrollVisualUpdate();
@@ -2225,6 +2742,7 @@
     else if (e.deltaMode === 2) dy *= layoutCache.viewportH * 0.85;
 
     smoothTargetY = Math.max(0, Math.min(layoutCache.maxScroll, smoothTargetY + dy));
+    smoothLerpRate = 9.2;
     if (!smoothRafId) {
       smoothLastTs = now;
       smoothRafId = requestAnimationFrame(stepSmoothAnchorScroll);
@@ -2240,6 +2758,7 @@
     }
     smoothCurrentY = window.scrollY;
     smoothTargetY = clamped;
+    smoothLerpRate = 11.4;
     if (!smoothRafId) {
       smoothLastTs = performance.now();
       smoothRafId = requestAnimationFrame(stepSmoothAnchorScroll);
@@ -2247,7 +2766,7 @@
   }
 
   // =========================================================================
-  // 12. CACHED-RECT SPOTLIGHT, HERO PARALLAX & PORTRAIT LENS
+  // 12. CACHED-RECT SPOTLIGHT, 3D CARD TILT, MAGNETIC CONTROLS, CURSOR & CONSTELLATION
   // =========================================================================
   let spotRaf = null;
   let spotTargetCard = null;
@@ -2255,28 +2774,277 @@
   let spotClientX = 0;
   let spotClientY = 0;
 
+  // Damped 3D Micro-Tilt State
+  let tiltTargetEl = null;
+  let tiltCachedRect = null;
+  let tiltMaxDeg = 3.5;
+
+  function resetActiveTilt() {
+    if (tiltTargetEl) {
+      tiltTargetEl.classList.remove('is-tilting');
+      tiltTargetEl.style.transform = '';
+      tiltTargetEl = null;
+      tiltCachedRect = null;
+    }
+  }
+
+  // Magnetic Precision Controls State
+  let magTargetEl = null;
+  let magCachedRect = null;
+
+  function resetActiveMagnetic() {
+    if (magTargetEl) {
+      magTargetEl.style.removeProperty('--mag-x');
+      magTargetEl.style.removeProperty('--mag-y');
+      magTargetEl = null;
+      magCachedRect = null;
+    }
+  }
+
+  document.documentElement.addEventListener(
+    'pointerleave',
+    () => {
+      resetActiveTilt();
+      resetActiveMagnetic();
+    },
+    { passive: true },
+  );
+
+  // Interactive Hero Engineering Constellation Canvas (Viewport-gated, DPR-capped, Zero-jank)
+  let constellationRafId = null;
+  let constellationCleanup = null;
+
+  function stopHeroConstellation() {
+    if (constellationRafId) {
+      cancelAnimationFrame(constellationRafId);
+      constellationRafId = null;
+    }
+    if (typeof constellationCleanup === 'function') {
+      constellationCleanup();
+      constellationCleanup = null;
+    }
+  }
+
+  function initHeroConstellation() {
+    stopHeroConstellation();
+    if (perfEngine.tier !== 'high' || isReducedMotion()) return;
+    const canvas = document.getElementById('hero-constellation');
+    const hero = domCache.heroSectionEl;
+    if (!canvas || !hero) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    const pointer = { x: -9999, y: -9999, active: false };
+
+    const NODE_COUNT = window.innerWidth < 768 ? 20 : 34;
+    const nodes = [];
+
+    const resizeCanvas = () => {
+      const rect = hero.getBoundingClientRect();
+      width = Math.max(320, Math.round(rect.width));
+      height = Math.max(400, Math.round(rect.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (!nodes.length) {
+        for (let i = 0; i < NODE_COUNT; i++) {
+          nodes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.28,
+            vy: (Math.random() - 0.5) * 0.24,
+            r: 1.2 + Math.random() * 1.45,
+            accent: i % 5 === 0,
+            phase: Math.random() * Math.PI * 2,
+          });
+        }
+      }
+    };
+
+    resizeCanvas();
+
+    const onHeroPointerMove = (e) => {
+      if (e.pointerType !== 'mouse') return;
+      if (!heroRect) heroRect = hero.getBoundingClientRect();
+      pointer.x = e.clientX - heroRect.left;
+      pointer.y = e.clientY - heroRect.top;
+      pointer.active = true;
+    };
+
+    const onHeroPointerLeave = () => {
+      pointer.active = false;
+    };
+
+    hero.addEventListener('pointermove', onHeroPointerMove, { passive: true });
+    hero.addEventListener('pointerleave', onHeroPointerLeave, { passive: true });
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+
+    let lastFrameTs = performance.now();
+    const MAX_LINK_DIST = 132;
+    const MAX_LINK_SQ = MAX_LINK_DIST * MAX_LINK_DIST;
+
+    const tick = (ts) => {
+      if (document.hidden || perfEngine.tier !== 'high' || isReducedMotion() || !heroInViewport) {
+        constellationRafId = null;
+        return;
+      }
+      const dt = Math.min(0.05, Math.max(0.001, (ts - lastFrameTs) / 1000));
+      lastFrameTs = ts;
+      const stepScale = dt * 60;
+
+      ctx.clearRect(0, 0, width, height);
+      const isDark = state.theme === 'dark';
+      const tealRgb = isDark ? '43, 208, 232' : '10, 122, 140';
+      const goldRgb = isDark ? '255, 212, 59' : '217, 119, 6';
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx * stepScale;
+        n.y += n.vy * stepScale;
+        n.phase += 0.022 * stepScale;
+
+        if (pointer.active) {
+          const dx = pointer.x - n.x;
+          const dy = pointer.y - n.y;
+          const dSq = dx * dx + dy * dy;
+          if (dSq > 16 && dSq < 25600) {
+            const force = (1 - Math.sqrt(dSq) / 160) * 0.032 * stepScale;
+            n.x += dx * force * 0.35;
+            n.y += dy * force * 0.35;
+          }
+        }
+
+        if (n.x < -12) n.x = width + 12;
+        else if (n.x > width + 12) n.x = -12;
+        if (n.y < -12) n.y = height + 12;
+        else if (n.y > height + 12) n.y = -12;
+      }
+
+      ctx.lineWidth = 0.85;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dSq = dx * dx + dy * dy;
+          if (dSq < MAX_LINK_SQ) {
+            const alpha = (1 - dSq / MAX_LINK_SQ) * (isDark ? 0.16 : 0.12);
+            ctx.strokeStyle = `rgba(${tealRgb}, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+
+        if (pointer.active) {
+          const pdx = pointer.x - a.x;
+          const pdy = pointer.y - a.y;
+          const pdSq = pdx * pdx + pdy * pdy;
+          if (pdSq < 22500) {
+            const alpha = (1 - pdSq / 22500) * (isDark ? 0.28 : 0.22);
+            ctx.strokeStyle = `rgba(${a.accent ? goldRgb : tealRgb}, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.stroke();
+          }
+        }
+
+        const pulse = 0.55 + Math.sin(a.phase) * 0.35;
+        ctx.fillStyle = `rgba(${a.accent ? goldRgb : tealRgb}, ${(pulse * (isDark ? 0.62 : 0.46)).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      constellationRafId = requestAnimationFrame(tick);
+    };
+
+    const startConstellation = () => {
+      if (!constellationRafId && heroInViewport && !document.hidden && perfEngine.tier === 'high') {
+        lastFrameTs = performance.now();
+        constellationRafId = requestAnimationFrame(tick);
+      }
+    };
+
+    constellationCleanup = () => {
+      hero.removeEventListener('pointermove', onHeroPointerMove);
+      hero.removeEventListener('pointerleave', onHeroPointerLeave);
+      window.removeEventListener('resize', resizeCanvas);
+    };
+
+    canvas.__startLoop = startConstellation;
+    startConstellation();
+  }
+
   function handleGlobalPointerMove(e) {
     if (perfEngine.tier === 'low' || e.pointerType !== 'mouse' || document.hidden) return;
-    const card = e.target && e.target.closest ? e.target.closest('.spotlight-card') : null;
+
+    const target = e.target;
+    const card = target && target.closest ? target.closest('.spotlight-card') : null;
     if (!card) {
       spotTargetCard = null;
       spotCachedRect = null;
-      return;
-    }
-    if (card !== spotTargetCard || !spotCachedRect) {
+    } else if (card !== spotTargetCard || !spotCachedRect) {
       spotTargetCard = card;
       spotCachedRect = card.getBoundingClientRect();
     }
+
+    const tiltEl = target && target.closest ? target.closest('[data-tilt-card]') : null;
+    if (tiltEl !== tiltTargetEl) {
+      resetActiveTilt();
+      if (tiltEl && !isReducedMotion()) {
+        tiltTargetEl = tiltEl;
+        tiltCachedRect = tiltEl.getBoundingClientRect();
+        tiltMaxDeg = Number(tiltEl.getAttribute('data-tilt-card')) || 3.5;
+        tiltTargetEl.classList.add('is-tilting');
+      }
+    } else if (tiltTargetEl && !tiltCachedRect) {
+      tiltCachedRect = tiltTargetEl.getBoundingClientRect();
+    }
+
+    const magEl = target && target.closest ? target.closest('[data-magnetic], .scroll-top-fab') : null;
+    if (magEl !== magTargetEl) {
+      resetActiveMagnetic();
+      if (magEl && !isReducedMotion()) {
+        magTargetEl = magEl;
+        magCachedRect = magEl.getBoundingClientRect();
+      }
+    } else if (magTargetEl && !magCachedRect) {
+      magCachedRect = magTargetEl.getBoundingClientRect();
+    }
+
     spotClientX = e.clientX;
     spotClientY = e.clientY;
-    if (!spotRaf) {
+    if (!spotRaf && (spotTargetCard || tiltTargetEl || magTargetEl)) {
       spotRaf = requestAnimationFrame(() => {
         spotRaf = null;
-        if (!spotTargetCard || !spotCachedRect) return;
-        const x = spotClientX - spotCachedRect.left;
-        const y = spotClientY - spotCachedRect.top;
-        spotTargetCard.style.setProperty('--mx', `${x.toFixed(1)}px`);
-        spotTargetCard.style.setProperty('--my', `${y.toFixed(1)}px`);
+        if (spotTargetCard && spotCachedRect) {
+          const x = spotClientX - spotCachedRect.left;
+          const y = spotClientY - spotCachedRect.top;
+          spotTargetCard.style.setProperty('--mx', `${x.toFixed(1)}px`);
+          spotTargetCard.style.setProperty('--my', `${y.toFixed(1)}px`);
+        }
+        if (tiltTargetEl && tiltCachedRect && tiltCachedRect.width > 0 && tiltCachedRect.height > 0) {
+          const nx = Math.max(-1, Math.min(1, ((spotClientX - tiltCachedRect.left) / tiltCachedRect.width) * 2 - 1));
+          const ny = Math.max(-1, Math.min(1, ((spotClientY - tiltCachedRect.top) / tiltCachedRect.height) * 2 - 1));
+          const rx = (-ny * tiltMaxDeg).toFixed(2);
+          const ry = (nx * tiltMaxDeg).toFixed(2);
+          tiltTargetEl.style.transform = `perspective(1050px) rotateX(${rx}deg) rotateY(${ry}deg) translate3d(0, -3px, 0)`;
+        }
+        if (magTargetEl && magCachedRect && magCachedRect.width > 0 && magCachedRect.height > 0) {
+          const mx = ((spotClientX - (magCachedRect.left + magCachedRect.width / 2)) / (magCachedRect.width / 2)) * 4.8;
+          const my = ((spotClientY - (magCachedRect.top + magCachedRect.height / 2)) / (magCachedRect.height / 2)) * 4.2;
+          magTargetEl.style.setProperty('--mag-x', `${Math.max(-6, Math.min(6, mx)).toFixed(1)}px`);
+          magTargetEl.style.setProperty('--mag-y', `${Math.max(-5, Math.min(5, my)).toFixed(1)}px`);
+        }
       });
     }
   }
@@ -2685,9 +3453,18 @@
             entry.target.classList.toggle('is-inview', entry.isIntersecting);
             if (entry.target.id === 'top') {
               heroInViewport = entry.isIntersecting;
-              if (!heroInViewport && parallaxRafId) {
-                cancelAnimationFrame(parallaxRafId);
-                parallaxRafId = null;
+              if (!heroInViewport) {
+                if (parallaxRafId) {
+                  cancelAnimationFrame(parallaxRafId);
+                  parallaxRafId = null;
+                }
+                if (constellationRafId) {
+                  cancelAnimationFrame(constellationRafId);
+                  constellationRafId = null;
+                }
+              } else {
+                const c = document.getElementById('hero-constellation');
+                if (c && typeof c.__startLoop === 'function') c.__startLoop();
               }
             }
           }
@@ -2804,8 +3581,10 @@
   }
 
   function setAchievementSlide(nextIdx) {
-    const ach = ACHIEVEMENTS[0];
+    const { achievements, ui } = getLocalizedData();
+    const ach = achievements[0];
     const total = ach.slides.length;
+    const prevIdx = state.achievementSlideIdx;
     state.achievementSlideIdx = ((nextIdx % total) + total) % total;
     achProgressElapsed = 0;
 
@@ -2814,7 +3593,9 @@
 
     box.querySelectorAll('[data-ach-slide]').forEach((el) => {
       const idx = Number(el.getAttribute('data-ach-slide'));
-      el.classList.toggle('is-current', idx === state.achievementSlideIdx);
+      const isCurrent = idx === state.achievementSlideIdx;
+      el.classList.toggle('is-current', isCurrent);
+      el.classList.toggle('is-prev', !isCurrent && idx === prevIdx);
     });
     box.querySelectorAll('[data-ach-dot]').forEach((dot) => {
       const idx = Number(dot.getAttribute('data-ach-dot'));
@@ -2823,7 +3604,7 @@
     const activeSlide = ach.slides[state.achievementSlideIdx] || ach.slides[0];
     const inspectBtn = document.getElementById('ach-inspect-btn');
     if (inspectBtn && activeSlide) {
-      inspectBtn.setAttribute('aria-label', `Inspect ${activeSlide.caption}`);
+      inspectBtn.setAttribute('aria-label', `${ui.inspectHint}: ${activeSlide.caption}`);
     }
     const captionBar = document.getElementById('ach-caption-bar');
     if (captionBar && activeSlide) {
@@ -3028,7 +3809,7 @@
     }
   }
 
-  function setRouteSlug(slug, restoreHomeScroll = false) {
+  function setRouteSlug(slug, restoreHomeScroll = false, triggerEl = null) {
     const validSlug = slug && PROJECTS.some((p) => p.slug === slug) ? slug : null;
     if (validSlug === state.activeSlug && !restoreHomeScroll) return;
 
@@ -3047,7 +3828,7 @@
 
     const root = domCache.appEl || document.getElementById('app');
 
-    const commit = () => {
+    const commit = (useSharedBanner = false) => {
       routeTransitionTimer = null;
       state.activeSlug = validSlug;
       const targetHash = validSlug ? `#/project/${encodeURIComponent(validSlug)}` : '';
@@ -3064,6 +3845,10 @@
       }
 
       renderApp();
+      if (useSharedBanner && validSlug) {
+        const banner = document.querySelector('.detail-banner');
+        if (banner) banner.style.viewTransitionName = 'project-hero-poster';
+      }
       const destinationY = !validSlug && restoreHomeScroll ? state.savedHomeScrollY : 0;
       setImmediateScroll(destinationY);
       requestAnimationFrame(() => {
@@ -3072,11 +3857,36 @@
     };
 
     if (!root || isReducedMotion() || perfEngine.tier === 'low') {
-      commit();
+      commit(false);
       return;
     }
+
+    if (typeof document.startViewTransition === 'function') {
+      let sourcePoster = null;
+      if (validSlug && triggerEl && triggerEl.closest) {
+        const card = triggerEl.closest('.project-card');
+        sourcePoster = card ? card.querySelector('.project-poster-btn') : null;
+        if (sourcePoster) {
+          sourcePoster.style.viewTransitionName = 'project-hero-poster';
+        }
+      }
+      document.documentElement.classList.add('is-vt-route');
+      const vt = document.startViewTransition(() => {
+        if (sourcePoster) sourcePoster.style.viewTransitionName = '';
+        commit(Boolean(sourcePoster));
+      });
+      vt.finished
+        .finally(() => {
+          document.documentElement.classList.remove('is-vt-route');
+          const banner = document.querySelector('.detail-banner');
+          if (banner) banner.style.viewTransitionName = '';
+        })
+        .catch(() => {});
+      return;
+    }
+
     root.classList.add('is-route-leaving');
-    routeTransitionTimer = setTimeout(commit, 150);
+    routeTransitionTimer = setTimeout(() => commit(false), 150);
   }
 
   function applyProjectFilter(filterId) {
@@ -3096,31 +3906,31 @@
 
     const grid = domCache.projectsGridEl;
     if (!grid) return;
+    const { projects } = getLocalizedData();
     const filtered =
       filterId === 'all'
-        ? PROJECTS
-        : PROJECTS.filter((item) => item.filterGroup === filterId);
+        ? projects
+        : projects.filter((item) => item.filterGroup === filterId);
 
-    const applyNewCards = () => {
-      grid.innerHTML = renderProjectCardsMarkup(filtered);
+    const applyNewCards = (animateCards = false) => {
+      grid.innerHTML = renderProjectCardsMarkup(filtered, animateCards);
       bindPosterFallbacks(grid);
       recomputeLayoutMetrics();
     };
 
     if (isReducedMotion() || perfEngine.tier === 'low') {
-      applyNewCards();
+      applyNewCards(false);
       grid.querySelectorAll('.reveal').forEach((n) => n.classList.add('is-visible'));
       return;
     }
 
     grid.classList.add('is-switching');
     filterSwitchTimer = setTimeout(() => {
-      applyNewCards();
+      applyNewCards(true);
       requestAnimationFrame(() => {
         grid.classList.remove('is-switching');
-        grid.querySelectorAll('.reveal').forEach((n) => n.classList.add('is-visible'));
       });
-    }, 130);
+    }, 125);
   }
 
   // Lightbox with focus trap & body scroll lock
@@ -3134,6 +3944,7 @@
     state.lightboxItems = items;
     state.lightboxIndex = startIndex;
     document.body.classList.add('is-modal-open');
+    if (domCache.scrollTopFabEl) domCache.scrollTopFabEl.classList.remove('is-visible');
     stopAchAutoplay();
     renderModalsOnly();
   }
@@ -3148,6 +3959,7 @@
       lightboxClosing = false;
       state.lightboxIndex = null;
       document.body.classList.remove('is-modal-open');
+      updateScrollProgress(window.scrollY);
       renderModalsOnly();
       syncAchAutoplayLoop();
       if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === 'function') {
@@ -3168,12 +3980,12 @@
     const len = state.lightboxItems.length;
     if (len <= 1 || state.lightboxIndex === null) return;
     state.lightboxIndex = (state.lightboxIndex + dir + len) % len;
-    if (!updateLightboxSlideInPlace()) {
+    if (!updateLightboxSlideInPlace(dir)) {
       renderModalsOnly();
     }
   }
 
-  function updateLightboxSlideInPlace() {
+  function updateLightboxSlideInPlace(dir = 1) {
     const lbModal = document.getElementById('lightbox-modal');
     const item = state.lightboxIndex !== null ? state.lightboxItems[state.lightboxIndex] : null;
     if (!lbModal || !item) return false;
@@ -3186,7 +3998,10 @@
     if (kickerEl) kickerEl.textContent = item.subtitle || `Item ${state.lightboxIndex + 1} of ${total}`;
     if (titleEl) titleEl.textContent = item.title;
     if (mediaEl) {
+      const shift = dir >= 0 ? 18 : -18;
+      mediaEl.style.transition = 'none';
       mediaEl.style.opacity = '0';
+      mediaEl.style.transform = `translate3d(${shift}px, 0, 0) scale(0.985)`;
       mediaEl.innerHTML = renderPosterHtml(
         item.posterKind || 'image',
         item.image,
@@ -3195,7 +4010,9 @@
       );
       bindPosterFallbacks(mediaEl);
       requestAnimationFrame(() => {
+        mediaEl.style.transition = '';
         mediaEl.style.opacity = '1';
+        mediaEl.style.transform = 'translate3d(0, 0, 0) scale(1)';
       });
     }
     if (counterEl) counterEl.textContent = `${state.lightboxIndex + 1} / ${total}`;
@@ -3253,7 +4070,7 @@
     });
   }
 
-  async function copyTextToClipboard(val) {
+  async function copyTextToClipboard(val, btnEl = null) {
     if (!val) return;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3268,7 +4085,17 @@
         document.execCommand('copy');
         ta.remove();
       }
-      showToast(`Copied ${val} to clipboard`);
+      const { ui } = getLocalizedData();
+      if (btnEl) {
+        clearTimeout(btnEl.__copiedTimer);
+        btnEl.classList.add('is-copied');
+        btnEl.innerHTML = `${ICONS.check}<span>${esc(ui.copied)}</span>`;
+        btnEl.__copiedTimer = setTimeout(() => {
+          btnEl.classList.remove('is-copied');
+          btnEl.innerHTML = `${ICONS.copy}<span>${esc(ui.copy)}</span>`;
+        }, 1800);
+      }
+      showToast(ui.copiedToast(val));
     } catch {
       showToast(`Email: ${val}`);
     }
@@ -3282,6 +4109,7 @@
     initScrollReveal(domCache.appEl || document);
     initCountUpMetrics(domCache.appEl || document);
     initHeroExperience();
+    initHeroConstellation();
     initAchievementCarousel();
     initLocalClock();
 
@@ -3322,8 +4150,12 @@
     state.hoveredNavId = null;
     state.mobileMenuOpen = false;
 
+    const { ui, projects } = getLocalizedData();
+    document.documentElement.setAttribute('lang', state.lang);
+    document.title = ui.pageTitle;
+
     const activeProject = state.activeSlug
-      ? PROJECTS.find((p) => p.slug === state.activeSlug)
+      ? projects.find((p) => p.slug === state.activeSlug)
       : null;
 
     if (state.activeSlug && !activeProject) {
@@ -3371,9 +4203,21 @@
       }
     }
 
-    // Theme toggle
+    // Orbital scroll-to-top FAB
+    if (target.closest('#scroll-top-fab')) {
+      animateScrollTo(0);
+      return;
+    }
+
+    // Language toggle (VI default <-> EN)
+    if (target.closest('[data-lang-toggle]')) {
+      applyLanguage(state.lang === 'vi' ? 'en' : 'vi', true);
+      return;
+    }
+
+    // Theme toggle (with radial View Transition origin)
     if (target.closest('[data-theme-toggle]')) {
-      applyTheme(state.theme === 'dark' ? 'light' : 'dark', true);
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark', true, e);
       return;
     }
 
@@ -3393,7 +4237,7 @@
     // Copy to clipboard
     const copyBtn = target.closest('[data-copy-text]');
     if (copyBtn) {
-      copyTextToClipboard(copyBtn.getAttribute('data-copy-text') || '');
+      copyTextToClipboard(copyBtn.getAttribute('data-copy-text') || '', copyBtn);
       return;
     }
 
@@ -3407,7 +4251,7 @@
     // Open project case study
     const openProjBtn = target.closest('[data-open-project]');
     if (openProjBtn) {
-      setRouteSlug(openProjBtn.getAttribute('data-open-project'));
+      setRouteSlug(openProjBtn.getAttribute('data-open-project'), false, openProjBtn);
       return;
     }
 
@@ -3434,27 +4278,16 @@
     }
     const achInspectBtn = target.closest('[data-ach-inspect]');
     if (achInspectBtn) {
-      const items = ACHIEVEMENTS[0].slides.map((s) => ({
-        title: ACHIEVEMENTS[0].titleAccent,
+      const { achievements } = getLocalizedData();
+      const ach = achievements[0];
+      const items = ach.slides.map((s) => ({
+        title: ach.titleAccent,
         subtitle: s.caption,
         image: s.image,
         posterKind: s.posterKind,
         alt: s.alt,
       }));
       openLightbox(items, state.achievementSlideIdx, achInspectBtn);
-      return;
-    }
-
-    // Retail / Lab poster lightbox
-    const retailPosterBtn = target.closest('[data-retail-poster]');
-    if (retailPosterBtn) {
-      const items = RETAIL_VENTURE.posters.map((p) => ({
-        title: p.title,
-        subtitle: p.subtitle,
-        posterKind: p.posterKind,
-        alt: p.title,
-      }));
-      openLightbox(items, Number(retailPosterBtn.getAttribute('data-retail-poster')) || 0, retailPosterBtn);
       return;
     }
 
@@ -3516,11 +4349,17 @@
       cancelAnchorScroll();
       stopAchAutoplay();
       stopHeroParallaxLoop();
+      if (constellationRafId) {
+        cancelAnimationFrame(constellationRafId);
+        constellationRafId = null;
+      }
       stopLocalClock();
     } else {
       document.documentElement.removeAttribute('data-tab-hidden');
       syncLocalClockLoop();
       syncAchAutoplayLoop();
+      const c = document.getElementById('hero-constellation');
+      if (c && typeof c.__startLoop === 'function') c.__startLoop();
     }
   });
 
